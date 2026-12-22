@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "举报",
+  "onReachBottomDistance": 100,
+  "usingComponents": {
+    "status-tag": "../../../components/status-tag/status-tag",
+    "image-uploader": "../../../components/image-uploader/image-uploader",
+    "empty-state": "../../../components/empty-state/empty-state"
+  }
+}

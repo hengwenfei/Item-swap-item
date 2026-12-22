@@ -1,0 +1,14 @@
+<view class="gc-card" catchtap="onTap">
+  <view class="gc-thumb">
+    <image wx:if="{{gift.cover}}" class="gc-img" src="{{gift.cover}}" mode="aspectFill" />
+    <text wx:else class="gc-emoji">🎁</text>
+  </view>
+  <view class="gc-body">
+    <view class="gc-name">{{gift.name}}</view>
+    <view class="gc-stock">剩余 {{gift.stock}} 件</view>
+    <view class="gc-foot">
+      <text class="gc-coin">🍊 {{gift.coin}}</text>
+      <view class="gc-btn {{coins >= gift.coin ? 'on' : ''}}" catchtap="onExchange">兑换</view>
+    </view>
+  </view>
+</view>

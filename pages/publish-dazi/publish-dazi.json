@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "发起找搭子",
+  "usingComponents": {
+    "image-uploader": "/components/image-uploader/image-uploader"
+  }
+}

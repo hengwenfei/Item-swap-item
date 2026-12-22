@@ -1,0 +1,91 @@
+<view class="page ct-page">
+
+  <view class="ct-empty" wx:if="{{paramMissing}}">
+    <empty-state icon="消" text="参数缺失，无法打开会话" btn-text="返回" bind:action="goBack" />
+  </view>
+
+  <block wx:else>
+
+    <view class="ct-head" wx:if="{{apply || canConfirm}}">
+      <view class="ct-post row" wx:if="{{apply}}" bindtap="onOpenPost">
+        <image wx:if="{{apply.cover_image}}" class="ct-cover-img" src="{{apply.cover_image}}" mode="aspectFill" />
+        <view wx:else class="ct-cover {{apply.post_type === 'want' ? 'ct-cover-want' : ''}}">{{apply.cover_text}}</view>
+        <view class="col flex1 ml-12">
+          <text class="ct-post-title ellipsis-2">{{apply.title}}</text>
+          <view class="row mt-8" wx:if="{{postMeta}}">
+            <text class="ct-mode-tag">{{postMeta.mode}}</text>
+            <text class="ct-price">{{postMeta.price}}</text>
+            <view class="ct-want {{apply.chat_only || !apply.status ? '' : 'ct-want-dis'}}" catchtap="onWant">
+              <view class="ct-want-ico"></view>
+              <text wx:if="{{apply.chat_only || !apply.status}}">拍下</text>
+              <text wx:elif="{{apply.status === 'done'}}">已完成</text>
+              <text wx:else>已拍下</text>
+            </view>
+          </view>
+          <view class="row mt-8" wx:if="{{apply.status_text}}">
+            <status-tag size="sm" type="{{apply.status_tag}}" text="{{apply.status_text}}" />
+            <text class="ct-post-hint">与 {{peerName}} 协商中</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="ct-agree row-between" wx:if="{{canConfirm}}">
+        <text class="ct-agree-text">卖家已交付，请确认收货</text>
+        <view class="btn btn-primary btn-sm" bindtap="goReceive">去收货</view>
+      </view>
+    </view>
+
+    <!-- 置换方式：三行文字教学（与原型 tradeGuide 一致） -->
+    <view class="ct-guide" wx:if="{{apply}}">
+      <view class="ct-guide-h">
+        <text class="ct-guide-ico">!</text>
+        <text class="ct-guide-title">交易流程</text>
+      </view>
+      <view class="ct-guide-line">1. 与邻居沟通</view>
+      <view class="ct-guide-line">2. 在<text class="ct-guide-hl">“我的-社区闲置”</text>进行收货确认</view>
+      <view class="ct-guide-line">3. 给邻居评价</view>
+    </view>
+
+    <scroll-view class="ct-scroll" scroll-y scroll-into-view="{{intoView}}" scroll-with-animation
+      upper-threshold="30" bindscrolltoupper="onLoadHistory" bindscroll="onScroll"
+      refresher-enabled refresher-triggered="{{refreshing}}" bindrefresherrefresh="onRefresh">
+      <view class="loading-more" wx:if="{{!loaded}}">加载中…</view>
+
+      <block wx:elif="{{messages.length > 0}}">
+        <view class="ct-more" wx:if="{{loadingHistory}}">正在加载更早的消息…</view>
+        <view class="ct-more" wx:elif="{{!hasMore}}">已经到最早的记录了</view>
+        <block wx:for="{{messages}}" wx:key="id">
+          <view class="ct-sys" id="msg-{{item.id}}" wx:if="{{item.is_system}}">{{item.content}}</view>
+          <view class="ct-row ct-row-self" id="msg-{{item.id}}" wx:elif="{{item.is_self}}">
+            <view class="col ct-side">
+              <image wx:if="{{item.is_image}}" class="ct-img" src="{{item.content}}" mode="aspectFill" data-src="{{item.content}}" bindtap="onPreviewImg" />
+              <view class="ct-bubble ct-bubble-self" wx:else>{{item.content}}</view>
+              <text class="ct-time ct-time-self" wx:if="{{item.time_text}}">{{item.time_text}}</text>
+            </view>
+          </view>
+          <view class="ct-row" id="msg-{{item.id}}" wx:else>
+            <view class="ct-avatar">{{item.avatar_text}}</view>
+            <view class="col ct-side">
+              <image wx:if="{{item.is_image}}" class="ct-img" src="{{item.content}}" mode="aspectFill" data-src="{{item.content}}" bindtap="onPreviewImg" />
+              <view class="ct-bubble" wx:else>{{item.content}}</view>
+              <text class="ct-time" wx:if="{{item.time_text}}">{{item.time_text}}</text>
+            </view>
+          </view>
+        </block>
+      </block>
+
+      <view class="ct-nomsg" wx:else>还没有消息，先和邻居打个招呼吧</view>
+
+      <view class="ct-scroll-pad"></view>
+    </scroll-view>
+
+    <view class="ct-bar">
+      <view class="ct-emoji" bindtap="onEmoji"></view>
+      <view class="ct-imgbtn" bindtap="onPickImage"></view>
+      <input class="ct-input" value="{{draft}}" maxlength="{{draftMax}}" confirm-type="send" confirm-hold="{{true}}" placeholder="发送消息…" placeholder-class="ct-input-ph" bindinput="onInput" bindconfirm="onSend" />
+      <view class="ct-send" bindtap="onSend">发送</view>
+    </view>
+
+  </block>
+
+</view>

@@ -1,0 +1,165 @@
+@import "../../../styles/common.wxss";
+
+/* 我的收藏（原型 myfav L2482-2504）：白底 + 18px 圆角卡片，单条收藏独立成卡 */
+.card {
+  border-radius: 35rpx;
+}
+
+.fav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 19rpx;
+}
+
+.fav-card {
+  position: relative;
+  margin-bottom: 0;
+  padding: 25rpx 31rpx;
+}
+
+/* ---- 管理：隐藏 / 删除 圆钮（封面右上角，同我的动态） ---- */
+.fav-ops {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  z-index: 5;
+  display: flex;
+  gap: 12rpx;
+}
+
+.fav-op {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fav-op:active {
+  background: #FFFFFF;
+}
+
+/* 已隐藏的收藏：整卡灰显，再点眼睛恢复 */
+.fav-card-hidden {
+  opacity: 0.55;
+}
+
+.fav-op-ic {
+  width: 26rpx;
+  height: 26rpx;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* 眼睛斜杠（当前可见，点击=隐藏） */
+.fav-op-ic-eye-off {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B5563' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/%3E%3Cline x1='1' y1='1' x2='23' y2='23'/%3E%3C/svg%3E");
+}
+
+/* 睁眼（当前已隐藏，点击=恢复显示） */
+.fav-op-ic-eye-on {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B5563' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+
+.fav-op-ic-trash {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FA5151' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 6 5 6 21 6'/%3E%3Cpath d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/%3E%3C/svg%3E");
+}
+
+.fav-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.fav-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.fav-fav {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.fav-star {
+  font-size: 30rpx;
+  color: #F9CF4B;
+  line-height: 1;
+}
+
+.fav-time {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+.fav-meta {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  margin-top: 10rpx;
+}
+
+.fav-meta .tag {
+  flex: none;
+  margin-right: 0;
+}
+
+.fav-desc {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.fav-count {
+  text-align: center;
+  font-size: 23rpx;
+  color: #9CA3AF;
+  padding: 12rpx 0 0;
+}
+
+.loading-more {
+  padding-bottom: 24rpx;
+}
+
+/* 底部给悬浮发布按钮留白，避免遮挡最后一张收藏卡 */
+.page-pad {
+  padding-bottom: 160rpx;
+}
+
+.fav-fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: calc(48rpx + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  height: 88rpx;
+  padding: 0 30rpx;
+  border-radius: 44rpx;
+  background: #1FA45B;
+  box-shadow: 0 12rpx 28rpx rgba(31, 164, 91, 0.35);
+}
+
+.fav-fab-plus {
+  font-size: 36rpx;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.fav-fab-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}

@@ -1,0 +1,11 @@
+<!-- 发闲置：单页表单（对齐原型 publishSwap L2554-2589） -->
+<view class="page ps">
+  <view class="ps-body">
+    <swap-form-idle wx:if="{{tab === 'idle'}}" id="form" />
+    <swap-form-want wx:else id="form" />
+  </view>
+
+  <view class="ps-bar">
+    <button class="ps-submit" bindtap="onSubmit">{{submitting ? '提交中…' : (isEdit ? '保存修改' : (tab === 'idle' ? '发布闲置' : '发布求物'))}}</button>
+  </view>
+</view>

@@ -1,0 +1,183 @@
+@import "../../../styles/common.wxss";
+
+.card {
+  border-radius: 35rpx;
+}
+
+/* 评价卡：与原型 mycmt 一致，13px / 16px 内边距 */
+.el-item {
+  position: relative;
+  padding: 25rpx 31rpx;
+}
+
+/* ---- 管理：隐藏 / 删除 圆钮（仅我发出的评价） ---- */
+.el-ops {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  z-index: 5;
+  display: flex;
+  gap: 12rpx;
+}
+
+.el-op {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.el-op:active {
+  background: #FFFFFF;
+}
+
+/* 已隐藏的评价：整卡灰显，再点眼睛恢复 */
+.el-item-hidden {
+  opacity: 0.55;
+}
+
+.el-op-ic {
+  width: 26rpx;
+  height: 26rpx;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* 眼睛斜杠（当前可见，点击=隐藏） */
+.el-op-ic-eye-off {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B5563' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/%3E%3Cline x1='1' y1='1' x2='23' y2='23'/%3E%3C/svg%3E");
+}
+
+/* 睁眼（当前已隐藏，点击=恢复显示） */
+.el-op-ic-eye-on {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B5563' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+
+.el-op-ic-trash {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FA5151' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 6 5 6 21 6'/%3E%3Cpath d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/%3E%3C/svg%3E");
+}
+
+.el-count {
+  text-align: center;
+  font-size: 23rpx;
+  color: #9CA3AF;
+  padding: 12rpx 0 0;
+}
+
+.el-credit {
+  padding-bottom: 20rpx;
+}
+
+.el-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #1FA45B, #1FA45B);
+}
+
+.el-avatar-sm {
+  width: 64rpx;
+  height: 64rpx;
+  font-size: 26rpx;
+}
+
+.el-nick {
+  font-size: 30rpx;
+  color: #1A1A1A;
+  font-weight: 600;
+  line-height: 42rpx;
+}
+
+.el-nums {
+  display: flex;
+  align-items: center;
+  background: #F3F4F6;
+  border-radius: 14rpx;
+  padding: 20rpx 8rpx;
+}
+
+.el-num-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.el-num {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  line-height: 44rpx;
+}
+
+.el-num-label {
+  font-size: 20rpx;
+  color: #6B7280;
+  margin-top: 6rpx;
+}
+
+.el-num-line {
+  width: 2rpx;
+  height: 40rpx;
+  background: #E8EAED;
+  flex-shrink: 0;
+}
+
+.el-nocount {
+  font-size: 22rpx;
+  color: #6B7280;
+  line-height: 34rpx;
+}
+
+.el-target {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.el-star-on {
+  color: #F9CF4B;
+  font-size: 26rpx;
+  letter-spacing: 2rpx;
+}
+
+.el-star-off {
+  color: #E8EAED;
+  font-size: 26rpx;
+  letter-spacing: 2rpx;
+}
+
+.el-content {
+  display: block;
+  font-size: 27rpx;
+  color: #1A1A1A;
+  line-height: 1.6;
+}
+
+.el-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  margin: 0 12rpx 12rpx 0;
+  background: #F3F4F6;
+}
+
+.el-status {
+  display: inline-block;
+  background: #F3F4F6;
+  color: #6B7280;
+  font-size: 20rpx;
+  line-height: 30rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+}

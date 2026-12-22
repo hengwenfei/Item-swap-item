@@ -1,0 +1,36 @@
+/* 状态标签：颜色用字面量，避免组件作用域下 CSS 变量失效 */
+:host {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.st {
+  display: inline-block;
+  box-sizing: border-box;
+  border-radius: 8rpx;
+  line-height: 1.5;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.st-md {
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+}
+
+.st-sm {
+  font-size: 18rpx;
+  padding: 2rpx 10rpx;
+}
+
+.st-lg {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+}
+
+/* 五色一律「浅底 + 同系深字」，与原型 .tag-y/.tag-g/.tag-r 的做法一致；实心块才配 #1A1A1A */
+.st-plain { background: #F3F4F6; color: #6B7280; }
+.st-primary { background: #EAF6EF; color: #116E44; }
+.st-warn { background: #F8ECEC; color: #D9534F; }
+.st-danger { background: #FDECEA; color: #D9534F; }
+.st-info { background: #EAF6EF; color: #116E44; }

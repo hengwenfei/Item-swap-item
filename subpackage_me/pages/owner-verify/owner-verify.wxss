@@ -1,0 +1,215 @@
+/* 业主认证：严格对齐原型 verify()（index.html L2136-2175） */
+.page { background: var(--bg, #F3F4F6); }
+/* 底部留白加大（安全区外再留约 80rpx），避免提交按钮贴底 */
+.page-pad { padding-bottom: calc(120rpx + env(safe-area-inset-bottom)); }
+
+/* 状态卡：设计稿为浅绿底（含未认证态）；白色系小胶囊 + 800 大标题 */
+.ov-status {
+  margin-top: 24rpx;
+  padding: 36rpx;
+  border-radius: 36rpx;
+  background: #EAF6EF;
+  position: relative;
+  overflow: hidden;
+}
+.ov-status-ok { background: #EAF6EF; }
+
+.ov-status-chip {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  border-radius: 12rpx;
+  background: #D5EDDF;
+  color: #116E44;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+.ov-status-chip.warn { color: #B24A44; }
+
+.ov-status-title {
+  margin-top: 20rpx;
+  font-size: 42rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.ov-status-desc {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #116E44;
+  line-height: 1.7;
+}
+
+/* 节标题（原型 15px/800，左右 2px 内边距） */
+.ov-sec {
+  padding: 36rpx 4rpx 16rpx;
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+/* 认证后你可以：纵向 4 行（emoji 42rpx + 标题 30rpx/700 + 描述 25rpx，行间分隔线） */
+.ov-bonus { padding: 4rpx 32rpx; }
+
+.ov-bonus-row {
+  display: flex;
+  gap: 24rpx;
+  padding: 26rpx 0;
+  border-top: 2rpx solid #E8EAED;
+}
+.ov-bonus-row:first-child { border-top: none; }
+
+.ov-bonus-ic {
+  flex: none;
+  font-size: 42rpx;
+  line-height: 1.3;
+}
+
+.ov-bonus-t {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.ov-bonus-d {
+  margin-top: 8rpx;
+  font-size: 25rpx;
+  color: #6B7280;
+  line-height: 1.6;
+}
+
+/* 填写认证信息卡 */
+.ov-form {
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.ov-form-tip {
+  font-size: 25rpx;
+  color: #6B7280;
+}
+.ov-req { color: #B24A44; }
+
+/* 凭证类型 chip：圆角矩形、浅灰底无边框（设计稿）；选中浅绿底绿字带 ✓ */
+.ov-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.ov-chip {
+  padding: 16rpx 28rpx;
+  border-radius: 18rpx;
+  font-size: 25rpx;
+  font-weight: 600;
+  background: #F3F4F6;
+  color: #6B7280;
+}
+.ov-chip.on {
+  background: #EAF6EF;
+  color: #116E44;
+}
+
+/* 虚线上传框（原型 L2167-2168：88px 高，未传米色虚线 / 已传绿色虚线） */
+.ov-upload {
+  height: 176rpx;
+  border-radius: 28rpx;
+  border: 3rpx dashed #DED7C8;
+  background: #FCFAF4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  color: #9CA3AF;
+  font-size: 25rpx;
+}
+.ov-upload.done {
+  border-color: #BFE3CF;
+  background: #EAF6EF;
+  color: #116E44;
+}
+
+.ov-upload-mark {
+  font-size: 44rpx;
+  line-height: 1;
+  font-weight: 300;
+}
+
+/* 已传凭证缩略图 */
+.ov-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.ov-thumb {
+  position: relative;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #F3F4F6;
+}
+.ov-thumb-img { width: 100%; height: 100%; display: block; }
+.ov-thumb-del {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 40rpx;
+  height: 40rpx;
+  background: rgba(0, 0, 0, 0.5);
+  color: #FFFFFF;
+  font-size: 22rpx;
+  line-height: 40rpx;
+  text-align: center;
+}
+
+/* 认证小区只读展示 */
+.ov-comm {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+/* 隐私说明（设计稿：浅绿底圆角横条 + 深绿字，比状态卡更浅） */
+.ov-guide {
+  margin-top: 24rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 24rpx;
+  background: #F1F9F3;
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  font-size: 25rpx;
+  color: #2F7D57;
+  line-height: 1.6;
+}
+.ov-guide-ic {
+  flex: none;
+  color: #116E44;
+  font-size: 30rpx;
+  line-height: 1.4;
+}
+
+/* 提交按钮（设计稿：矩形圆角 14px、高约 52px，绿实心白字）——完全自绘，不依赖 .btn 基类 */
+.ov-submit {
+  margin-top: 36rpx;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28rpx;
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 600;
+  box-shadow: 0 6rpx 20rpx rgba(31, 164, 91, 0.35);
+}
+.ov-submit-off { opacity: 0.6; }
+
+.ov-later {
+  margin-top: 28rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #9CA3AF;
+}

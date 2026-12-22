@@ -1,0 +1,176 @@
+@import "../../../styles/common.wxss";
+
+/* 举报页：白底 + 18px 圆角卡片，信息块与按钮排布对齐原型 report L2389-2403 */
+
+.card {
+  border-radius: 35rpx;
+}
+
+/* 提示条：绿色底、27rpx 圆角 */
+.rp-bar {
+  border-radius: 27rpx;
+  margin-bottom: 23rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.rp-card {
+  padding: 31rpx;
+  margin-bottom: 0;
+}
+
+.rp-field {
+  margin-bottom: 23rpx;
+}
+
+.rp-field-last {
+  margin-bottom: 0;
+}
+
+.rp-label {
+  font-size: 25rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 15rpx;
+}
+
+/* 被举报对象 ID：query 带入时只读展示 */
+.rp-readonly {
+  min-height: 76rpx;
+  line-height: 76rpx;
+  padding: 0 23rpx;
+  background: #F3F4F6;
+  border-radius: 15rpx;
+  font-size: 25rpx;
+  color: #6B7280;
+  word-break: break-all;
+}
+
+.rp-input {
+  width: 100%;
+  height: 76rpx;
+  padding: 0 23rpx;
+  box-sizing: border-box;
+  background: #F3F4F6;
+  border: 2rpx solid #E8EAED;
+  border-radius: 15rpx;
+  font-size: 25rpx;
+  color: #1A1A1A;
+}
+
+.rp-ph {
+  color: #9CA3AF;
+}
+
+.rp-hint {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #9CA3AF;
+  line-height: 1.5;
+}
+
+/* 举报对象摘要 */
+.rp-target {
+  display: flex;
+  align-items: center;
+  margin-top: 15rpx;
+  padding: 15rpx;
+  background: #F3F4F6;
+  border-radius: 15rpx;
+}
+
+.rp-ph-box {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 13rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 31rpx;
+  background: #EAF6EF;
+  color: #116E44;
+}
+
+.rp-ph-want {
+  background: #EAF6EF;
+  color: #116E44;
+}
+
+.rp-ttitle {
+  font-size: 25rpx;
+  line-height: 1.5;
+  color: #1A1A1A;
+}
+
+.rp-tsub {
+  font-size: 22rpx;
+  color: #6B7280;
+  margin-top: 6rpx;
+}
+
+/* 描述输入 */
+.rp-textarea {
+  width: 100%;
+  min-height: 150rpx;
+  padding: 19rpx 23rpx;
+  box-sizing: border-box;
+  background: #F3F4F6;
+  border: 2rpx solid #E8EAED;
+  border-radius: 15rpx;
+  font-size: 25rpx;
+  line-height: 1.6;
+  color: #1A1A1A;
+}
+
+.rp-counter {
+  margin-top: 6rpx;
+  text-align: right;
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+.rp-submit {
+  margin-top: 23rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  font-size: 31rpx;
+}
+
+.rp-note {
+  margin-top: 15rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #9CA3AF;
+  padding-bottom: 40rpx;
+}
+
+/* 我的举报列表 */
+.rp-tt {
+  font-size: 26rpx;
+  color: #6B7280;
+  margin-left: 4rpx;
+}
+
+.rp-desc {
+  font-size: 26rpx;
+  line-height: 38rpx;
+  color: #1A1A1A;
+}
+
+.rp-result {
+  background: #F3F4F6;
+  border-radius: 13rpx;
+  padding: 15rpx 19rpx;
+}
+
+.rp-result-line {
+  font-size: 22rpx;
+  line-height: 34rpx;
+  color: #6B7280;
+}
+
+.rp-time {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}

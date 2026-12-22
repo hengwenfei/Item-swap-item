@@ -1,0 +1,36 @@
+<!-- 柚币兑换好物：guide 提示 + 2 列礼品 grid（卡片进详情，按钮直接兑换） -->
+<view class="page">
+
+  <view class="ex-top">
+    <view class="safety-bar ex-guide">🍊 {{guide}}</view>
+    <view class="ex-mine" bindtap="onMy">我的兑换 ›</view>
+  </view>
+
+  <view class="ex-grid">
+    <view class="ex-card" wx:for="{{gifts}}" wx:key="id" data-id="{{item.id}}" bindtap="onCard">
+      <view class="ex-ibox">
+        <text wx:if="{{item.kind === 'coupon'}}" class="ex-kind">商家权益</text>
+        <image wx:if="{{item.cover}}" class="ex-img" src="{{item.cover}}" mode="aspectFill" />
+        <text wx:else class="ex-emoji">🎁</text>
+        <view wx:if="{{item.sold}}" class="ex-sold">
+          <text class="ex-sold-stamp">已售罄</text>
+        </view>
+      </view>
+      <view class="ex-pad">
+        <view class="ex-name">{{item.name}}</view>
+        <view class="ex-desc">{{item.desc}}</view>
+        <view class="ex-merchant" wx:if="{{item.kind === 'coupon'}}">🏪 {{item.merchant}}</view>
+        <view class="ex-meta">
+          <text class="ex-coin">🍊 {{item.coin}}</text>
+          <text class="ex-stock">{{item.sold ? '已兑完' : '库存 ' + item.stock}}</text>
+        </view>
+        <view
+          class="ex-btn {{item.sold ? 'sold' : 'on'}}"
+          data-id="{{item.id}}"
+          catchtap="onExchange"
+        >{{item.sold ? '已售罄' : '去兑换'}}</view>
+      </view>
+    </view>
+  </view>
+
+</view>

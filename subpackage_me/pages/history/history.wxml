@@ -1,0 +1,25 @@
+<view class="page page-pad">
+
+  <view class="hs-bar" wx:if="{{list.length}}">
+    <text class="hs-count">最近 {{list.length}} 条</text>
+    <text class="hs-clear" bindtap="onClear">清空</text>
+  </view>
+
+  <view class="hs-list" wx:if="{{list.length}}">
+    <view class="card hs-card" wx:for="{{list}}" wx:key="id" data-item="{{item}}" bindtap="onItem">
+      <view class="flex1 hs-main">
+        <view class="hs-title ellipsis">{{item.title}}</view>
+        <view class="hs-sub">{{item.type_text}} · {{item.time_text}}</view>
+      </view>
+      <text class="hs-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card" wx:else>
+    <view class="empty">
+      <view class="empty-icon">👣</view>
+      <view class="empty-text">还没有浏览记录，去看看闲置与动态吧</view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,37 @@
+<view wx:if="{{show}}" class="as-mask" catchtap="onClose">
+  <view class="as-sheet" catchtap="noop">
+    <view class="as-handle"></view>
+    <view class="as-head">
+      <text class="as-title">发起置换申请</text>
+      <text class="as-close" catchtap="onClose">✕</text>
+    </view>
+
+    <view class="as-lab">选择你的一件闲置作为交换物：<text wx:if="{{offerPostId}}" class="as-clear" catchtap="onClearOffer">取消选择 ✕</text></view>
+    <scroll-view wx:if="{{offers.length}}" scroll-x class="as-scroll" enable-flex>
+      <view
+        wx:for="{{offers}}"
+        wx:key="id"
+        class="as-offer {{offerPostId === item.id ? 'as-offer-on' : ''}}"
+        data-id="{{item.id}}"
+        data-title="{{item.title}}"
+        catchtap="onSelectOffer">
+        <view class="as-cover">
+          <image wx:if="{{item.images.length}}" class="as-img" src="{{item.images[0]}}" mode="aspectFill" />
+          <text wx:else class="as-ph">{{item.cover_text}}</text>
+        </view>
+        <view class="as-name">{{item.title}}</view>
+      </view>
+    </scroll-view>
+    <view wx:elif="{{loaded}}" class="as-none">
+      <view class="as-none-t">你还没有可交换的闲置</view>
+      <view class="as-none-btn" catchtap="goPublish">去发布一件闲置 ›</view>
+    </view>
+
+    <textarea class="as-textarea" value="{{message}}" bindinput="onMessageInput"
+      maxlength="200" placeholder="给对方留言…" />
+
+    <view class="as-guide">{{guideText}}</view>
+
+    <button class="as-submit" catchtap="onSubmit">{{submitting ? '提交中…' : '提交申请'}}</button>
+  </view>
+</view>

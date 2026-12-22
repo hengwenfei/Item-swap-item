@@ -1,0 +1,78 @@
+<view class="page page-pad">
+
+  <!-- 状态卡：已实名（绿） / 审核中 / 未通过 / 未认证 -->
+  <view class="vf-hero vf-hero-ok" wx:if="{{status === 'ok'}}">
+    <view class="vf-hero-tip">已完成</view>
+    <view class="vf-hero-title">你已通过实名认证 ✓</view>
+    <view class="vf-hero-desc">信息仅用于社区信任体系，不对外展示，可随时申请注销。</view>
+  </view>
+  <view class="vf-hero vf-hero-wait" wx:elif="{{status === 'pending'}}">
+    <view class="vf-hero-tip">审核中</view>
+    <view class="vf-hero-title">实名认证审核中</view>
+    <view class="vf-hero-desc">工作人员核实中，通常 1 个工作日内完成{{rewardOn ? '，通过后自动发放 ' + rewardText + ' 柚币' : ''}}。</view>
+  </view>
+  <view class="vf-hero vf-hero-no" wx:else>
+    <view class="vf-hero-tip">{{status === 'rejected' ? '上次认证未通过' : '未认证 · 建议完成'}}</view>
+    <view class="vf-hero-title">{{status === 'rejected' ? '根据驳回原因修改后重新提交' : '实名认证，让邻里更可信'}}</view>
+    <view class="vf-hero-desc" wx:if="{{status === 'rejected'}}">驳回原因：{{verifyRemark}}</view>
+    <view class="vf-hero-desc" wx:else>1 分钟完成，仅用于社区信任体系，不对外展示你的证件信息。</view>
+  </view>
+
+  <!-- 认证后你可以（已实名不渲染） -->
+  <block wx:if="{{status !== 'ok'}}">
+    <view class="vf-sec-title">认证后你可以</view>
+    <view class="card vf-bonus">
+      <view class="vf-bonus-item" wx:for="{{bonus}}" wx:key="title">
+        <view class="vf-bonus-ico">{{item.icon}}</view>
+        <view class="flex1">
+          <view class="vf-bonus-title">{{item.title}}</view>
+          <view class="vf-bonus-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 填写认证信息（已实名 / 审核中不渲染） -->
+  <block wx:if="{{status !== 'ok' && status !== 'pending'}}">
+    <view class="vf-sec-title">填写认证信息</view>
+    <view class="card vf-form">
+      <view class="vf-doc-head">上传小区凭证 · 可选，辅助人工复核</view>
+      <view class="vf-docs">
+        <view
+          class="vf-doc {{item.on ? 'on' : ''}}"
+          wx:for="{{docs}}"
+          wx:key="name"
+          data-v="{{item.name}}"
+          bindtap="onDoc"
+        >{{item.on ? '✓ ' : ''}}{{item.name}}</view>
+      </view>
+      <view class="vf-upload {{uploaded ? 'on' : ''}}" bindtap="onUpload">
+        <image wx:if="{{docPreview}}" class="vf-upload-img" src="{{docPreview}}" mode="aspectFill" />
+        <block wx:else>
+          <view class="vf-upload-ico">{{uploaded ? '✓' : '＋'}}</view>
+          <view class="vf-upload-text">{{uploaded ? '凭证已上传' : '点击上传凭证照片'}}</view>
+        </block>
+      </view>
+
+      <input class="vf-input" placeholder="真实姓名" value="{{realName}}" maxlength="{{maxName}}" bindinput="onName" />
+      <input class="vf-input" placeholder="身份证号（仅用于核验，不展示）" value="{{idCard}}" maxlength="{{maxIdCard}}" bindinput="onIdCard" />
+      <input class="vf-input" placeholder="房号 / 楼栋（用于业主校验，可跳过）" value="{{buildingRoom}}" maxlength="{{maxRoom}}" bindinput="onRoom" />
+
+      <!-- 人脸核验插件位（R9 二期接入，一期人工审核兜底） -->
+      <view class="vf-face" bindtap="onFace">
+        <view class="vf-face-ico">🙂</view>
+        <view class="flex1">
+          <view class="vf-face-title">点击进行人脸核验</view>
+          <view class="vf-face-desc">约 3 秒，仅核验活体，不留存影像</view>
+        </view>
+        <text class="tag">未核验</text>
+      </view>
+    </view>
+
+    <view class="vf-guide">🔒 {{tipText}}</view>
+
+    <view class="btn btn-primary btn-block vf-submit" bindtap="onSubmit">{{submitting ? '提交中…' : (rewardOn ? '提交认证（' + rewardText + ' 柚币）' : '提交认证')}}</view>
+    <view class="vf-later" bindtap="onBack">稍后再说，先浏览 ›</view>
+  </block>
+
+</view>

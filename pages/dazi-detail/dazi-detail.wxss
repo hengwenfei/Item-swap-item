@@ -1,0 +1,283 @@
+/**
+ * 搭子详情页样式（原型 daziDetail L898-923，px → rpx ×2，柚安觅色板）
+ * D5 降级：成员头像区 / 成团 tag / cur-max / 时间地点费用行 / 立即报名均不渲染。
+ */
+@import "../../styles/common.wxss";
+
+/* 待审 / 驳回状态条（仅本人与管理员可见的帖，诚实提示） */
+.dd-status {
+  margin: 24rpx 32rpx 0;
+  padding: 22rpx 28rpx;
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 25rpx;
+  line-height: 1.65;
+  border-radius: 28rpx;
+}
+
+.dd-status-r {
+  background: #FDECEA;
+  color: #D9534F;
+}
+
+.dd-card {
+  margin: 24rpx 32rpx 0;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+}
+
+/* 大图区：原型 ibox 190 → 380rpx；铺满不裁剪 */
+.dd-media {
+  display: block;
+  width: 100%;
+  height: 380rpx;
+  background: #F3F4F6;
+}
+
+.dd-m-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dd-m-emoji text {
+  font-size: 100rpx;
+}
+
+.dd-pad {
+  padding: 32rpx;
+}
+
+.dd-tags {
+  display: flex;
+  gap: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.dd-tag {
+  flex: none;
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  line-height: 1.6;
+}
+
+.dd-tag-y { background: #EAF6EF; color: #116E44; }
+.dd-tag-g { background: #EAF6EF; color: #116E44; }
+.dd-tag-n { background: #F3F4F6; color: #6B7280; }
+
+.dd-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  line-height: 1.5;
+}
+
+.dd-desc {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #1A1A1A;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.dd-views {
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+/* ---- 发起人行（原型 L917-918） ---- */
+.dd-owner {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 28rpx 32rpx;
+}
+
+.dd-o-av {
+  flex: none;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.dd-o-av-t {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.dd-o-txt {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  color: #6B7280;
+}
+
+.dd-o-name {
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.dd-o-arrow {
+  flex: none;
+  font-size: 32rpx;
+  color: #6B7280;
+}
+
+/* ---- 评论区 ---- */
+.dd-ctitle {
+  margin: 36rpx 36rpx 16rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.dd-composer {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 0 32rpx 24rpx;
+}
+
+.dd-input {
+  flex: 1;
+  min-width: 0;
+  height: 76rpx;
+  line-height: 76rpx;
+  padding: 0 30rpx;
+  background: #F3F4F6;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  color: #1A1A1A;
+}
+
+.dd-ph {
+  color: #9CA3AF;
+}
+
+/* 发送按钮：品牌绿实心 + 白字 */
+.dd-send {
+  flex: none;
+  height: 76rpx;
+  line-height: 76rpx;
+  padding: 0 36rpx;
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 700;
+  border-radius: 999rpx;
+}
+
+.dd-cwrap {
+  margin: 0 32rpx;
+}
+
+.dd-citem {
+  display: flex;
+  align-items: flex-start;
+  padding: 22rpx 4rpx;
+  border-bottom: 2rpx solid #E8EAED;
+}
+
+.dd-c-av {
+  flex: none;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.dd-c-body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.dd-c-head {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.dd-c-name {
+  font-size: 25rpx;
+  color: #6B7280;
+}
+
+.dd-c-badge {
+  font-size: 19rpx;
+  font-weight: 600;
+  padding: 2rpx 12rpx;
+  border-radius: 999rpx;
+  background: #EAF6EF;
+  color: #116E44;
+}
+
+.dd-c-txt {
+  margin-top: 8rpx;
+  font-size: 27rpx;
+  color: #1A1A1A;
+}
+
+.dd-c-side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 12rpx;
+}
+
+.dd-c-time {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.dd-c-del {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #D9534F;
+}
+
+.dd-c-empty {
+  padding: 42rpx 0;
+  text-align: center;
+  font-size: 25rpx;
+  color: #6B7280;
+}
+
+/* ---- 底部操作条：「咨询」+ 本人帖删除；「立即报名」缓做不渲染 ---- */
+.dd-actions {
+  gap: 20rpx;
+}
+
+.dd-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  background: #EAF6EF;
+  border: 3rpx solid #1FA45B;
+  border-radius: 44rpx;
+}
+
+.dd-btn-del {
+  flex: none;
+  width: 240rpx;
+  background: #FFFFFF;
+  border-color: #F7D2CF;
+  color: #D9534F;
+}

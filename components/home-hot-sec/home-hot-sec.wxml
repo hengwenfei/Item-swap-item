@@ -1,0 +1,93 @@
+<view class="hh-wrap">
+
+  <!-- 顶部：标题 + 时间范围 chips -->
+  <view class="hh-head">
+    <view class="hh-head-left">
+      <view class="hh-title">热心邻居榜</view>
+    </view>
+    <view class="hh-ranges">
+      <view
+        wx:for="{{ranges}}"
+        wx:key="value"
+        class="hh-chip {{range === item.value ? 'on' : ''}}"
+        data-v="{{item.value}}"
+        catchtap="onChip"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 我的排名卡：浅绿底 -->
+  <view wx:if="{{rows.length && meInfo}}" class="hh-me" catchtap="onMe">
+    <view class="hh-me-no">
+      <text class="hh-me-no-l">NO.</text>
+      <text class="hh-me-no-v">{{meInfo.rank ? meInfo.rank : '—'}}</text>
+    </view>
+    <view class="hh-me-body">
+      <view class="hh-me-line">
+        <text class="hh-me-title">{{meInfo.rank ? '本期热心榜 第 ' + meInfo.rank + ' 名' : '本期还未上榜'}}</text>
+        <text class="hh-me-total">/ {{meInfo.total}} 位</text>
+      </view>
+      <view class="hh-me-meta">🍊 {{meInfo.coins}} 柚币{{meInfo.rank ? ' · 已超过 ' + meInfo.beat + '% 的邻居' : ''}}</view>
+    </view>
+    <text class="hh-me-arrow">›</text>
+  </view>
+
+  <!-- 领奖台：前三名 + 金银铜边框 -->
+  <view wx:if="{{rows.length}}" class="hh-hero">
+    <view class="hh-hero-sub">{{rangeLabel}} · 热心荣誉</view>
+    <view class="hh-hero-main">累计 {{totalCoins}} 热心值</view>
+    <view class="hh-podium">
+      <view
+        class="hh-pod {{p.cls}}"
+        wx:for="{{podium}}"
+        wx:for-item="p"
+        wx:key="key"
+        data-uid="{{p.uid}}"
+        catchtap="onUser"
+      >
+        <text wx:if="{{p.crown}}" class="hh-crown">👑</text>
+        <text class="hh-medal">{{p.no}}</text>
+        <view class="hh-pod-av">{{p.av}}</view>
+        <view class="hh-pod-nm">{{p.name}}</view>
+        <view class="hh-pod-pt">{{p.coins}} 柚币</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 低语榜单：第 4 名起 -->
+  <view wx:if="{{rows.length}}" class="hh-list">
+    <view
+      class="hh-row"
+      wx:for="{{showRows}}"
+      wx:key="user_id"
+      data-uid="{{item.user_id}}"
+      catchtap="onUser"
+    >
+      <text class="hh-rank">{{item.rank}}</text>
+      <view class="hh-av">{{item.av}}</view>
+      <view class="hh-info">
+        <view class="hh-nm-line">
+          <text class="hh-nm">{{item.nickName}}</text>
+          <text wx:if="{{item.ownerVerified}}" class="hh-badge">已认证</text>
+        </view>
+        <view class="hh-bar"><view class="hh-bar-in" style="width: {{item.pct}}%"></view></view>
+      </view>
+      <text class="hh-coins">{{item.coins}}</text>
+    </view>
+
+    <view wx:if="{{meInfo}}" class="hh-row hh-row-me" catchtap="onMe">
+      <text class="hh-rank">{{meInfo.rank ? meInfo.rank : '—'}}</text>
+      <view class="hh-av">{{meInfo.av}}</view>
+      <view class="hh-info">
+        <view class="hh-nm-line"><text class="hh-nm">{{meInfo.name}}（我）</text></view>
+        <view class="hh-gap">{{meInfo.gapText}}</view>
+      </view>
+      <text class="hh-coins">{{meInfo.coins}}</text>
+    </view>
+
+    <view wx:if="{{hasMore}}" class="hh-more" catchtap="onMore">{{expanded ? '收起榜单 ⌃' : '查看完整榜单 ›'}}</view>
+  </view>
+
+  <view wx:if="{{!rows.length}}" class="hh-none">本期还没有邻居上榜，每日登录攒柚币就能上榜～</view>
+
+</view>

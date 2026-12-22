@@ -1,0 +1,138 @@
+/* 全局搜索：柚安觅色板字面量（原型 globalSearch / searchResultsHTML L1417-1446） */
+.page {
+  min-height: 100vh;
+  background: #FFFFFF;
+  padding-bottom: 40rpx;
+}
+
+/* ---------------- 搜索栏 ---------------- */
+.sbar {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 31rpx 15rpx;
+  background: #FFFFFF;
+}
+
+.sbox {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  padding: 0 23rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #E8EAED;
+}
+
+.sico {
+  width: 26rpx;
+  height: 26rpx;
+  flex: none;
+  margin-right: 12rpx;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5Q0EzQUYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48Y2lyY2xlIGN4PSIxMSIgY3k9IjExIiByPSI3Ii8+PHBhdGggZD0ibTIwIDIwLTMuNS0zLjUiLz48L3N2Zz4=") no-repeat center / 26rpx 26rpx;
+}
+
+.sinput {
+  flex: 1;
+  min-width: 0;
+  font-size: 25rpx;
+  color: #1A1A1A;
+}
+
+.sph {
+  color: #9CA3AF;
+}
+
+.sclear {
+  flex: none;
+  padding: 0 6rpx;
+  font-size: 25rpx;
+  color: #9CA3AF;
+}
+
+.scancel {
+  flex: none;
+  margin-left: 20rpx;
+  font-size: 27rpx;
+  color: #116E44;
+}
+
+/* ---------------- 搜索历史 / 提示 ---------------- */
+.shistory {
+  padding: 28rpx 31rpx 0;
+}
+
+.sh-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+  font-size: 26rpx;
+  color: #1A1A1A;
+}
+
+.sh-clear {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.sh-chips {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.sh-chip {
+  max-width: 100%;
+  margin: 0 16rpx 16rpx 0;
+  padding: 12rpx 26rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #E8EAED;
+  font-size: 25rpx;
+  color: #6B7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stip {
+  padding: 123rpx 40rpx 0;
+  text-align: center;
+  font-size: 25rpx;
+  color: #9CA3AF;
+}
+
+/* ---------------- 结果：类型分组 + 白卡条目 ---------------- */
+.s-count {
+  padding: 27rpx 31rpx 8rpx;
+  font-size: 25rpx;
+  color: #6B7280;
+}
+
+.gsec-h {
+  margin: 31rpx 31rpx 12rpx;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.gcard {
+  margin: 0 31rpx 15rpx;
+  padding: 23rpx 27rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #E8EAED;
+  border-radius: 35rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.02);
+}
+
+.gcard-t {
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1A1A1A;
+}
+
+.gcard-s {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #9CA3AF;
+}

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "礼品详情",
+  "usingComponents": {
+    "flow-bar": "/components/flow-bar/flow-bar",
+    "cmt-sheet": "/components/cmt-sheet/cmt-sheet"
+  }
+}

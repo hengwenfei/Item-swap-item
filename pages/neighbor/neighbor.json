@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "邻里帮",
+  "usingComponents": {
+    "home-banner": "/components/home-banner/home-banner",
+    "nb-idle-card": "/components/nb-idle-card/nb-idle-card",
+    "nb-want-card": "/components/nb-want-card/nb-want-card",
+    "nb-dazi-card": "/components/nb-dazi-card/nb-dazi-card"
+  }
+}

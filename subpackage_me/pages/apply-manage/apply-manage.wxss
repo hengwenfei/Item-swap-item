@@ -1,0 +1,103 @@
+@import "../../../styles/common.wxss";
+
+/* ---------- 待处理角标 ---------- */
+.pending {
+  display: flex;
+  align-items: center;
+  background: #fdecec;
+  border-radius: 16rpx;
+  padding: 18rpx 24rpx;
+}
+.pending-dot {
+  min-width: 36rpx;
+  height: 36rpx;
+  padding: 0 8rpx;
+  border-radius: 18rpx;
+  background: #D9534F;
+  color: #fff;
+  font-size: 22rpx;
+  line-height: 36rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+.pending-txt { margin-left: 12rpx; font-size: 24rpx; color: #D9534F; }
+
+/* ---------- 按帖子过滤条 ---------- */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 18rpx 24rpx;
+}
+.filter-txt { flex: 1; min-width: 0; font-size: 24rpx; color: #6B7280; }
+.filter-clear { margin-left: 16rpx; font-size: 24rpx; color: #116E44; }
+
+/* ---------- 申请卡片 ---------- */
+.ai { margin-bottom: 20rpx; }
+.ai-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ai-nick { font-size: 28rpx; font-weight: 600; color: #1A1A1A; }
+
+/* 关联帖子（可点） */
+.ai-post {
+  display: flex;
+  align-items: center;
+  background: #F3F4F6;
+  border-radius: 14rpx;
+  padding: 16rpx;
+}
+/* 纯 CSS 占位封面：闲置绿调 / 求物蓝调，不引用任何图片资源 */
+.ai-ph {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 12rpx;
+  background: linear-gradient(135deg, #F3F4F6, #E8EAED);
+  color: #9CA3AF;
+  font-size: 36rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ai-ph-want { background: linear-gradient(135deg, #F3F4F6, #E8EAED); color: #9CA3AF; }
+.ai-ptitle { font-size: 26rpx; color: #1A1A1A; }
+
+/* 留言 */
+.ai-msg {
+  background: #F3F4F6;
+  border-radius: 14rpx;
+  padding: 16rpx 20rpx;
+  font-size: 26rpx;
+  line-height: 38rpx;
+  color: #6B7280;
+}
+
+/* 交换物 */
+.ai-offer { font-size: 24rpx; color: #6B7280; }
+
+/* 拒绝 / 终止理由 */
+.ai-reason { font-size: 22rpx; color: #D9534F; line-height: 32rpx; }
+
+/* ---------- 操作按钮区：右对齐、可换行 ---------- */
+.ops {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  border-top: 2rpx solid #F3F4F6;
+  padding-top: 4rpx;
+  margin-top: 20rpx;
+}
+.op { margin-left: 16rpx; margin-top: 16rpx; flex-shrink: 0; }

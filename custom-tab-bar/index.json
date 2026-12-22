@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "pub-sheet": "/components/pub-sheet/pub-sheet"
+  }
+}

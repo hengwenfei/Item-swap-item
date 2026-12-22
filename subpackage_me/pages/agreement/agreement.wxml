@@ -1,0 +1,31 @@
+<!-- 免责声明与社区公约：分节卡片 + 编号条款，confirm=1 时底部显示同意操作栏 -->
+<view class="page">
+
+  <safety-banner type="info" text="请完整阅读以下条款，点击同意即视为你已接受全部约定" />
+
+  <view class="page-pad">
+
+    <view class="ag-hd">
+      <view class="ag-title">{{pageTitle}}</view>
+      <view class="ag-sub">{{pageSub}} · 生效日期 {{today}}</view>
+    </view>
+
+    <view class="card ag-card" wx:for="{{sections}}" wx:for-item="sec" wx:key="title">
+      <view class="card-title">{{sec.title}}</view>
+      <view class="ag-line" wx:for="{{sec.items}}" wx:for-item="line" wx:key="*this">{{line}}</view>
+    </view>
+
+    <view class="ag-end">— 以上条款已阅读完毕 —</view>
+
+  </view>
+
+  <block wx:if="{{showFooter}}">
+    <view class="footer-holder"></view>
+    <view class="footer-bar">
+      <view class="btn btn-primary btn-block btn-lg {{submitting ? 'btn-disabled' : ''}}" bindtap="onAgree">
+        {{agreed ? '已同意，返回' : '我已阅读并同意'}}
+      </view>
+    </view>
+  </block>
+
+</view>

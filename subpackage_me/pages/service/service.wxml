@@ -1,0 +1,35 @@
+<view class="page page-pad">
+
+  <!-- 客服卡：柚子形象 + 名称 + 三项圆形入口（原型 service L2354-2375；SVG 图标走 CSS 背景，image 组件不渲染 SVG） -->
+  <view class="card sv-hero">
+    <view class="sv-hero-avatar"></view>
+    <view class="sv-hero-name">柚安觅客服 · 小柚</view>
+    <view class="sv-hero-sub">工作日 9:00-18:00 · 一般 5 分钟内响应</view>
+
+    <view class="sv-ops">
+      <view class="sv-op" bindtap="onChat">
+        <view class="sv-op-ico"><view class="sv-ic sv-ic-service"></view></view>
+        <view class="sv-op-label">在线客服</view>
+      </view>
+      <view class="sv-op" bindtap="onCall">
+        <view class="sv-op-ico"><view class="sv-ic sv-ic-phone"></view></view>
+        <view class="sv-op-label">电话客服</view>
+      </view>
+      <view class="sv-op" bindtap="onWx">
+        <view class="sv-op-ico"><view class="sv-ic sv-ic-qr"></view></view>
+        <view class="sv-op-label">企业微信</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 常见问题 -->
+  <view class="card sv-faq">
+    <block wx:for="{{faq}}" wx:key="q">
+      <view class="sv-faq-item">
+        <view class="sv-faq-q">Q：{{item.q}}</view>
+        <view class="sv-faq-a">A：{{item.a}}</view>
+      </view>
+    </block>
+  </view>
+
+</view>

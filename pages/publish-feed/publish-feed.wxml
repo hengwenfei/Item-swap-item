@@ -1,0 +1,137 @@
+<!-- 发动态：标题 + 正文 + 图片九宫格 + 标签（单选）→ 下一步 → 大字报预览 → 确认 -->
+<view class="page pfeed">
+
+  <!-- ================= 编辑态 ================= -->
+  <block wx:if="{{!preview}}">
+    <view class="verify-banner" wx:if="{{needVerify}}">🪪 实名认证后即可发布，请前往「我的-实名认证」完成认证</view>
+
+    <view class="pf-body">
+      <view class="pf-card">
+        <view class="pf-field">
+          <view class="pf-label">标题</view>
+          <input
+            class="pf-inp"
+            value="{{title}}"
+            maxlength="30"
+            placeholder="给这条新鲜事起个标题"
+            placeholder-class="form-placeholder"
+            bindinput="onTitle"
+          />
+        </view>
+
+        <view class="pf-field">
+          <view class="pf-label">正文</view>
+          <textarea
+            class="pf-inp pf-textarea"
+            placeholder="写点什么，或提个问题…"
+            placeholder-class="form-placeholder"
+            maxlength="{{contentMax}}"
+            value="{{content}}"
+            bindinput="onContent"
+          ></textarea>
+          <view class="form-counter">{{contentLen}}/{{contentMax}}</view>
+        </view>
+
+        <view class="pf-field">
+          <view class="pf-label-row">
+            <text class="pf-label">图片</text>
+            <text class="pf-hint">可选 1-9 张 · 不上传则自动生成大字报</text>
+          </view>
+          <media-uploader
+            value="{{media}}"
+            max="{{imgMax}}"
+            bind:change="onMedia"
+          />
+        </view>
+
+        <view class="pf-field">
+          <view class="pf-label-row">
+            <text class="pf-label">标签</text>
+            <text class="pf-hint">只能选择一个标签哦</text>
+          </view>
+          <view class="pf-tags">
+            <view
+              wx:for="{{cats}}"
+              wx:key="*this"
+              class="chip {{cat === item ? 'chip-active' : ''}}"
+              data-cat="{{item}}"
+              bindtap="onCat"
+            >{{item}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="check-line pf-agree" bindtap="onAgree">
+        <view class="check-box {{agreed ? 'check-box-on' : ''}}"></view>
+        <view class="check-text">本人确认所发布信息真实，同意平台仅提供信息撮合服务</view>
+      </view>
+
+      <button class="btn pf-next" bindtap="onNext">下一步 ›</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="pf-pv">
+      <!-- 有图：三列图片预览 -->
+      <view class="pf-pv-photos" wx:if="{{media.length}}">
+        <view class="pf-pv-photo" wx:for="{{media}}" wx:key="url">
+          <image
+            wx:if="{{item.poster || item.type !== 'video'}}"
+            class="pf-pv-img"
+            src="{{item.poster || item.url}}"
+            mode="aspectFill"
+          />
+          <view wx:else class="pf-pv-video">🎬</view>
+          <view wx:if="{{item.type === 'video'}}" class="pf-pv-badge">▶</view>
+        </view>
+      </view>
+
+      <block wx:else>
+        <view class="pf-poster" style="background: {{tpl.bg}}">
+          <view class="pf-poster-q" style="color: {{tpl.q}}">❝</view>
+          <view class="pf-poster-main">
+            <view class="pf-poster-t {{posterCls}}" style="color: {{tpl.fg}}">{{posterText}}</view>
+          </view>
+          <view class="pf-poster-foot" style="color: {{tpl.q}}">
+            <text class="pf-poster-deco">{{tpl.deco}}</text>
+            <text class="pf-poster-brand">柚安觅{{communityName ? ' · ' + communityName : ''}}</text>
+          </view>
+        </view>
+
+        <view class="pf-tpl-head">
+          <text class="pf-tpl-tip">选一个喜欢的卡片</text>
+          <text class="pf-tpl-name">{{tpl.name}}</text>
+        </view>
+
+        <scroll-view class="pf-thumbs" scroll-x enhanced show-scrollbar="{{false}}">
+          <view
+            wx:for="{{tpls}}"
+            wx:key="name"
+            class="pf-thumb {{tplIndex === index ? 'on' : ''}}"
+            data-index="{{index}}"
+            bindtap="onTpl"
+          >
+            <view class="pf-thumb-box" style="background: {{item.bg}}">
+              <view class="pf-thumb-q" style="color: {{item.q}}">❝</view>
+              <view class="pf-thumb-t" style="color: {{item.fg}}">{{sample}}</view>
+            </view>
+            <view class="pf-thumb-nm">{{item.name}}</view>
+          </view>
+        </scroll-view>
+      </block>
+
+      <view class="pf-pv-title" wx:if="{{displayTitle}}">{{displayTitle}}</view>
+      <view class="pf-pv-text" wx:if="{{content}}">{{content}}</view>
+      <view class="pf-pv-tags">
+        <text class="pf-tag">#{{cat}}</text>
+      </view>
+    </view>
+
+    <view class="pf-holder"></view>
+    <view class="pf-footer">
+      <view class="pf-edit" bindtap="onEditPreview">✎</view>
+      <view class="pf-confirm" bindtap="onSubmit">✓ 确认</view>
+    </view>
+  </block>
+
+</view>

@@ -1,0 +1,13 @@
+<view class="fb-wrap">
+  <view class="fb-head">
+    <text class="fb-title">{{title}}</text>
+    <text class="fb-now">{{labels[step]}}</text>
+  </view>
+  <view class="fb-line">
+    <view class="fb-item" wx:for="{{labels}}" wx:key="*this">
+      <view wx:if="{{index > 0}}" class="fb-track {{index <= step ? 'on' : ''}}"></view>
+      <view class="fb-dot {{index === step ? 'cur' : index < step ? 'on' : ''}}">{{index + 1}}</view>
+      <view class="fb-name {{index <= step ? 'on' : ''}} {{index === step ? 'cur' : ''}}">{{item}}</view>
+    </view>
+  </view>
+</view>

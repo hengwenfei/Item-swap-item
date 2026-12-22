@@ -1,0 +1,110 @@
+/* 求物瀑布流卡：珊瑚橘底 + 深色字（对齐需求：求物卡珊瑚橘调 #E8836F） */
+.wc-card {
+  padding: 27rpx 24rpx 24rpx;
+  background: #E8836F;
+  border: 2rpx solid #DE6F58;
+  border-radius: 32rpx;
+  box-shadow: 0 4rpx 15rpx rgba(217, 83, 79, 0.12);
+}
+
+/* 已完成：同色系降饱和，保持深色字可读 */
+.wc-card.wc-done {
+  background: #E3B4A7;
+  border-color: #D49E90;
+}
+
+.wc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.wc-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wc-tag {
+  flex: none;
+  margin-top: 2rpx;
+  font-size: 21rpx;
+  font-weight: 700;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.62);
+  color: #1A1A1A;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.wc-desc {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  color: #1A1A1A;
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wc-card.wc-done .wc-desc {
+  color: #5B3A33;
+}
+
+.wc-foot {
+  display: flex;
+  align-items: center;
+  gap: 9rpx;
+  margin-top: 18rpx;
+}
+
+.wc-av {
+  flex: none;
+  width: 38rpx;
+  height: 38rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.62);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wc-av-img {
+  width: 100%;
+  height: 100%;
+}
+
+.wc-av-ch {
+  font-size: 19rpx;
+  color: #1A1A1A;
+}
+
+.wc-user {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 22rpx;
+  color: #4A2A22;
+}
+
+.wc-cat {
+  flex: none;
+  font-size: 21rpx;
+  padding: 3rpx 10rpx;
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.55);
+  color: #1A1A1A;
+}

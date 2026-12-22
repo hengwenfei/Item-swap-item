@@ -1,0 +1,57 @@
+<!-- 社区资讯列表：轻简文字分类 + 行式资讯 + 白卡空态 + 纠错卡 -->
+<view class="page">
+
+  <scroll-view class="nwl-chips" scroll-x enhanced show-scrollbar="{{false}}">
+    <view
+      wx:for="{{cats}}"
+      wx:key="*this"
+      class="nwl-chip {{cat === item ? 'on' : ''}}"
+      data-cat="{{item}}"
+      bindtap="onCat"
+    >{{item}}</view>
+  </scroll-view>
+
+  <!-- 商家：一店一卡（原型 merchantRow L788-802） -->
+  <view class="nwl-mcards" wx:if="{{rows.length && cat === '商家'}}">
+    <view
+      wx:for="{{rows}}"
+      wx:key="id"
+      class="nwl-mcard"
+      data-id="{{item.id}}"
+      bindtap="onMerchant"
+    >
+      <view class="nwl-mmain">
+        <view class="nwl-mtitle">{{item.displayName}}</view>
+        <view class="nwl-mmeta">{{item.metaText}}</view>
+      </view>
+      <view class="nwl-mside">
+        <view class="nwl-mthumb" style="background: {{item.iconBg}}">
+          <image wx:if="{{item.thumb}}" class="nwl-mimg" src="{{item.thumb}}" mode="aspectFill" />
+          <text wx:else>{{item.icon}}</text>
+        </view>
+        <text class="nwl-mstatus {{item.statusCls}}">{{item.statusText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 街道 / 物业 / 周边设施：白卡行式列表 -->
+  <view class="nwl-card" wx:elif="{{rows.length}}">
+    <news-row
+      wx:for="{{rows}}"
+      wx:key="id"
+      item="{{item}}"
+      first="{{index === 0}}"
+      bind:tap="onItem"
+    />
+  </view>
+
+  <view class="nwl-empty" wx:else>
+    <view class="nwl-empty-txt">本小区暂无该分类资讯</view>
+    <view class="nwl-empty-act" bindtap="onProvide">我来提供 ›</view>
+  </view>
+
+  <view class="nwl-fixcard" bindtap="onFix">
+    发现信息不准确？<text class="nwl-fixlink">提交纠错{{fixText}} ›</text>
+  </view>
+
+</view>

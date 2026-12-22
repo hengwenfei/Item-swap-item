@@ -1,0 +1,184 @@
+@import "../../styles/common.wxss";
+
+/* 添加小区页：对齐原型 index1.html addCommunity 视图 */
+.ca {
+  padding: 23rpx 31rpx 46rpx;
+  box-sizing: border-box;
+}
+
+.ca-guide {
+  padding: 21rpx 27rpx;
+  margin-bottom: 23rpx;
+  border-radius: 27rpx;
+  background: #EAF6EF;
+  font-size: 24rpx;
+  line-height: 1.65;
+  color: #6B7280;
+}
+
+/* 已加入：吸顶，滚候选列表时始终可见（左右负边距让白底铺满屏宽） */
+.ca-mine {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0 -31rpx;
+  padding: 4rpx 31rpx 6rpx;
+  background: #FFFFFF;
+}
+
+/* 吸顶块内的标题收紧上边距，避免首个子元素 margin 外溢 */
+.ca-mine .ca-sec {
+  margin: 18rpx 8rpx 15rpx;
+}
+
+.ca-search {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  padding: 4rpx 31rpx;
+  margin-bottom: 23rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 999rpx;
+}
+
+.ca-search-ic {
+  width: 28rpx;
+  height: 28rpx;
+  flex: none;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5Q0EzQUYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48Y2lyY2xlIGN4PSIxMSIgY3k9IjExIiByPSI3Ii8+PHBhdGggZD0ibTIwIDIwLTMuNS0zLjUiLz48L3N2Zz4=") no-repeat center / 28rpx 28rpx;
+}
+
+.ca-search-inp {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0;
+  font-size: 27rpx;
+}
+
+.ca-search-x {
+  flex: none;
+  padding: 0 8rpx;
+  font-size: 25rpx;
+  color: #9CA3AF;
+}
+
+.ca-search-act {
+  flex: none;
+  padding: 8rpx 21rpx;
+  border-radius: 25rpx;
+  background: #EAF6EF;
+  font-size: 24rpx;
+  color: #116E44;
+}
+
+.ca-search-act-on {
+  background: #1FA45B;
+  color: #FFFFFF;
+}
+
+.ca-loc-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15rpx 27rpx;
+  margin-bottom: 23rpx;
+  border-radius: 27rpx;
+  background: #EAF6EF;
+  font-size: 23rpx;
+  color: #6B7280;
+}
+
+.ca-loc-x {
+  flex: none;
+  margin-left: 15rpx;
+  color: #116E44;
+}
+
+.ca-more {
+  text-align: center;
+  font-size: 23rpx;
+  color: #9CA3AF;
+  padding: 23rpx 0;
+  border-top: 2rpx solid #E8EAED;
+}
+
+/* 已加入的项：不剔除、只禁用，靠双类名压过 .ca-join 的绿底 */
+.ca-join.ca-join-off {
+  background: #F3F4F6;
+  color: #9CA3AF;
+  font-weight: 400;
+}
+
+.ca-list {
+  overflow: hidden;
+}
+
+.ca-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 27rpx 31rpx;
+}
+
+.ca-line {
+  border-top: 2rpx solid #E8EAED;
+}
+
+.ca-info {
+  flex: 1;
+}
+
+.ca-name {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.ca-cur {
+  margin-left: 12rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  background: #1FA45B;
+  font-size: 21rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.ca-meta {
+  font-size: 24rpx;
+  color: #6B7280;
+  margin-top: 4rpx;
+}
+
+.ca-join {
+  padding: 8rpx 23rpx;
+  border-radius: 999rpx;
+  background: #1FA45B;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  flex: none;
+}
+
+.ca-remove {
+  padding: 8rpx 23rpx;
+  font-size: 25rpx;
+  color: #9CA3AF;
+  flex: none;
+}
+
+.ca-sec {
+  margin: 31rpx 8rpx 15rpx;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #6B7280;
+}
+
+.ca-empty {
+  text-align: center;
+  font-size: 25rpx;
+  color: #9CA3AF;
+  padding: 50rpx 0;
+}

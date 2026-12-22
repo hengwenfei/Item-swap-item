@@ -1,0 +1,537 @@
+/**
+ * 资讯详情页样式（原型 newsDetail L1638-1665 / streetDetail L814-849 / merchantDetail L940-1008，px → rpx ×1.923）
+ */
+@import "../../styles/common.wxss";
+
+.nd-page {
+  padding: 0;
+}
+
+/* ---- 自定义顶栏 fd-top（原型 L951-957 / L155） ---- */
+.nd-top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 17rpx;
+  padding: 10rpx 27rpx;
+  background: #FFFFFF;
+  border-bottom: 2rpx solid #E8EAED;
+  box-sizing: border-box;
+}
+
+/* 返回：88rpx 点击热区，内部 64rpx 圆形视觉，图标 44rpx */
+.nd-back {
+  flex: none;
+  width: 88rpx;
+  height: 88rpx;
+  margin-left: -14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nd-back-ico {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #F3F4F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  line-height: 1;
+  color: #1A1A1A;
+}
+
+.nd-top-ic {
+  flex: none;
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 17rpx;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 29rpx;
+}
+
+.nd-top-ic-img {
+  width: 100%;
+  height: 100%;
+}
+
+.nd-top-t {
+  flex: 1;
+  min-width: 0;
+  height: 56rpx;
+  line-height: 56rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  white-space: nowrap;
+}
+
+/* 更多：商家详情右侧「⋯」（原型 fd-top） */
+.nd-top-more {
+  flex: none;
+  padding: 0 6rpx;
+  font-size: 34rpx;
+  line-height: 1;
+  color: #6B7280;
+}
+
+.nd-top-btn {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 56rpx;
+  min-width: 56rpx;
+  height: 56rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38rpx;
+  line-height: 1;
+  color: #1A1A1A;
+}
+
+/* 原生 share 按钮去默认样式；位于顶栏最右 */
+.nd-top-share {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  font-weight: 400;
+}
+
+.nd-top-share::after {
+  border: none;
+}
+
+.nd-top-share-ico {
+  display: block;
+  width: 38rpx;
+  height: 38rpx;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1A1A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2 11 13'/%3E%3Cpath d='M22 2l-7 20-4-9-9-4 20-7z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* 街道 / 物业 / 活动：顶栏收藏（原型 infoNav 柚黄点亮态） */
+.nd-top-fav-on {
+  color: #F9CF4B;
+}
+
+/* ---- 头图 ---- */
+.nd-hero {
+  position: relative;
+  margin: 23rpx 31rpx 0;
+  height: 346rpx;
+  border-radius: 35rpx;
+  overflow: hidden;
+}
+
+.nd-sw {
+  width: 100%;
+  height: 100%;
+}
+
+.nd-img {
+  width: 100%;
+  height: 100%;
+}
+
+.nd-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000000;
+}
+
+.nd-emoji {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.nd-emoji text {
+  font-size: 96rpx;
+}
+
+.nd-emoji-s {
+  margin-top: 8rpx;
+  font-size: 27rpx;
+  color: #116E44;
+}
+
+.nd-alert-tag {
+  position: absolute;
+  top: 23rpx;
+  left: 23rpx;
+}
+
+/* ---- 标题 / 来源 ---- */
+.nd-body {
+  padding: 23rpx 35rpx 0;
+}
+
+.nd-title {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+  line-height: 1.5;
+}
+
+.nd-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 19rpx;
+}
+
+.nd-cat {
+  flex: none;
+}
+
+/* 商家已过营业时间：灰底灰字（营业中不展示任何状态） */
+.nd-closed {
+  flex: none;
+  margin-left: 10rpx;
+  background: #F3F4F6;
+  color: #9A9890;
+}
+
+.nd-meta-t {
+  margin-left: 12rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+/* ---- 灰边框信息块 ---- */
+.nd-block {
+  margin-top: 24rpx;
+  padding: 8rpx 26rpx;
+  border: 2rpx solid #E8EAED;
+  border-radius: 26rpx;
+  background: #FFFFFF;
+}
+
+.nd-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #E8EAED;
+}
+
+.nd-row-last {
+  border-bottom: none;
+}
+
+.nd-row-l {
+  width: 140rpx;
+  flex: none;
+  font-size: 24rpx;
+  color: #6B7280;
+  line-height: 1.7;
+}
+
+.nd-row-v {
+  flex: 1;
+  min-width: 0;
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  line-height: 1.7;
+}
+
+.nd-tel-num {
+  color: #116E44;
+  text-decoration: underline;
+}
+
+/* ---- 正文 ---- */
+.nd-content {
+  margin-top: 26rpx;
+}
+
+.nd-para {
+  font-size: 28rpx;
+  color: #1A1A1A;
+  line-height: 2;
+}
+
+.nd-para + .nd-para {
+  margin-top: 18rpx;
+}
+
+.nd-src,
+.nd-scope {
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+  line-height: 1.9;
+}
+
+/* ---- 商家店内推荐 ---- */
+.nd-reco {
+  padding: 24rpx 26rpx 26rpx;
+}
+
+.nd-reco-h {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #116E44;
+  letter-spacing: 0.5rpx;
+  margin: 8rpx 0 14rpx;
+}
+
+.nd-reco-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  background: #F3F4F6;
+  border-radius: 16rpx;
+}
+
+.nd-reco-l {
+  flex: none;
+  width: 150rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.nd-reco-v {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.nd-reco-t {
+  font-size: 26rpx;
+  color: #1A1A1A;
+  line-height: 1.8;
+}
+
+/* ---- 商家实拍图三列（原型 merchantDetail L984-986） ---- */
+.nd-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15rpx;
+  margin-top: 31rpx;
+}
+
+.nd-photo {
+  width: 100%;
+  height: 192rpx;
+  border-radius: 23rpx;
+  background: #F3F4F6;
+}
+
+/* ---- 街道 / 物业信息块 ---- */
+.nd-info {
+  padding: 22rpx 26rpx;
+  background: #F3F4F6;
+  border-color: #E8EAED;
+}
+
+.nd-info-row {
+  font-size: 25rpx;
+  color: #6B7280;
+  line-height: 1.9;
+}
+
+/* ---- 导航块 ---- */
+.nd-map {
+  position: relative;
+  margin-top: 27rpx;
+  height: 231rpx;
+  border-radius: 35rpx;
+  background: #F3F4F6;
+  overflow: hidden;
+}
+
+.nd-map-ico {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  font-size: 69rpx;
+}
+
+.nd-map-tip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* ---- 评论列表 ---- */
+.nd-cmt-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 38rpx;
+  padding-top: 26rpx;
+  border-top: 2rpx solid #E8EAED;
+}
+
+.nd-cmt-t {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.nd-cmt-s {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.nd-cmt-list {
+  margin-top: 8rpx;
+}
+
+.nd-cmt {
+  display: flex;
+  align-items: flex-start;
+  padding: 24rpx 0;
+  border-bottom: 2rpx solid #F3F4F6;
+}
+
+.nd-cmt-av {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  flex: none;
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 28rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.nd-cmt-av-img {
+  width: 100%;
+  height: 100%;
+}
+
+.nd-cmt-body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 18rpx;
+}
+
+.nd-cmt-name {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.nd-cmt-txt {
+  margin-top: 6rpx;
+  font-size: 28rpx;
+  color: #1A1A1A;
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+.nd-cmt-cm {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+.nd-cmt-reply {
+  margin-left: 26rpx;
+  color: #116E44;
+  font-weight: 600;
+}
+
+.nd-cmt-empty {
+  padding: 50rpx 0;
+  text-align: center;
+  font-size: 25rpx;
+  color: #9CA3AF;
+}
+
+/* ---- 固定评论栏 ---- */
+.nd-foot {
+  padding: 14rpx 26rpx calc(14rpx + env(safe-area-inset-bottom));
+}
+
+.nd-bar-inp {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  padding: 0 22rpx 0 14rpx;
+  background: #F3F4F6;
+  border-radius: 999rpx;
+}
+
+.nd-bar-ico {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #F9CF4B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  flex: none;
+}
+
+.nd-bar-ph {
+  margin-left: 12rpx;
+  font-size: 25rpx;
+  color: #9CA3AF;
+}
+
+.nd-bar-act {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 66rpx;
+  margin-left: 10rpx;
+}
+
+.nd-bar-ic {
+  font-size: 32rpx;
+  line-height: 1.2;
+  color: #6B7280;
+}
+
+.nd-bar-ic.on {
+  color: #F9CF4B;
+}
+
+.nd-bar-n {
+  font-size: 19rpx;
+  color: #6B7280;
+  line-height: 1.4;
+}

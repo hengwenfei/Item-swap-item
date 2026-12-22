@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "免责声明与社区公约",
+  "usingComponents": {
+    "safety-banner": "../../../components/safety-banner/safety-banner"
+  }
+}

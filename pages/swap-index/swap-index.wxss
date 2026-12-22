@@ -1,0 +1,53 @@
+@import "../../styles/common.wxss";
+
+/* ------- 吸顶容器 ------- */
+.top { position:sticky; top:0; z-index:40; background:#fff; border-bottom:1rpx solid #E8EAED; }
+
+/* ------- 社区闲置 / 找搭子 大切换卡（原型 nbBlocks） ------- */
+.nb-switch { display:flex; gap:20rpx; padding:20rpx 24rpx 4rpx; }
+.nb-sw-card { flex:1; padding:24rpx 20rpx; border-radius:28rpx; text-align:center;
+  font-size:32rpx; font-weight:600; color:#6B7280; background:#fff; border:2rpx solid #E8EAED;
+  display:flex; align-items:center; justify-content:center; gap:12rpx; }
+.nb-sw-on { background:#1FA45B; border-color:#1FA45B; color:#fff; font-weight:800; }
+.nb-sw-soon { background:#fff; border-color:#E8EAED; color:#9CA3AF; }
+.nb-sw-tag { font-size:20rpx; padding:4rpx 12rpx; border-radius:12rpx; background:#F3F4F6; color:#9CA3AF; }
+
+/* ------- 搜索行 + 卖租送小分段（同行，原型 nbBlocks 第二行） ------- */
+.hd { display:flex; align-items:center; gap:16rpx; padding:16rpx 24rpx; }
+.search { flex:1; min-width:0; display:flex; align-items:center; height:64rpx; padding:0 16rpx;
+  background:#F3F4F6; border-radius:32rpx; }
+.s-ico { width:32rpx; height:32rpx; line-height:32rpx; text-align:center; border-radius:50%;
+  background:#9CA3AF; color:#fff; font-size:18rpx; margin-right:12rpx; flex-shrink:0; }
+.s-input { flex:1; min-width:0; font-size:26rpx; color:#1A1A1A; height:64rpx; line-height:64rpx; }
+.s-ph { color:#9CA3AF; font-size:26rpx; }
+.s-clear { width:36rpx; height:36rpx; line-height:32rpx; text-align:center; border-radius:50%;
+  background:#E8EAED; color:#fff; font-size:26rpx; margin-left:8rpx; flex-shrink:0; }
+.hd-op { flex-shrink:0; font-size:24rpx; color:#6B7280; padding:8rpx 14rpx; }
+
+/* 卖/租/送 小分段（seg mini：灰底胶囊，选中深绿实心白字） */
+.nb-modes { display:flex; gap:8rpx; flex-shrink:0; }
+.nb-seg { padding:8rpx 20rpx; border-radius:999rpx; font-size:24rpx; color:#6B7280;
+  background:#F3F4F6; border:2rpx solid transparent; line-height:1.4; }
+.nb-seg-on { background:#1FA45B; color:#fff; font-weight:700; }
+
+/* ------- 定位条 ------- */
+.loc { display:flex; align-items:center; padding:12rpx 24rpx; }
+.loc-dot { width:12rpx; height:12rpx; border-radius:50%; background:#9CA3AF; margin-right:12rpx; flex-shrink:0; }
+.loc-dot-on { background:#1FA45B; }
+.loc-text { flex:1; min-width:0; font-size:22rpx; color:#6B7280; }
+.loc-btn { flex-shrink:0; font-size:22rpx; color:#1FA45B; padding-left:20rpx; }
+
+/* ------- 列表头部：共 N 件（原型 nbSwap） ------- */
+.list-head { padding:20rpx 32rpx 0; font-size:24rpx; color:#9CA3AF; }
+.list-head-tip { color:#116E44; font-weight:600; }
+
+/* ------- 列表：两列网格 ------- */
+.list { padding:12rpx 32rpx 180rpx; display:flex; flex-wrap:wrap; gap:20rpx; }
+.list goods-card { width:calc(50% - 10rpx); margin-bottom:0; }
+
+/* ------- 悬浮发布按钮 ------- */
+.fab { position:fixed; right:32rpx; bottom:calc(48rpx + env(safe-area-inset-bottom)); z-index:50;
+  width:112rpx; height:112rpx; border-radius:50%; background:#1FA45B; color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8rpx 24rpx rgba(31,157,99,.4); }
+.fab-plus { font-size:48rpx; line-height:48rpx; font-weight:300; }

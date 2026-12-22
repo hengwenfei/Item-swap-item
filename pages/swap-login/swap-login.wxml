@@ -1,0 +1,88 @@
+<!-- 登录页：宿主模式整页降级为提示；独立模式展示手机号 + 验证码表单 -->
+<view class="page">
+
+  <block wx:if="{{isHost}}">
+    <view class="lg-host">
+      <empty-state
+        icon="宿"
+        text="已由宿主小程序完成身份校验，无需重复登录"
+        btn-text="返回"
+        bind:action="onBack"
+      />
+    </view>
+  </block>
+
+  <!-- ⚠️ 暂时停用「手机号 + 验证码」登录：登录入口已统一改为 register 微信一键登录。
+       以下原手机号登录表单整体注释保留，恢复时去掉外层注释包裹即可（内部注释已一并移出）。
+  <block wx:else>
+    <safety-banner wx:if="{{needPhone}}" type="warn" text="请先完成手机号校验" />
+
+    <view class="lg-hd">
+      <view class="lg-logo">邻</view>
+      <view class="lg-title">社区邻里二手置换</view>
+      <view class="lg-sub">闲置流转 · 以物换物 · 邻里互助</view>
+    </view>
+
+    <view class="lg-form">
+      <view class="form-item">
+        <view class="form-label">昵称</view>
+        <input
+          class="form-input"
+          value="{{form.nickName}}"
+          placeholder="选填，默认自动分配"
+          maxlength="20"
+          bindinput="onNick"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">手机号</view>
+        <input
+          class="form-input"
+          type="number"
+          value="{{form.phone}}"
+          placeholder="请输入 11 位手机号"
+          maxlength="11"
+          bindinput="onPhone"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">验证码</view>
+        <view class="row">
+          <input
+            class="form-input flex1"
+            type="number"
+            value="{{form.code}}"
+            placeholder="6 位验证码"
+            maxlength="6"
+            bindinput="onCode"
+          />
+          <view class="lg-code {{counting || sending ? 'lg-code-off' : ''}}" bindtap="onSendCode">
+            {{counting ? seconds + 's 后重发' : (sending ? '发送中…' : '获取验证码')}}
+          </view>
+        </view>
+        <view class="form-tip" wx:if="{{smsMock}}">模拟环境验证码固定 123456</view>
+      </view>
+    </view>
+
+    <view class="check-line lg-check" bindtap="onToggleAgree">
+      <view class="check-box {{agreed ? 'check-box-on' : ''}}"></view>
+      <view class="check-text">
+        我已阅读并同意<text class="link" catchtap="goAgreement">《免责声明与社区公约》</text>
+      </view>
+    </view>
+
+    <view class="lg-note">{{isMockApi ? '当前为本地模拟数据，身份仅在本机演示数据中生效' : '当前为云开发数据，身份与内容均存储在云端'}}</view>
+
+    <view class="footer-holder"></view>
+    <view class="footer-bar">
+      <view class="btn btn-primary btn-block btn-lg {{submitting ? 'btn-disabled' : ''}}" bindtap="onSubmit">
+        {{submitting ? '登录中…' : '登录'}}
+      </view>
+    </view>
+  </block>
+  -->
+
+
+</view>

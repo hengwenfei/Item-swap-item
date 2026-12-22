@@ -1,0 +1,79 @@
+<view class="page">
+  <view class="page-pad">
+
+    <view class="loading-more" wx:if="{{!loaded}}">加载中…</view>
+
+    <block wx:elif="{{paramMissing}}">
+      <empty-state icon="评" text="参数缺失，无法评价本次交易" btn-text="返回" bind:action="goBack" />
+    </block>
+
+    <block wx:elif="{{!canEval}}">
+      <empty-state icon="评" text="{{denyText || '当前不可评价'}}" btn-text="返回" bind:action="goBack">
+        <view class="ev-deny-hint">评价窗口为成交后 {{windowDays}} 天内，且单笔交易每人只能评价一次。</view>
+      </empty-state>
+    </block>
+
+    <block wx:else>
+      <!-- 交易完成成功头：绿环对勾 + 4 步进度（原型 ratePage 3310-3322） -->
+      <view class="ev-done">
+        <view class="ev-ring"><view class="ev-ring-in">✓</view></view>
+        <view class="ev-done-t">和邻居换好了</view>
+        <view class="ev-done-s" wx:if="{{summary}}">{{summary.title}} ⇄ 邻居的闲置 · {{commName}}</view>
+        <view class="ev-done-s" wx:else>感谢你完成这次置换</view>
+        <view class="ev-flow">
+          <view class="ev-step" wx:for="{{doneSteps}}" wx:key="*this">
+            <view wx:if="{{index > 0}}" class="ev-line"></view>
+            <view class="ev-dot">{{index + 1}}</view>
+            <view class="ev-step-t">{{item}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 低碳提示 + 关注对方（原型 3323-3326） -->
+      <view class="card ev-eco">
+        <text class="ev-eco-ico">🍊</text>
+        <text class="ev-eco-t">每一次交换都是低碳的一小步，感谢你的参与</text>
+        <view class="ev-follow" wx:if="{{!followed}}" bindtap="onFollow">关注对方</view>
+        <view class="ev-follow ev-follow-on" wx:else>已关注</view>
+      </view>
+
+      <!-- 一句话评价卡（原型 3327-3336）：textarea + 快捷标签 + 图片 0-9 张 -->
+      <view class="card ev-eval">
+        <view class="ev-eval-t">给这次交换一句评价</view>
+        <textarea
+          class="ev-eval-ta"
+          value="{{content}}"
+          placeholder="比如：东西和描述一样，人很守时"
+          maxlength="{{contentMax}}"
+          bindinput="onContent"
+        />
+        <view class="chip-group ev-eval-chips" wx:if="{{tagOptions.length > 0}}">
+          <view
+            class="chip {{item.on ? 'chip-active' : ''}}"
+            wx:for="{{tagOptions}}"
+            wx:key="text"
+            data-index="{{index}}"
+            bindtap="onTag"
+          >{{item.text}}</view>
+        </view>
+        <view class="ev-eval-img-label">图片 0-9 张（选填）</view>
+        <image-uploader
+          value="{{images}}"
+          max="{{imgMax}}"
+          bind:change="onImages"
+        />
+      </view>
+
+      <view class="footer-holder"></view>
+    </block>
+
+  </view>
+
+  <view class="footer-bar" wx:if="{{loaded && canEval}}">
+    <view class="btn btn-plain ev-continue" bindtap="goBack">继续逛</view>
+    <view
+      class="btn btn-primary ev-submit {{submitting ? 'btn-disabled' : ''}}"
+      bindtap="onSubmit"
+    >{{submitting ? '提交中…' : '提交评价'}}</view>
+  </view>
+</view>

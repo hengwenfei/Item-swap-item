@@ -1,0 +1,66 @@
+/**
+ * 我提供的周边信息样式（原型 myNearby L2414-2422，px → rpx ×1.923）
+ * 白底 + 18px 圆角卡片，单条信息独立成卡、间距 12px
+ */
+@import "../../../styles/common.wxss";
+
+.card {
+  border-radius: 35rpx;
+}
+
+.nb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 21rpx;
+}
+
+.nb-card {
+  margin-bottom: 0;
+  padding: 27rpx 31rpx;
+}
+
+.nb-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.nb-item-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.nb-item-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.nb-item-coin {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: #116E44;
+}
+
+.nb-more {
+  text-align: center;
+  font-size: 23rpx;
+  color: #9CA3AF;
+  padding: 20rpx 0;
+}
+
+.nb-add {
+  margin-top: 23rpx;
+}
+
+.nb-empty-btn {
+  width: 320rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  font-size: 27rpx;
+  margin: 24rpx auto 0;
+}

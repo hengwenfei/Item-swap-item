@@ -1,0 +1,329 @@
+/**
+ * 邻居主页样式（原型 userHome L1586-1637，px → rpx ×1.923）
+ * 紧凑三行信息卡 + TA 的动态横排/双列 + TA 的交易横排列表
+ */
+@import "../../styles/common.wxss";
+
+/* ---- 信息卡：三行紧凑 ---- */
+.uh-card {
+  margin: 23rpx 31rpx 0;
+  padding: 30rpx;
+  border: 2rpx solid #E8EAED;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+}
+
+.uh-top {
+  display: flex;
+  align-items: center;
+}
+
+.uh-av {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  flex: none;
+}
+
+.uh-av-t {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.uh-id {
+  flex: 1;
+  min-width: 0;
+  margin-left: 26rpx;
+}
+
+.uh-name-row {
+  display: flex;
+  align-items: center;
+}
+
+.uh-name {
+  font-size: 33rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.uh-auth {
+  flex: none;
+  margin-left: 12rpx;
+  margin-right: 0;
+  font-size: 20rpx;
+}
+
+.uh-btns {
+  flex: none;
+  display: flex;
+  margin-left: 16rpx;
+}
+
+.uh-btn-f,
+.uh-btn-g {
+  width: 66rpx;
+  height: 66rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.uh-btn-f {
+  background: #1FA45B;
+  color: #FFFFFF;
+}
+
+.uh-btn-f.on {
+  background: #EAF6EF;
+  color: #116E44;
+  border: 2rpx solid #E8EAED;
+  box-sizing: border-box;
+}
+
+.uh-btn-g {
+  margin-left: 16rpx;
+  background: #F9CF4B;
+  color: #1A1A1A;
+  font-size: 28rpx;
+}
+
+/* 第二行：小区 · 动态 · 柚币 */
+.uh-meta {
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+  line-height: 1.6;
+}
+
+/* 第三行：标签 */
+.uh-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14rpx;
+}
+
+.uh-tag {
+  margin: 0 10rpx 8rpx 0;
+}
+
+/* ---- 区块标题 ---- */
+.uh-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30rpx 39rpx 18rpx;
+}
+
+.uh-sec {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.uh-sec-more {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.uh-sec-trade {
+  display: block;
+  margin: 36rpx 39rpx 18rpx;
+}
+
+/* ---- TA 的动态 · 横排 ---- */
+.uh-hscroll {
+  display: flex;
+  white-space: nowrap;
+  padding: 0 31rpx 6rpx;
+  box-sizing: border-box;
+}
+
+.uh-hitem {
+  flex: none;
+  width: 200rpx;
+  margin-right: 18rpx;
+}
+
+.uh-hitem:last-child {
+  margin-right: 0;
+}
+
+.uh-thumb {
+  position: relative;
+  height: 211rpx;
+  border-radius: 22rpx;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uh-thumb-img {
+  width: 100%;
+  height: 100%;
+}
+
+.uh-thumb-ph {
+  font-size: 72rpx;
+}
+
+.uh-hitem-t {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---- TA 的动态 · 全部双列 ---- */
+.uh-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 31rpx;
+}
+
+.uh-gitem {
+  width: 48.5%;
+  margin-bottom: 22rpx;
+}
+
+.uh-thumb-tall {
+  height: 260rpx;
+}
+
+.uh-gitem-t {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.uh-gitem-m {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: #9CA3AF;
+}
+
+/* ---- TA 的交易 ---- */
+.uh-trades {
+  padding: 0 31rpx;
+}
+
+.uh-trade {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid #E8EAED;
+}
+
+.uh-trade:last-child {
+  border-bottom: none;
+}
+
+.uh-trade-img {
+  position: relative;
+  width: 178rpx;
+  height: 178rpx;
+  border-radius: 22rpx;
+  overflow: hidden;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uh-trade-cover {
+  width: 100%;
+  height: 100%;
+}
+
+.uh-trade-ph {
+  font-size: 66rpx;
+  font-weight: 800;
+  color: #116E44;
+}
+
+.uh-trade-mode {
+  position: absolute;
+  left: 10rpx;
+  top: 10rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 10rpx;
+  font-size: 19rpx;
+  font-weight: 700;
+  background: #FFFFFF;
+  color: #116E44;
+}
+
+.uh-trade-mode.sale {
+  color: #1A1A1A;
+}
+
+.uh-trade-body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 22rpx;
+}
+
+.uh-trade-t {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.uh-trade-p {
+  margin-top: 10rpx;
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #116E44;
+}
+
+.uh-trade-m {
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  color: #9CA3AF;
+}
+
+.uh-trade-arrow {
+  flex: none;
+  margin-left: 12rpx;
+  font-size: 34rpx;
+  color: #9CA3AF;
+}
+
+/* ---- 空态 ---- */
+.uh-empty {
+  margin: 0 31rpx;
+  padding: 42rpx;
+  text-align: center;
+  font-size: 25rpx;
+  color: #6B7280;
+  background: #F3F4F6;
+  border-radius: 18rpx;
+}

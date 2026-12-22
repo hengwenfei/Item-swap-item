@@ -1,0 +1,55 @@
+/* 首页动态段：轻简文字分类（原型 .fchip）+ 双列瀑布（gap 12px / 列宽 calc(50% - 6px)） */
+
+/* 分类行吸顶：顶栏 99rpx + 分段条 87rpx = 186rpx；
+   再向上多压 4rpx 并补一层白色阴影，吃掉 rpx→px 取整产生的 1px 缝隙 */
+.hf-chips-wrap {
+  position: sticky;
+  top: 182rpx;
+  z-index: 9;
+  background: #FFFFFF;
+  box-shadow: 0 -8rpx 0 #FFFFFF;
+}
+
+.hf-chips {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 19rpx 31rpx 15rpx;
+  white-space: nowrap;
+}
+
+.hf-chip {
+  display: inline-block;
+  padding: 12rpx 4rpx;
+  margin-right: 15rpx;
+  font-size: 27rpx;
+  font-weight: 500;
+  color: #6B7280;
+  white-space: nowrap;
+}
+
+.hf-chip.on {
+  color: #1A1A1A;
+  font-weight: 800;
+}
+
+.hf-cols {
+  display: flex;
+  gap: 23rpx;
+  align-items: flex-start;
+  padding: 8rpx 31rpx 0;
+}
+
+.hf-col {
+  display: flex;
+  flex-direction: column;
+  gap: 23rpx;
+  width: calc(50% - 12rpx);
+}
+
+.hf-empty {
+  padding: 50rpx 0;
+  text-align: center;
+  color: #9CA3AF;
+  font-size: 25rpx;
+}

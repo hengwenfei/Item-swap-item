@@ -1,0 +1,70 @@
+/* 发起面板：组件作用域用字面量色值（自定义属性不穿透，同 guide-layer 约定） */
+.ps-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(45, 45, 45, 0.42);
+  z-index: 60;
+}
+
+.ps-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 61;
+  background: #FFFFFF;
+  border-radius: 54rpx 54rpx 0 0;
+  padding: 23rpx 31rpx calc(42rpx + constant(safe-area-inset-bottom));
+  padding: 23rpx 31rpx calc(42rpx + env(safe-area-inset-bottom));
+  animation: ps-up 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+@keyframes ps-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+.ps-head {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 4rpx;
+}
+
+.ps-close {
+  color: #9CA3AF;
+  font-size: 33rpx;
+  padding: 10rpx 8rpx;
+}
+
+.ps-grid {
+  display: flex;
+  gap: 19rpx;
+  margin-top: 8rpx;
+}
+
+.ps-item {
+  flex: 1;
+  height: 210rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #EAF6EF;
+  border: 2rpx solid #EAF6EF;
+  border-radius: 35rpx;
+}
+
+.ps-name {
+  font-size: 31rpx;
+  font-weight: 700;
+  color: #116E44;
+}
+
+/* 未上线入口：整体淡化，仅提示不跳转 */
+.ps-item-soon {
+  opacity: 0.45;
+}

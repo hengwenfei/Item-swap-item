@@ -1,0 +1,91 @@
+<view class="sfi">
+  <!-- 交易方式：卖 / 租 / 送 -->
+  <view class="sfi-lab sfi-lab-first">交易方式</view>
+  <view class="sfi-modes">
+    <view
+      wx:for="{{modes}}"
+      wx:key="value"
+      class="sfi-mode {{mode === item.value ? 'sfi-mode-on' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="onMode">{{item.label}}</view>
+  </view>
+
+  <!-- 核心配置区：随交易方式切换（原型 swCore L3038-3062） -->
+  <block wx:if="{{mode === 'give'}}">
+    <view class="sfi-lab">取货地址 <text class="sfi-req">*必填</text></view>
+    <input class="sfi-inp sfi-y {{err.addr ? 'sfi-bad' : ''}}" value="{{giveAddr}}" maxlength="40"
+      placeholder="如 5 栋 2 单元楼下储物柜" placeholder-class="sfi-ph" bindinput="onAddr" />
+  </block>
+
+  <block wx:elif="{{mode === 'rent'}}">
+    <view class="sfi-lab">租用要求 <text class="sfi-req">*必填</text></view>
+    <picker class="sfi-inp sfi-picker sfi-y {{err.rentReq ? 'sfi-bad' : ''}}"
+      range="{{rentReqs}}" bindchange="onRentReq">
+      <view class="sfi-picker-txt {{rentReq ? '' : 'sfi-ph'}}">{{rentReq || '请选择租用要求'}}</view>
+    </picker>
+
+    <view class="sfi-lab">租用价格 · 计价单位 <text class="sfi-req">*必填</text></view>
+    <view class="sfi-row2">
+      <view class="sfi-pricebox sfi-y {{err.price ? 'sfi-bad' : ''}}">
+        <input class="sfi-priceinp" type="digit" value="{{price}}"
+          placeholder="如 10" placeholder-class="sfi-ph" bindinput="onPrice" />
+        <text class="sfi-unit">元</text>
+      </view>
+      <picker class="sfi-inp sfi-picker sfi-y sfi-unit-picker {{err.unit ? 'sfi-bad' : ''}}"
+        range="{{priceUnits}}" bindchange="onUnit">
+        <view class="sfi-picker-txt {{priceUnit ? '' : 'sfi-ph'}}">{{priceUnit || '计价单位'}}</view>
+      </picker>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="sfi-lab">议价说明 <text class="sfi-req">*必填</text></view>
+    <view class="sfi-negs {{err.neg ? 'sfi-bad' : ''}}">
+      <view wx:for="{{negOpts}}" wx:key="*this"
+        class="sfi-neg {{neg === item ? (item === '一口价' ? 'sfi-neg-y' : 'sfi-neg-g') : ''}}"
+        data-v="{{item}}" bindtap="onNeg">{{item}}</view>
+    </view>
+
+    <view class="sfi-lab">出售价格 <text class="sfi-req">*必填</text></view>
+    <view class="sfi-pricebox {{err.price ? 'sfi-bad' : ''}}">
+      <input class="sfi-priceinp" type="digit" value="{{price}}"
+        placeholder="如 2200" placeholder-class="sfi-ph" bindinput="onPrice" />
+      <text class="sfi-unit">元</text>
+    </view>
+  </block>
+
+  <view class="sfi-lab">标题</view>
+  <input class="sfi-inp {{err.title ? 'sfi-bad' : ''}}" value="{{title}}" maxlength="{{titleMax}}"
+    placeholder="一句话说清物品，如「宜家婴儿餐椅 · 九成新」" placeholder-class="sfi-ph" bindinput="onTitle" />
+
+  <!-- 商品详情：竖排（原型 L2567-2574） -->
+  <view class="sfi-lab">商品详情</view>
+  <view class="sfi-group">
+    <picker class="sfi-inp sfi-picker {{err.cat ? 'sfi-bad' : ''}}" range="{{swapCats}}" bindchange="onCat">
+      <view class="sfi-picker-txt {{swapCat ? '' : 'sfi-ph'}}">{{swapCat || '商品类型'}}</view>
+    </picker>
+    <input class="sfi-inp" value="{{brand}}" maxlength="20"
+      placeholder="品牌" placeholder-class="sfi-ph" bindinput="onBrand" />
+    <input class="sfi-inp" value="{{model}}" maxlength="30"
+      placeholder="型号" placeholder-class="sfi-ph" bindinput="onModel" />
+    <input class="sfi-inp" type="digit" value="{{origPrice}}" maxlength="9"
+      placeholder="原价：如 499" placeholder-class="sfi-ph" bindinput="onOrigPrice" />
+    <picker class="sfi-inp sfi-picker {{err.cond ? 'sfi-bad' : ''}}" range="{{conditions}}" bindchange="onCond">
+      <view class="sfi-picker-txt {{cond ? '' : 'sfi-ph'}}">{{cond || '几成新'}}</view>
+    </picker>
+  </view>
+
+  <!-- 物品描述 -->
+  <view class="sfi-lab">物品描述</view>
+  <textarea class="sfi-inp sfi-area {{err.desc ? 'sfi-bad' : ''}}" value="{{desc}}" maxlength="{{descMax}}"
+    placeholder="使用情况、转出原因…" placeholder-class="sfi-ph" bindinput="onDesc" />
+
+  <!-- 备注说明 -->
+  <view class="sfi-lab">备注说明</view>
+  <input class="sfi-inp" value="{{note}}" maxlength="50"
+    placeholder="如 时间可协商、需自备袋子" placeholder-class="sfi-ph" bindinput="onNote" />
+
+  <!-- 实拍图片 -->
+  <view class="sfi-lab">实拍图片 · 1-9 张</view>
+  <image-uploader value="{{images}}" max="{{imageMax}}" tip="" bind:change="onImages" />
+</view>

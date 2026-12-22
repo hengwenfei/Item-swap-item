@@ -1,0 +1,49 @@
+.es {
+  padding: 120rpx 40rpx;
+  text-align: center;
+}
+
+.es-sticker {
+  display: block;
+  width: 200rpx;
+  height: 200rpx;
+  margin: 0 auto 24rpx;
+}
+
+.es-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: var(--bg2, #F3F4F6);
+  margin: 0 auto 24rpx;
+  line-height: 120rpx;
+  color: var(--tx3, #9CA3AF);
+  font-size: 40rpx;
+}
+
+.es-text {
+  font-size: 28rpx;
+  color: var(--tx, #1A1A1A);
+  line-height: 40rpx;
+  font-weight: 600;
+}
+
+.es-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--tx2, #6B7280);
+  line-height: 36rpx;
+}
+
+.es-btn {
+  display: inline-block;
+  margin-top: 40rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 40rpx;
+  border-radius: 36rpx;
+  background: var(--yel, #1FA45B);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 28rpx;
+}

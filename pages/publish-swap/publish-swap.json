@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "发闲置",
+  "usingComponents": {
+    "swap-form-idle": "/components/swap-form-idle/swap-form-idle",
+    "swap-form-want": "/components/swap-form-want/swap-form-want"
+  }
+}

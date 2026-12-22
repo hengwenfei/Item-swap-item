@@ -1,0 +1,50 @@
+<!-- 评论半屏弹层：标题 + 输入框 + 表情面板 + 工具栏（图片/表情）+ 发布 -->
+<view wx:if="{{show}}" class="cs-mask" catchtap="onClose">
+  <view class="cs-panel {{kbH > 0 ? 'cs-panel-kb' : ''}}" style="bottom: {{kbH}}px" catchtap="noop">
+    <view class="cs-head">
+      <text class="cs-title">发表评论</text>
+      <text class="cs-close" catchtap="onClose">✕</text>
+    </view>
+
+    <textarea
+      class="cs-ta"
+      value="{{text}}"
+      placeholder="{{placeholder}}"
+      placeholder-class="cs-ph"
+      maxlength="{{maxlength}}"
+      focus="{{show}}"
+      auto-height
+      adjust-position="{{false}}"
+      show-confirm-bar="{{false}}"
+      cursor-spacing="24"
+      bindinput="onInput"
+      bindkeyboardheightchange="onKbHeight"
+    />
+
+    <view wx:if="{{emojiOpen}}" class="cs-emoji">
+      <view
+        wx:for="{{emojis}}"
+        wx:key="*this"
+        class="cs-emoji-item"
+        data-e="{{item}}"
+        catchtap="onEmoji"
+      >{{item}}</view>
+    </view>
+
+    <!-- 已选评论图：缩略图 + 删除（≤3，与聊天发图同源上传） -->
+    <view wx:if="{{imgs && imgs.length}}" class="cs-pick">
+      <view wx:for="{{imgs}}" wx:key="*this" class="cs-pick-item">
+        <image class="cs-pick-img" src="{{item}}" mode="aspectFill" data-i="{{index}}" catchtap="onImgPreview" />
+        <view class="cs-pick-x" data-i="{{index}}" catchtap="onImgDel">✕</view>
+      </view>
+    </view>
+
+    <view class="cs-foot">
+      <view class="cs-tools">
+        <text wx:if="{{!noImage}}" class="cs-tool {{picking ? 'cs-tool-dis' : ''}}" catchtap="onImg">🖼️</text>
+        <text class="cs-tool" catchtap="onEmojiToggle">😊</text>
+      </view>
+      <button class="cs-send" catchtap="onSend">发布</button>
+    </view>
+  </view>
+</view>

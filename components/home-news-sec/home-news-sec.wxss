@@ -1,0 +1,146 @@
+/* 首页资讯段：组件作用域字面量色值（原型 homeNewsSec L1522-1530） */
+.hn-sec {
+  padding: 23rpx 31rpx 31rpx;
+}
+
+.hn-chips-wrap {
+  background: #FFFFFF;
+  margin: 0 -31rpx;
+}
+
+.hn-chips {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 31rpx 15rpx;
+  white-space: nowrap;
+}
+
+/* 轻简文字标签（原型 .fchip：无底纹、无描边） */
+.hn-chip {
+  display: inline-block;
+  padding: 12rpx 4rpx;
+  margin-right: 15rpx;
+  font-size: 27rpx;
+  font-weight: 500;
+  color: #6B7280;
+  white-space: nowrap;
+}
+
+.hn-chip.on {
+  color: #1A1A1A;
+  font-weight: 800;
+}
+
+/* 商家一店一卡 */
+.hn-merchant-list {
+  display: flex;
+  flex-direction: column;
+  gap: 19rpx;
+  margin-top: 19rpx;
+}
+
+.hn-mcard {
+  display: flex;
+  align-items: flex-start;
+  gap: 23rpx;
+  padding: 25rpx 27rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #E8EAED;
+  border-radius: 35rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.02);
+}
+
+.hn-mmain {
+  flex: 1;
+  min-width: 0;
+}
+
+.hn-mtitle {
+  font-size: 30rpx;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #1A1A1A;
+}
+
+.hn-mmeta {
+  margin-top: 15rpx;
+  font-size: 23rpx;
+  color: #9CA3AF;
+}
+
+.hn-mside {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.hn-mthumb {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 32rpx;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hn-mimg {
+  width: 160rpx;
+  height: 160rpx;
+  background: #FFFFFF;
+}
+
+.hn-memoji {
+  font-size: 64rpx;
+  line-height: 1;
+}
+
+.hn-mstatus {
+  font-size: 21rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.hn-mstatus.on {
+  color: #1FA45B;
+}
+
+.hn-mstatus.off {
+  color: #9A9890;
+}
+
+.hn-mstatus.na {
+  color: #9CA3AF;
+}
+
+/* 物业 / 街道：同一白卡内分行 */
+.hn-card {
+  margin-top: 19rpx;
+  padding: 0 27rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #E8EAED;
+  border-radius: 35rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.02);
+}
+
+.hn-empty-card {
+  margin-top: 19rpx;
+  padding: 50rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: #9CA3AF;
+  background: #FFFFFF;
+  border: 1rpx solid #E8EAED;
+  border-radius: 35rpx;
+}
+
+.hn-foot {
+  padding: 23rpx 0 0;
+  text-align: center;
+  font-size: 23rpx;
+  color: #9CA3AF;
+}

@@ -1,0 +1,72 @@
+@import "../../../styles/common.wxss";
+
+/* ---------- 申请卡片 ---------- */
+.ai { margin-bottom: 20rpx; }
+
+/* CSS 圆形头像占位：浅绿底 + 昵称首字，不引用任何图片资源 */
+.ai-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ai-nick { font-size: 28rpx; font-weight: 600; color: #1A1A1A; }
+
+/* 关联帖子（可点） */
+.ai-post {
+  display: flex;
+  align-items: center;
+  background: #F3F4F6;
+  border-radius: 14rpx;
+  padding: 16rpx;
+}
+
+/* 纯 CSS 占位封面：闲置绿调 / 求物蓝调 */
+.ai-ph {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 12rpx;
+  background: linear-gradient(135deg, #F3F4F6, #E8EAED);
+  color: #9CA3AF;
+  font-size: 36rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ai-ph-want { background: linear-gradient(135deg, #F3F4F6, #E8EAED); color: #9CA3AF; }
+.ai-ptitle { font-size: 26rpx; color: #1A1A1A; }
+
+/* 申请留言 */
+.ai-msg {
+  background: #F3F4F6;
+  border-radius: 14rpx;
+  padding: 16rpx 20rpx;
+  font-size: 26rpx;
+  line-height: 38rpx;
+  color: #6B7280;
+}
+
+/* 我提供的交换物 */
+.ai-offer { font-size: 24rpx; color: #6B7280; }
+
+/* 拒绝 / 终止理由 */
+.ai-reason { font-size: 22rpx; color: #D9534F; line-height: 32rpx; }
+
+/* ---------- 操作按钮区：右对齐、可换行 ---------- */
+.ops {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  border-top: 2rpx solid #F3F4F6;
+  padding-top: 4rpx;
+  margin-top: 20rpx;
+}
+.op { margin-left: 16rpx; margin-top: 16rpx; flex-shrink: 0; }

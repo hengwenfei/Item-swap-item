@@ -1,0 +1,58 @@
+@import "../../styles/common.wxss";
+
+/* ---------- 目标帖子摘要 ---------- */
+.tg { display: flex; align-items: center; }
+
+/* 纯 CSS 小封面占位，不引用图片资源 */
+.tg-ph {
+  width: 120rpx;
+  height: 120rpx;
+  line-height: 120rpx;
+  text-align: center;
+  border-radius: 14rpx;
+  background: linear-gradient(135deg, #F3F4F6, #E8EAED);
+  color: #9CA3AF;
+  font-size: 48rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.tg-val { font-size: 26rpx; font-weight: 600; color: #D9534F; margin-right: 10rpx; }
+.tg-ex { color: #E8836F; font-size: 24rpx; font-weight: 400; }
+.tg-want { color: #1FA45B; font-size: 24rpx; font-weight: 400; }
+
+.sb-card { padding: 0; overflow: hidden; }
+
+/* ---------- 交换物单选列表 ---------- */
+.of {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  border-radius: 14rpx;
+  background: #F3F4F6;
+  border: 2rpx solid #F3F4F6;
+  margin-bottom: 16rpx;
+}
+
+.of-on { background: #EAF6EF; border-color: #1FA45B; }
+
+.of-ph {
+  width: 88rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 12rpx;
+  background: linear-gradient(135deg, #F3F4F6, #E8EAED);
+  color: #9CA3AF;
+  font-size: 38rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ---------- 底部说明 ---------- */
+.ap-note {
+  font-size: 22rpx;
+  line-height: 34rpx;
+  color: #6B7280;
+  padding: 8rpx 8rpx 24rpx;
+}

@@ -1,0 +1,24 @@
+<view>
+  <!-- 标签吸顶：浏览瀑布流时停在分段条下方 -->
+  <view class="hf-chips-wrap">
+    <scroll-view class="hf-chips" scroll-x enhanced show-scrollbar="{{false}}">
+      <view
+        wx:for="{{chips}}"
+        wx:key="key"
+        class="hf-chip {{active === item.key ? 'on' : ''}}"
+        data-key="{{item.key}}"
+        catchtap="onChip"
+      >{{item.label}}</view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{feeds.length}}" class="hf-cols">
+    <view class="hf-col">
+      <feed-card wx:for="{{col1}}" wx:key="id" item="{{item}}" bind:tap="onCard" />
+    </view>
+    <view class="hf-col">
+      <feed-card wx:for="{{col2}}" wx:key="id" item="{{item}}" bind:tap="onCard" />
+    </view>
+  </view>
+  <view wx:else class="hf-empty">该标签下还没有动态，换个标签看看～</view>
+</view>

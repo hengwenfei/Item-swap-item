@@ -1,0 +1,93 @@
+<!-- 邻里帮（主 Tab ②）：原型 neighbor() L1814-1824 + nbBlocks L2696-2716 + nbSwap L2717-2730 -->
+<view class="nb">
+  <view class="nb-head">
+    <text class="nb-title">邻里帮</text>
+    <text class="nb-loc">📍{{commName}}</text>
+  </view>
+
+  <view wx:if="{{moduleClosed}}" class="nb-closed">{{closedTip}}</view>
+
+  <block wx:else>
+    <view class="nb-banner-wrap">
+      <home-banner banners="{{banners}}" bind:tap="onBannerTap" />
+    </view>
+
+    <!-- nbBlocks：吸顶块（板块块 + 搜索行，原型 L2696-2716） -->
+    <view class="nb-blocks">
+      <view class="nb-block-row">
+        <view class="nb-block nb-block-on" data-k="swap" bindtap="onBlock">社区闲置</view>
+        <view class="nb-block nb-block-soon" data-k="dazi" bindtap="onBlock">
+          <text>找搭子</text>
+          <text class="nb-block-tag">即将上线</text>
+        </view>
+      </view>
+
+      <!-- 仅闲置态：搜索胶囊 + 交易方式圆点（卖 / 租 / 送，单选 toggle，无「全部」） -->
+      <view wx:if="{{block === 'swap'}}" class="nb-searchrow">
+        <view class="nb-search">
+          <view class="nb-search-ico"></view>
+          <input class="nb-search-inp" confirm-type="search"
+            placeholder="搜索闲置"
+            value="{{keyword}}" bindinput="onKeywordInput" bindconfirm="onSearch" />
+          <text wx:if="{{keyword}}" class="nb-search-x" bindtap="onClearKeyword">✕</text>
+        </view>
+
+        <view class="nb-seg">
+          <view wx:for="{{modeOpts}}" wx:key="*this"
+            class="nb-seg-item {{mode === item ? 'on' : ''}}"
+            data-mode="{{item}}" bindtap="onMode">{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- mgmtBar：仅管理员可见，跳真实审核队列页 -->
+    <view wx:if="{{isAdmin}}" class="nb-mgmt" bindtap="goAudit">
+      <text class="nb-mgmt-ic">🛡️</text>
+      <view class="nb-mgmt-txt">
+        <view class="nb-mgmt-t">内容审核管理台</view>
+        <view class="nb-mgmt-s">处理待审核帖 · 通过 / 驳回</view>
+      </view>
+      <text class="nb-mgmt-arrow">›</text>
+    </view>
+
+    <!-- nbSwap 视图：共 N 件 + 双列瀑布流 -->
+    <view wx:if="{{block === 'swap'}}" class="nb-swap">
+      <!-- 共 N 件（原型 nbSwap L2726；筛选「送」追加绿色提示） -->
+      <view class="nb-count">共 {{list.length}} 件<text wx:if="{{mode === '送'}}" class="nb-count-hint"> · 赠送仅限本小区业主</text></view>
+
+      <view class="nb-grid">
+        <block wx:if="{{tab === 'idle'}}">
+          <nb-idle-card wx:for="{{list}}" wx:key="id" item="{{item}}" bind:tap="onCardTap" />
+        </block>
+        <block wx:else>
+          <nb-want-card wx:for="{{list}}" wx:key="id" item="{{item}}" bind:tap="onCardTap" />
+        </block>
+      </view>
+
+      <view wx:if="{{loading}}" class="nb-tip">加载中…</view>
+      <view wx:elif="{{!list.length}}" class="nb-empty">没有符合条件的内容～</view>
+      <view wx:if="{{loadingMore}}" class="nb-tip">正在加载更多…</view>
+    </view>
+
+    <!-- nbDazi 视图（本期入口置灰不可达，保留结构与 toast 兜底） -->
+    <view wx:else class="nb-dazi">
+      <scroll-view scroll-x class="nb-chips">
+        <view wx:for="{{daziCats}}" wx:key="*this"
+          class="nb-chip {{daziCat === item ? 'g-on' : ''}}" data-cat="{{item}}"
+          bindtap="onDaziCat">{{item}}</view>
+      </scroll-view>
+
+      <view wx:if="{{dzTops.length}}" class="nb-dz-list">
+        <nb-dazi-card wx:for="{{dzTops}}" wx:key="id" item="{{item}}" bind:tap="onDaziCardTap" />
+      </view>
+
+      <view wx:if="{{dzList.length}}" class="nb-dz-list">
+        <nb-dazi-card wx:for="{{dzList}}" wx:key="id" item="{{item}}" bind:tap="onDaziCardTap" />
+      </view>
+
+      <view wx:if="{{dzLoading}}" class="nb-tip">加载中…</view>
+      <view wx:elif="{{!dzTops.length && !dzList.length}}" class="nb-empty">该分类暂无活动</view>
+      <view wx:if="{{dzLoadingMore}}" class="nb-tip">正在加载更多…</view>
+    </view>
+  </block>
+</view>

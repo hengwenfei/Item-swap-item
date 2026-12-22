@@ -1,0 +1,68 @@
+<!-- 确认交易（原型 orderConfirm）：商品卡 + 交易信息 + 交易双方 + 确认交易 -->
+<view class="page oc-page">
+
+  <view class="oc-top" style="padding-top: {{navTop}}px; min-height: {{navHeight}}px">
+    <view class="oc-back" bindtap="onBack"><view class="oc-back-ico">‹</view></view>
+    <view class="oc-title">确认交易</view>
+  </view>
+
+  <block wx:if="{{post}}">
+    <view class="oc-wrap">
+      <view class="oc-guide">确认拍下后立即锁定这件闲置：其他邻居将看到「已被拍下」，卖家婉拒后会自动释放。</view>
+
+      <!-- 商品卡 -->
+      <view class="oc-card oc-good">
+        <image wx:if="{{post.images.length}}" class="oc-img" src="{{post.images[0]}}" mode="aspectFill" />
+        <view wx:else class="oc-img oc-img-ph">{{post.cover_text || '物'}}</view>
+        <view class="oc-good-main">
+          <view class="oc-good-title">{{post.title}}</view>
+          <view class="oc-good-line">
+            <text class="oc-mode oc-mode-{{modeCls}}">{{modeText}}</text>
+            <text class="oc-price">{{priceText}}</text>
+          </view>
+          <view class="oc-good-sub">{{sellerName}} · {{post.time_text}}</view>
+        </view>
+      </view>
+
+      <!-- 交易信息 -->
+      <view class="oc-card">
+        <view class="oc-row" wx:for="{{rows}}" wx:key="k">
+          <text class="oc-row-k">{{item.k}}</text>
+          <text class="oc-row-v">{{item.v}}</text>
+        </view>
+      </view>
+
+      <!-- 交易双方 -->
+      <view class="oc-card">
+        <view class="oc-sec">交易双方</view>
+        <view class="oc-party">
+          <view class="oc-av">{{sellerAvatar}}</view>
+          <view class="oc-party-main">卖家 · {{sellerName}}</view>
+          <text class="oc-tag">认证业主</text>
+        </view>
+        <view class="oc-party">
+          <view class="oc-av oc-av-me">😀</view>
+          <view class="oc-party-main">我 · {{myName}}</view>
+          <text class="oc-tag oc-tag-want">我想要</text>
+        </view>
+      </view>
+
+      <view class="oc-note">拍下后在「我的 · 交易记录 · 社区闲置」生成这笔订单：卖家交付后你可在此确认收货并评价。</view>
+    </view>
+
+    <!-- 底部：再逛逛 + 确认拍下 -->
+    <view class="oc-foot">
+      <view class="oc-btn oc-btn-line" bindtap="goBrowse">再逛逛</view>
+      <view class="oc-btn oc-btn-p {{locked ? 'oc-btn-off' : ''}}" bindtap="onConfirm">{{locked ? '已被拍下' : (submitting ? '提交中…' : '确认拍下')}}</view>
+    </view>
+  </block>
+
+  <empty-state
+    wx:elif="{{loaded}}"
+    icon="失"
+    text="物品不存在或已被删除"
+    btn-text="返回"
+    bind:action="onBack" />
+
+  <view wx:else class="loading-more">加载中…</view>
+</view>

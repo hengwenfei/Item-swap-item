@@ -1,0 +1,27 @@
+<view class="gc" catchtap="onTap">
+  <view class="gc-cover">
+    <image wx:if="{{item.images && item.images.length}}" class="gc-img" src="{{item.images[0]}}" mode="aspectFill" />
+    <view wx:else class="gc-ph">{{item.cover_text}}</view>
+    <view wx:if="{{item.pause_flag}}" class="gc-pause">已暂停曝光</view>
+    <!-- 交易方式角标：整标一张 PNG（淡绿三阶圆底 + 深绿图标），本地资源，兼容所有端 -->
+    <image wx:if="{{item.type === 'sale'}}" class="gc-badge" src="/assets/icons/badge-sale.png" />
+    <image wx:elif="{{item.type === 'rent'}}" class="gc-badge" src="/assets/icons/badge-rent.png" />
+    <image wx:elif="{{item.type === 'give' || item.type === 'exchange'}}" class="gc-badge" src="/assets/icons/badge-give.png" />
+  </view>
+
+  <view class="gc-body">
+    <view class="gc-title">{{item.title}}</view>
+
+    <!-- 价格行：卖=价格；租=价格(面议)；送=免费·自取；已完成追加状态 -->
+    <view class="gc-price-row">
+      <text wx:if="{{item.type === 'give'}}" class="gc-price">免费 · 自取</text>
+      <text wx:else class="gc-price">{{item.price || '面议'}}</text>
+      <text wx:if="{{showStatus && item.status_text}}" class="gc-done">{{item.status_text}}</text>
+    </view>
+
+    <view class="gc-foot">
+      <text class="gc-m">{{item.nickName || '邻居'}}</text>
+      <text wx:if="{{item.distance_text}}" class="gc-m gc-m-area">· {{item.distance_text}}</text>
+    </view>
+  </view>
+</view>

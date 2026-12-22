@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "登录",
+  "usingComponents": {
+    "safety-banner": "../../components/safety-banner/safety-banner",
+    "empty-state": "../../components/empty-state/empty-state"
+  }
+}

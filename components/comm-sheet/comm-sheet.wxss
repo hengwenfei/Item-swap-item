@@ -1,0 +1,110 @@
+/* 切换小区半屏弹层：对齐原型 openCommSheet（白底 54rpx 圆角，当前项浅绿高亮） */
+.cs-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-end;
+}
+
+.cs-sheet {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 54rpx 54rpx 0 0;
+  padding: 40rpx 40rpx calc(56rpx + env(safe-area-inset-bottom));
+  animation: cs-up 0.28s ease;
+}
+
+@keyframes cs-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+.cs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.cs-title {
+  font-size: 33rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.cs-x {
+  font-size: 33rpx;
+  color: #9CA3AF;
+  padding: 4rpx 8rpx;
+}
+
+.cs-desc {
+  font-size: 24rpx;
+  color: #6B7280;
+  margin-bottom: 20rpx;
+}
+
+.cs-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 26rpx 28rpx;
+  border: 3rpx solid #E8EAED;
+  border-radius: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.cs-item.on {
+  border-color: #1FA45B;
+  background: #EAF6EF;
+}
+
+.cs-item-ico {
+  font-size: 36rpx;
+}
+
+.cs-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cs-name {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.cs-sub {
+  font-size: 24rpx;
+  color: #6B7280;
+  margin-top: 4rpx;
+}
+
+.cs-tag {
+  flex: none;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #116E44;
+  background: #FFFFFF;
+  border-radius: 10rpx;
+  padding: 4rpx 14rpx;
+}
+
+.cs-add {
+  text-align: center;
+  padding: 26rpx;
+  border: 3rpx dashed #E8EAED;
+  border-radius: 30rpx;
+  color: #116E44;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.cs-limit {
+  text-align: center;
+  padding: 24rpx;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}

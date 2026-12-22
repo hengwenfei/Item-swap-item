@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "我的申请",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 100,
+  "usingComponents": {
+    "status-tag": "../../../components/status-tag/status-tag",
+    "empty-state": "../../../components/empty-state/empty-state"
+  }
+}

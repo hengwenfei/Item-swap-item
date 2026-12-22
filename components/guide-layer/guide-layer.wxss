@@ -1,0 +1,91 @@
+/* 新手引导浮层：组件作用域用字面量（自定义属性不穿透，同 styles/common.wxss 约定） */
+.gl-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 70;
+}
+
+.gl-box {
+  position: fixed;
+  left: 31rpx;
+  right: 31rpx;
+  bottom: 173rpx;
+  z-index: 72;
+  padding: 31rpx;
+  background: #FFFFFF;
+  border-radius: 31rpx;
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.18);
+}
+
+.gl-main {
+  display: flex;
+  gap: 23rpx;
+  align-items: flex-start;
+}
+
+.gl-ic {
+  width: 81rpx;
+  height: 81rpx;
+  border-radius: 27rpx;
+  background: #EAF6EF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  flex: none;
+}
+
+.gl-body {
+  flex: 1;
+}
+
+.gl-title {
+  font-size: 31rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.gl-desc {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  line-height: 1.7;
+  color: #6B7280;
+}
+
+.gl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 31rpx;
+}
+
+.gl-count {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.gl-ops {
+  display: flex;
+  gap: 15rpx;
+}
+
+.gl-btn {
+  padding: 15rpx 38rpx;
+  border-radius: 999rpx;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.gl-btn-skip {
+  border: 2rpx solid #E8EAED;
+  color: #6B7280;
+}
+
+.gl-btn-next {
+  background: #1FA45B;
+  color: #FFFFFF;
+}

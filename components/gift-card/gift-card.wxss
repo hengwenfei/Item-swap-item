@@ -1,0 +1,75 @@
+/* 柚币礼品卡：组件作用域字面量色值（原型 giftCard L1500-1509） */
+.gc-card {
+  flex: none;
+  width: 288rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #E8EAED;
+  border-radius: 38rpx;
+  overflow: hidden;
+}
+
+.gc-thumb {
+  height: 185rpx;
+  background: #EAF6EF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gc-img {
+  width: 100%;
+  height: 100%;
+}
+
+.gc-emoji {
+  font-size: 77rpx;
+}
+
+.gc-body {
+  padding: 19rpx;
+}
+
+.gc-name {
+  font-size: 25rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gc-stock {
+  font-size: 22rpx;
+  color: #6B7280;
+  margin-top: 6rpx;
+}
+
+.gc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 15rpx;
+}
+
+.gc-coin {
+  font-size: 27rpx;
+  font-weight: 800;
+  color: #116E44;
+}
+
+.gc-btn {
+  background: #FFFFFF;
+  border: 1rpx solid #E8EAED;
+  color: #6B7280;
+  padding: 10rpx 23rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.gc-btn.on {
+  background: #1FA45B;
+  border: none;
+  color: #FFFFFF;
+}

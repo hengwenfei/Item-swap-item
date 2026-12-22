@@ -1,0 +1,12 @@
+{
+  "name": "track",
+  "version": "1.0.0",
+  "description": "柚安觅·闲置置换 —— 全量埋点（report 写 stats / list 明细 / daily 按天统计）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.1"
+  },
+  "overrides": {
+    "sax": "1.8.1"
+  }
+}

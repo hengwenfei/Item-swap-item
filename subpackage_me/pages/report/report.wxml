@@ -1,0 +1,136 @@
+<view class="page">
+  <view class="page-pad">
+
+    <view class="segment mb-16">
+      <view
+        class="segment-item {{tab === 'form' ? 'segment-item-active' : ''}}"
+        data-tab="form"
+        bindtap="onTab"
+      >提交举报</view>
+      <view
+        class="segment-item {{tab === 'mine' ? 'segment-item-active' : ''}}"
+        data-tab="mine"
+        bindtap="onTab"
+      >我的举报</view>
+    </view>
+
+    <block wx:if="{{tab === 'form'}}">
+
+      <view class="safety-bar rp-bar">🍊 {{barText}}</view>
+
+      <view class="safety-bar rp-bar" wx:if="{{form.session_id}}">已附带聊天记录作为取证材料</view>
+
+      <view class="card rp-card">
+
+        <view class="rp-field">
+          <view class="rp-label">举报对象类型</view>
+          <view class="chip-group" wx:if="{{!targetLocked}}">
+            <view
+              class="chip {{form.target_type === item.value ? 'chip-active' : ''}}"
+              wx:for="{{targetTypes}}"
+              wx:key="value"
+              data-value="{{item.value}}"
+              bindtap="onTargetType"
+            >{{item.text}}</view>
+          </view>
+          <view class="chip chip-active" wx:else>{{lockedTypeText}}</view>
+        </view>
+
+        <view class="rp-field">
+          <view class="rp-label">举报对象</view>
+          <view class="rp-readonly" wx:if="{{targetLocked}}">{{form.target_id}}</view>
+          <input
+            wx:else
+            class="rp-input"
+            value="{{form.target_id}}"
+            placeholder="请输入被举报对象的 ID"
+            placeholder-class="rp-ph"
+            maxlength="40"
+            bindinput="onTargetId"
+            bindblur="onTargetIdBlur"
+          />
+          <view class="rp-target" wx:if="{{target}}">
+            <view class="rp-ph-box {{target.want ? 'rp-ph-want' : ''}}">{{target.cover_text}}</view>
+            <view class="col flex1 ml-12">
+              <view class="rp-ttitle ellipsis-2">{{target.title}}</view>
+              <view class="rp-tsub" wx:if="{{target.nick}}">发布者：{{target.nick}}</view>
+            </view>
+          </view>
+          <view class="rp-tsub" wx:elif="{{targetLoading}}">正在读取举报对象…</view>
+          <view class="rp-hint">填写被举报的内容 ID（资讯 / 动态 / 闲置 / 求物帖子）</view>
+        </view>
+
+        <view class="rp-field">
+          <view class="rp-label">报错类型</view>
+          <view class="chip-group" wx:if="{{typeOptions.length > 0}}">
+            <view
+              class="chip {{form.type === item.value ? 'chip-active' : ''}}"
+              wx:for="{{typeOptions}}"
+              wx:key="value"
+              data-value="{{item.value}}"
+              bindtap="onType"
+            >{{item.text}}</view>
+          </view>
+          <view class="rp-hint" wx:else>举报类型加载中，请稍候…</view>
+        </view>
+
+        <view class="rp-field">
+          <view class="rp-label">问题描述</view>
+          <textarea
+            class="rp-textarea"
+            value="{{form.description}}"
+            placeholder="描述具体问题，便于管理员核实…"
+            placeholder-class="rp-ph"
+            maxlength="{{descMax}}"
+            bindinput="onDesc"
+          />
+          <view class="rp-counter">{{descLen}}/{{descMax}}</view>
+        </view>
+
+        <view class="rp-field rp-field-last">
+          <view class="rp-label">举证截图</view>
+          <image-uploader
+            value="{{form.images}}"
+            max="{{imgMax}}"
+            tip="最多 3 张举证截图"
+            bind:change="onImages"
+          />
+        </view>
+
+      </view>
+
+      <view
+        class="btn btn-primary btn-block rp-submit {{submitting ? 'btn-disabled' : ''}}"
+        bindtap="onSubmit"
+      >{{submitting ? '提交中…' : '提交'}}</view>
+      <view class="rp-note">管理员核实后尽快处理，恶意举报将影响信用</view>
+    </block>
+
+    <block wx:else>
+      <view class="loading-more" wx:if="{{loading}}">加载中…</view>
+      <block wx:elif="{{list.length > 0}}">
+        <view class="card" wx:for="{{list}}" wx:key="id">
+          <view class="row-between">
+            <view class="row flex1">
+              <text class="tag tag-danger">{{item.type}}</text>
+              <text class="rp-tt ellipsis flex1">{{item.target_title || '举报对象已删除'}}</text>
+            </view>
+            <status-tag text="{{item.status_text}}" type="{{item.status_tag}}" />
+          </view>
+          <view class="rp-desc mt-12 ellipsis-2">{{item.description}}</view>
+          <view class="rp-result mt-12" wx:if="{{item.show_result}}">
+            <view class="rp-result-line" wx:if="{{item.result_text}}">处理结果：{{item.result_text}}</view>
+            <view class="rp-result-line" wx:if="{{item.handle_remark}}">物业说明：{{item.handle_remark}}</view>
+          </view>
+          <view class="rp-time mt-12">{{item.time_text}}</view>
+        </view>
+        <view class="loading-more" wx:if="{{loadingMore}}">加载中…</view>
+        <view class="loading-more" wx:elif="{{!hasMore}}">没有更多了</view>
+      </block>
+      <block wx:else>
+        <empty-state icon="报" text="还没有提交过举报" />
+      </block>
+    </block>
+
+  </view>
+</view>

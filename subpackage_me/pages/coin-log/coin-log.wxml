@@ -1,0 +1,46 @@
+<view class="page page-pad">
+
+  <!-- 余额卡 -->
+  <view class="card cl-hero">
+    <view class="cl-hero-label">当前柚币</view>
+    <view class="cl-hero-num">{{balance}}</view>
+    <view class="cl-hero-sub">每日登录 +1 · 兑换礼品扣除对应积分</view>
+  </view>
+
+  <!-- 收支规则（coin.rules 实时读取后台配置） -->
+  <view class="cl-sec-title">收支规则</view>
+  <view class="card cl-rules">
+    <view class="cl-rule" wx:for="{{rules}}" wx:key="key">
+      <text class="cl-rule-label">{{item.label}}</text>
+      <text class="cl-rule-value {{item.minus ? 'cl-rule-minus' : ''}}">{{item.value}}</text>
+    </view>
+    <view class="cl-rule-empty" wx:if="{{!rulesLoaded}}">规则加载中…</view>
+    <view class="cl-rule-empty" wx:elif="{{!rules.length}}">暂无收支规则</view>
+  </view>
+
+  <!-- 收支记录：按日期分组 -->
+  <view class="cl-sec-title">收支记录</view>
+  <block wx:for="{{groups}}" wx:key="label" wx:for-item="grp">
+    <view class="cl-day">{{grp.label}}</view>
+    <view class="card cl-list">
+      <view class="cl-item" wx:for="{{grp.rows}}" wx:key="id">
+        <view class="flex1">
+          <view class="cl-item-reason">{{item.reason}}</view>
+          <view class="cl-item-time">{{item.time_text}}</view>
+        </view>
+        <text class="cl-item-delta {{item.plus ? 'cl-plus' : 'cl-minus'}}">{{item.delta_text}}</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="card cl-list" wx:if="{{loaded && !list.length}}">
+    <view class="empty">
+      <view class="empty-icon">🍊</view>
+      <view class="empty-text">还没有柚币收支，每日登录即可获得</view>
+    </view>
+  </view>
+
+  <view class="cl-more" wx:if="{{loading}}">加载中…</view>
+  <view class="cl-more" wx:if="{{!loading && hasMore}}">上拉加载更多</view>
+
+</view>

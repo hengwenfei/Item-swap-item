@@ -1,0 +1,233 @@
+<view class="page sd-page">
+
+  <!-- 自定义顶栏：最小 flex 子集（row + flex:none/flex:1 + margin），兼容 Skyline/webview 双引擎 -->
+  <view class="sd-top" style="padding-top: {{navTop}}px; padding-right: {{navRight}}px; min-height: {{navHeight}}px">
+    <view class="sd-back" bindtap="onBack"><view class="sd-back-ico">‹</view></view>
+    <view class="sd-title">闲置详情</view>
+    <view class="sd-fav {{isFav ? 'sd-fav-on' : ''}}" catchtap="onToggleFav">{{isFav ? '★' : '☆'}}</view>
+    <view class="sd-share-wrap">
+      <button class="sd-share" open-type="share">
+        <view class="sd-share-ico"></view>
+      </button>
+    </view>
+    <text wx:if="{{isAdmin}}" class="sd-manage" bindtap="goAudit">管理</text>
+  </view>
+
+  <!-- ============ 正常内容 ============ -->
+  <block wx:if="{{post}}">
+
+    <!-- 已暂停接受申请提示（原型无顶部大图，暂停状态以标签条呈现） -->
+    <view wx:if="{{post.pause_flag}}" class="d-pause-banner">已暂停接受申请</view>
+
+    <view class="d-wrap">
+
+      <!-- 标题 + 元信息（原型 swapDetail L1847-1859） -->
+      <view class="d-head">
+        <view class="d-title">{{post.title}}</view>
+        <view class="d-tags">
+          <text class="d-tag d-tag-g">{{modeText}}</text>
+          <text wx:if="{{post.condition}}" class="d-tag">{{post.condition}}</text>
+          <text wx:if="{{categoryText}}" class="d-tag">{{categoryText}}</text>
+        </view>
+        <view class="d-meta">
+          <text>{{areaText}}</text>
+          <text class="d-dot">·</text>
+          <text>{{post.time_text}}</text>
+          <text class="d-dot">·</text>
+          <text>{{favCount}} 人已收藏</text>
+          <text wx:if="{{isDone}}" class="d-meta-tag">{{doneText}}</text>
+          <view class="d-meta-user" bindtap="goUserHome">
+            <view class="d-meta-av">{{avatarText}}</view>
+            <text class="d-meta-nick">{{post.nickName || '邻里邻居'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 价格 / 交易方式卡（原型 L1861-1886） -->
+      <view class="d-card">
+        <view class="d-mode-line">
+          <view class="d-mode-badge d-badge-{{modeCls}}">
+            <image class="d-mode-ico" src="{{modeIco}}" mode="aspectFit" />
+            <text>{{modeText}}</text>
+          </view>
+          <view class="d-price-box">
+            <view class="d-price-lab">{{priceLabel}}</view>
+            <view class="d-price-val">
+              {{priceText}}
+              <text wx:if="{{isDone}}" class="d-price-sub">{{doneText}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 交易方式说明：绿边框醒目单行 -->
+        <view class="d-core">
+          <text class="d-core-lab">{{coreLabel}}：</text>
+          <text class="d-core-val">{{coreValue}}</text>
+        </view>
+
+        <view class="d-rows">
+          <view class="d-row" wx:for="{{dRows}}" wx:key="k">
+            <text class="d-row-k">{{item.k}}</text>
+            <text class="d-row-v">{{item.v}}</text>
+          </view>
+        </view>
+
+        <view class="d-sections">
+          <view class="d-sec">
+            <view class="d-sec-k">物品描述</view>
+            <view class="d-sec-v">{{post.description || '暂无描述'}}</view>
+          </view>
+          <view class="d-sec" wx:if="{{post.defect}}">
+            <view class="d-sec-k">备注说明</view>
+            <view class="d-sec-v d-sec-defect">{{post.defect}}</view>
+          </view>
+        </view>
+
+        <view class="d-extra" wx:if="{{extraText}}">{{extraText}}</view>
+      </view>
+
+      <!-- 图片三列方图网格（旧基础库无 aspect-ratio，用容器 padding-bottom 兜底）；
+           完成态盖「已售出/已出租/已送出」印章（原型 soldMask） -->
+      <view class="d-imgs {{isDone ? 'd-imgs-done' : ''}}" wx:if="{{post.images.length}}">
+        <view wx:for="{{post.images}}" wx:key="*this" class="d-img-cell">
+          <image class="d-img" src="{{item}}" mode="aspectFill" data-index="{{index}}" bindtap="onPreview" />
+        </view>
+        <view wx:if="{{isDone}}" class="d-sold">
+          <text class="d-sold-stamp">{{doneText}}</text>
+        </view>
+      </view>
+
+      <!-- 5 步只读交易进度（本人查看不显示，管理动作已迁移至交易记录页） -->
+      <view class="d-flow" wx:if="{{!isOwner}}">
+        <flow-bar step="{{flowStep}}" title="交易进度" />
+      </view>
+
+      <!-- 说点什么：评论输入入口（本人查看不显示） -->
+      <view class="d-cmt-row d-cmt-inline" wx:if="{{!isOwner}}">
+        <view class="d-cmt-inp" bindtap="openComment">
+          <view class="d-cmt-edit">✎</view>
+          <text class="d-cmt-ph">说点什么...</text>
+        </view>
+      </view>
+
+      <!-- 评论（本人查看不显示） -->
+      <view id="cmtSec" class="d-card d-cmt-card" wx:if="{{!isOwner}}">
+        <view class="d-card-head">
+          <text class="d-card-title">评论 {{comments.length}}</text>
+        </view>
+        <block wx:if="{{comments.length}}">
+          <view class="d-cmt-item" wx:for="{{comments}}" wx:key="id">
+            <view class="d-cmt-av">{{item.avatarText}}</view>
+            <view class="d-cmt-body">
+              <view class="d-cmt-nick">{{item.nickName}}</view>
+              <view class="d-cmt-text">{{item.text}}</view>
+              <image wx:if="{{item.image}}" class="d-cmt-img" src="{{item.image}}" mode="aspectFill" />
+              <view class="d-cmt-time">
+                <text>{{item.timeText}}</text>
+                <text class="d-cmt-reply" data-id="{{item.id}}" data-name="{{item.nickName}}" catchtap="onReply">回复</text>
+                <text wx:if="{{item.is_mine}}" class="d-cmt-del" data-id="{{item.id}}" catchtap="onDeleteComment">删除</text>
+              </view>
+              <view wx:if="{{item.replies.length}}" class="d-cmt-replies">
+                <block wx:if="{{item.expanded}}">
+                  <view wx:for="{{item.replies}}" wx:for-item="r" wx:key="index" class="d-cmt-reply-row">
+                    <text class="d-cmt-reply-n">{{r.nickName}}：</text>
+                    <text class="d-cmt-reply-c">{{r.content}}</text>
+                    <text wx:if="{{r.is_mine}}" class="d-cmt-reply-del" data-cid="{{item.id}}" data-rid="{{r.id}}" catchtap="onDeleteReply">删除</text>
+                  </view>
+                </block>
+                <text class="d-cmt-reply-toggle" data-id="{{item.id}}" catchtap="onExpand">{{item.expanded ? '收起回复' : '展开 ' + item.replies.length + ' 条回复 ›'}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+        <view wx:else class="d-cmt-empty" bindtap="openComment">还没有评论，来说两句吧～</view>
+      </view>
+
+      <view class="d-holder {{isOwner ? 'd-holder-owner' : ''}}"></view>
+    </view>
+
+    <!-- 底部固定：操作栏（本人查看不显示，管理动作在「交易记录-我发布的」卡片上） -->
+    <view class="d-fixed" wx:if="{{!isOwner}}">
+      <view class="d-act-row">
+        <view class="d-btn-p d-btn-grow" wx:if="{{canApply}}" bindtap="onApply">
+          <view class="d-btn-ico d-ic-search-w"></view>
+          <text>{{applyBtnText}}</text>
+        </view>
+        <view class="d-btn-p d-btn-grow d-btn-off" wx:else>{{disabledText}}</view>
+        <view wx:if="{{!config.IM_DISABLED}}" class="d-btn-line d-btn-grow" bindtap="onChat">
+          <view class="d-btn-ico d-ic-chat-g"></view>
+          <text>聊一聊</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <empty-state
+    wx:elif="{{spMode}}"
+    icon="览"
+    text="朋友圈内仅支持预览，点击底部「前往小程序」查看完整内容" />
+
+  <empty-state
+    wx:elif="{{loaded}}"
+    icon="失"
+    text="内容不存在或已被删除"
+    btn-text="返回首页"
+    bind:action="goIndex" />
+
+  <view wx:else class="loading-more">加载中…</view>
+
+  <!-- ============ 弹层：评论 / 分享 / 更多 ============ -->
+  <view wx:if="{{sheet}}" class="d-sheet-mask" bindtap="closeSheet"></view>
+
+  <view wx:if="{{sheet === 'comment'}}" class="d-sheet {{kbH > 0 ? 'd-sheet-kb' : ''}}" style="bottom: {{kbH}}px">
+    <view class="d-sh-head">
+      <text class="d-sh-title">{{replyTo ? '回复 ' + replyName : '发表评论'}}</text>
+      <text class="d-sh-x" bindtap="closeSheet">✕</text>
+    </view>
+    <textarea class="d-sh-ta" value="{{commentText}}" bindinput="onCommentInput"
+      placeholder="{{cmtPlaceholder}}" maxlength="200" focus="{{commentFocus}}"
+      adjust-position="{{false}}" show-confirm-bar="{{false}}" cursor-spacing="24"
+      bindkeyboardheightchange="onKbHeight" />
+    <view wx:if="{{cmtPhoto}}" class="d-sh-photo">
+      <image class="d-sh-photo-img" src="{{cmtPhoto}}" mode="aspectFill" />
+      <text class="d-sh-photo-x" catchtap="removePhoto">✕</text>
+      <text class="d-sh-photo-tip">已添加 1 张图片，发布后展示</text>
+    </view>
+    <view wx:if="{{emojiOpen}}" class="d-sh-emoji">
+      <text wx:for="{{emojis}}" wx:key="*this" class="d-sh-emoji-item"
+        data-e="{{item}}" bindtap="insertEmoji">{{item}}</text>
+    </view>
+    <view class="d-sh-foot">
+      <view class="d-sh-tools">
+        <text class="d-sh-tool" bindtap="chooseImage">🖼️</text>
+        <text class="d-sh-tool" bindtap="toggleEmoji">😊</text>
+      </view>
+      <button class="d-sh-send" bindtap="sendComment">发布</button>
+    </view>
+  </view>
+
+  <view wx:if="{{sheet === 'share'}}" class="d-sheet">
+    <view class="d-sh-head">
+      <text class="d-sh-title">转发分享</text>
+      <text class="d-sh-x" bindtap="closeSheet">✕</text>
+    </view>
+    <view class="d-sh-preview">
+      <view class="d-sh-p-title">{{post.title}}</view>
+      <view class="d-sh-p-sub">📍{{commName || '本小区'}} · 来自邻居的分享</view>
+    </view>
+    <view class="d-sh-btns">
+      <button class="d-sh-btn d-sh-btn-p" open-type="share">发送给朋友</button>
+      <button class="d-sh-btn d-sh-btn-l" bindtap="onTimelineShare">朋友圈</button>
+    </view>
+  </view>
+
+  <view wx:if="{{sheet === 'more'}}" class="d-sheet">
+    <view class="d-sh-head">
+      <text class="d-sh-title">更多操作</text>
+      <text class="d-sh-x" bindtap="closeSheet">✕</text>
+    </view>
+    <view class="d-sh-opt" bindtap="onCopyLink">🔗 复制链接</view>
+    <view class="d-sh-opt" bindtap="onNotInterested">⤵️ 不感兴趣</view>
+    <view class="d-sh-note">内容仅 {{commName || '本小区'}} 及关联小区可见</view>
+  </view>
+</view>

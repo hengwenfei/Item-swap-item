@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "邻里二手置换",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 100,
+  "usingComponents": {
+    "goods-card": "../../components/goods-card2/goods-card",
+    "filter-bar": "../../components/filter-bar/filter-bar",
+    "empty-state": "../../components/empty-state/empty-state",
+    "safety-banner": "../../components/safety-banner/safety-banner",
+    "guide-layer": "../../components/guide-layer/guide-layer"
+  }
+}

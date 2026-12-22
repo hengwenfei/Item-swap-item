@@ -1,0 +1,47 @@
+<!-- 邀请好友：邀请码卡 + 战绩三项 + 规则说明（原型 invite L2168-2191） -->
+<view class="page iv">
+
+  <!-- 码卡：品牌绿描边，邀请码为主位 -->
+  <view class="card iv-hero">
+    <view class="iv-hero-label">我的专属邀请码</view>
+    <view class="iv-code" bindtap="onCode">{{code || (codeError ? '获取失败，点击重试' : '加载中…')}}</view>
+
+    <view class="iv-qr">
+      <view class="iv-qr-pattern"></view>
+      <view class="iv-qr-logo">柚</view>
+    </view>
+
+    <view class="iv-hero-note">好友扫码或点开你的转发链接注册，即算你的邀请</view>
+    <view class="iv-ops">
+      <view class="btn iv-btn-line" bindtap="onCode">📋 复制邀请码</view>
+      <button class="btn btn-primary iv-btn-share" open-type="share">↗️ 转发邀请</button>
+    </view>
+    <view class="iv-wx" bindtap="onCopyWx">也可复制微信号：{{wxId}}</view>
+  </view>
+
+  <!-- 邀请战绩：累计打开 / 注册成功 / 已赚柚币 -->
+  <view class="card iv-stats">
+    <view class="iv-stat">
+      <view class="iv-stat-num">{{openCount}}</view>
+      <view class="iv-stat-label">累计打开</view>
+    </view>
+    <view class="iv-stat iv-stat-line">
+      <view class="iv-stat-num">{{regCount}}</view>
+      <view class="iv-stat-label">注册成功</view>
+    </view>
+    <view class="iv-stat iv-stat-line">
+      <view class="iv-stat-num">+{{earned}}</view>
+      <view class="iv-stat-label">已赚柚币</view>
+    </view>
+  </view>
+
+  <!-- 规则说明：数值读 coin.rules（后台可配） -->
+  <view class="iv-guide">🍊 {{guideText}}</view>
+
+  <!-- 邀请记录：明细仅运营后台可见（invite.list 为管理端专用接口），客户端不虚构 -->
+  <view class="iv-rec-title">邀请记录</view>
+  <view class="card iv-rec">
+    <view class="iv-rec-note">注册成功的邻居明细由平台留存，如有疑问可联系客服查询</view>
+  </view>
+
+</view>

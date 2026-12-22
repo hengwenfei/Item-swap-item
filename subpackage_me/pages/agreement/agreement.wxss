@@ -1,0 +1,38 @@
+@import "../../../styles/common.wxss";
+
+.ag-hd {
+  padding: 24rpx 8rpx 8rpx;
+  text-align: center;
+}
+
+.ag-title {
+  font-size: 36rpx;
+  color: #1A1A1A;
+  font-weight: 600;
+  line-height: 52rpx;
+}
+
+.ag-sub {
+  font-size: 22rpx;
+  color: #6B7280;
+  margin-top: 12rpx;
+}
+
+.ag-card {
+  margin-top: 20rpx;
+}
+
+.ag-line {
+  font-size: 26rpx;
+  color: #6B7280;
+  line-height: 44rpx;
+  margin-bottom: 14rpx;
+  text-align: justify;
+}
+
+.ag-end {
+  text-align: center;
+  font-size: 22rpx;
+  color: #9CA3AF;
+  padding: 24rpx 0 40rpx;
+}

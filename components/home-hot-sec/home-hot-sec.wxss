@@ -1,0 +1,544 @@
+/* 热心邻居榜：荣誉墙 + 我的排名卡 + 领奖台 + 低语榜单
+   原型 hotWall L535-557 / rankBoard L559-583 / myRankBanner L585-602 / hot L1549-1585
+   px → rpx ×1.923 */
+.hh-wrap {
+  padding-bottom: 30rpx;
+}
+
+/* ===== 顶部标题 + 范围 chips ===== */
+.hh-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 27rpx 31rpx 0;
+}
+
+.hh-head-left {
+  flex: none;
+}
+
+.hh-title {
+  font-size: 35rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+  line-height: 1.3;
+}
+
+.hh-desc {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: #6B7280;
+}
+
+.hh-ranges {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding-top: 8rpx;
+  flex: none;
+}
+
+.hh-chip {
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  color: #6B7280;
+  font-size: 21rpx;
+  border: 1rpx solid #E8EAED;
+  white-space: nowrap;
+}
+
+.hh-chip.on {
+  background: #EAF6EF;
+  color: #116E44;
+  font-weight: 600;
+  border-color: #1FA45B;
+}
+
+/* ===== 热心荣誉墙（奖状底纹） ===== */
+.hh-wall {
+  position: relative;
+  margin: 23rpx 31rpx 0;
+  border-radius: 38rpx;
+  background: #EAF6EF;
+  border: 1rpx solid #BFE3CF;
+  overflow: hidden;
+  padding-bottom: 27rpx;
+}
+
+.hh-inner {
+  position: absolute;
+  left: 12rpx;
+  top: 12rpx;
+  right: 12rpx;
+  bottom: 12rpx;
+  border: 3rpx solid #DE9E72;
+  border-radius: 29rpx;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hh-ribbon {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  background: #BF4E38;
+  color: #FBF0D8;
+  font-size: 22rpx;
+  font-weight: 700;
+  padding: 10rpx 35rpx 13rpx;
+  border-radius: 0 0 23rpx 23rpx;
+  letter-spacing: 6rpx;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+/* 中央水印（原型 SVG 光线纹降级为双圈 + 字样） */
+.hh-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.09;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hh-mark-ring {
+  position: absolute;
+  width: 205rpx;
+  height: 205rpx;
+  border: 3rpx solid #BF4E38;
+  border-radius: 50%;
+}
+
+.hh-mark-ring2 {
+  position: absolute;
+  width: 270rpx;
+  height: 270rpx;
+  border: 3rpx dashed #BF4E38;
+  border-radius: 50%;
+}
+
+.hh-mark-tx {
+  font-size: 35rpx;
+  font-weight: 700;
+  color: #BF4E38;
+  letter-spacing: 2rpx;
+}
+
+/* 三行 marquee：正向 30s / 反向 34s / 正向慢速 40s */
+.hh-rows {
+  position: relative;
+  z-index: 2;
+  margin: 69rpx 21rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 17rpx;
+}
+
+.hh-marquee-box {
+  overflow: hidden;
+}
+
+.hh-mq {
+  display: flex;
+  gap: 15rpx;
+  width: max-content;
+  animation: hh-left 30s linear infinite;
+}
+
+.hh-mq.rev {
+  animation: hh-right 34s linear infinite;
+}
+
+.hh-mq.slow {
+  animation-duration: 40s;
+}
+
+@keyframes hh-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes hh-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* 胶囊：已认证 = 浅绿实心 + 实心「业」印章；未认证 = 半透明白 + 虚线淡色 */
+.hh-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 25rpx;
+  border-radius: 999rpx;
+  font-size: 25rpx;
+  white-space: nowrap;
+}
+
+.hh-pill.v {
+  background: #EAF6EF;
+  color: #116E44;
+  border: 1rpx solid #BFE3CF;
+  font-weight: 600;
+  box-shadow: 0 2rpx 6rpx rgba(31, 164, 91, 0.14);
+}
+
+.hh-pill.u {
+  background: rgba(255, 255, 255, 0.66);
+  color: #9CA3AF;
+  border: 1rpx dashed #D8C9A8;
+  font-weight: 500;
+}
+
+.hh-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29rpx;
+  height: 29rpx;
+  border-radius: 8rpx;
+  background: #BF4E38;
+  color: #FBF3DF;
+  font-size: 18rpx;
+  font-weight: 700;
+}
+
+/* ===== 我的排名卡（浅绿底） ===== */
+.hh-me {
+  margin: 23rpx 31rpx 0;
+  padding: 27rpx 31rpx;
+  display: flex;
+  align-items: center;
+  gap: 25rpx;
+  background: linear-gradient(100deg, #EAF6EF, #FFFFFF 60%, #FFFFFF);
+  border: 1rpx solid #BFE3CF;
+  border-radius: 38rpx;
+}
+
+.hh-me-no {
+  flex: none;
+  width: 85rpx;
+  height: 85rpx;
+  border-radius: 29rpx;
+  background: #F9CF4B;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hh-me-no-l {
+  font-size: 20rpx;
+  line-height: 1;
+  color: #116E44;
+}
+
+.hh-me-no-v {
+  font-size: 35rpx;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #1A1A1A;
+}
+
+.hh-me-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.hh-me-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10rpx;
+}
+
+.hh-me-title {
+  font-size: 29rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.hh-me-total {
+  font-size: 23rpx;
+  color: #6B7280;
+}
+
+.hh-me-meta {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #6B7280;
+}
+
+.hh-me-arrow {
+  flex: none;
+  font-size: 33rpx;
+  color: #9CA3AF;
+}
+
+/* ===== 领奖台 ===== */
+.hh-hero {
+  margin: 23rpx 31rpx 0;
+  padding: 31rpx 31rpx 42rpx;
+  border-radius: 38rpx;
+  background: linear-gradient(165deg, #EAF6EF, #F7FBF8);
+  text-align: center;
+}
+
+.hh-hero-sub {
+  font-size: 23rpx;
+  color: #6B7280;
+}
+
+.hh-hero-main {
+  margin-top: 6rpx;
+  font-size: 31rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.hh-podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 19rpx;
+  margin-top: 65rpx;
+}
+
+.hh-pod {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: #FFFFFF;
+  border: 2rpx solid #BFE3CF;
+  border-radius: 31rpx;
+  padding: 23rpx 12rpx 19rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 27rpx rgba(31, 164, 91, 0.08);
+}
+
+/* 金银铜边框 */
+.hh-pod.p1 {
+  border: 3rpx solid #F9CF4B;
+  padding-bottom: 42rpx;
+  box-shadow: 0 10rpx 30rpx rgba(249, 207, 75, 0.28);
+}
+
+.hh-pod.p2 {
+  border-color: #C9CDD4;
+}
+
+.hh-pod.p3 {
+  border-color: #E0B08A;
+}
+
+.hh-pod-av {
+  width: 85rpx;
+  height: 85rpx;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #EAF6EF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #116E44;
+}
+
+.hh-pod.p1 .hh-pod-av {
+  width: 104rpx;
+  height: 104rpx;
+  background: #FEF3D2;
+  font-size: 46rpx;
+}
+
+.hh-pod-nm {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hh-pod-pt {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  font-weight: 700;
+  color: #116E44;
+  white-space: nowrap;
+}
+
+.hh-medal {
+  position: absolute;
+  top: -23rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46rpx;
+  height: 46rpx;
+  border-radius: 50%;
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-size: 23rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(17, 110, 68, 0.25);
+}
+
+.hh-pod.p1 .hh-medal {
+  background: #F9CF4B;
+  color: #7A5A00;
+}
+
+.hh-pod.p2 .hh-medal {
+  background: #C9CDD4;
+  color: #4B5563;
+}
+
+.hh-pod.p3 .hh-medal {
+  background: #E0B08A;
+  color: #7C4A22;
+}
+
+.hh-crown {
+  position: absolute;
+  top: -62rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+/* ===== 低语榜单 ===== */
+.hh-list {
+  display: flex;
+  flex-direction: column;
+  gap: 19rpx;
+  padding: 23rpx 31rpx 0;
+}
+
+.hh-row {
+  display: flex;
+  align-items: center;
+  gap: 23rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 27rpx;
+  padding: 23rpx 27rpx;
+}
+
+.hh-rank {
+  flex: none;
+  width: 42rpx;
+  text-align: center;
+  font-size: 25rpx;
+  font-weight: 800;
+  color: #116E44;
+}
+
+.hh-av {
+  flex: none;
+  width: 69rpx;
+  height: 69rpx;
+  border-radius: 50%;
+  background: #EAF6EF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 31rpx;
+  font-weight: 700;
+  color: #116E44;
+  overflow: hidden;
+}
+
+.hh-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hh-nm-line {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.hh-nm {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hh-badge {
+  flex: none;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 19rpx;
+}
+
+.hh-bar {
+  height: 10rpx;
+  border-radius: 6rpx;
+  background: #F3F4F6;
+  margin-top: 10rpx;
+  overflow: hidden;
+}
+
+.hh-bar-in {
+  height: 100%;
+  border-radius: 6rpx;
+  background: #1FA45B;
+}
+
+.hh-coins {
+  flex: none;
+  font-size: 27rpx;
+  font-weight: 800;
+  color: #116E44;
+}
+
+.hh-row-me {
+  border: 3rpx solid #BFE3CF;
+  background: #EAF6EF;
+}
+
+.hh-gap {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #6B7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hh-more {
+  padding: 8rpx 0 0;
+  text-align: center;
+  font-size: 23rpx;
+  color: #9CA3AF;
+}
+
+.hh-none {
+  margin: 23rpx 31rpx 0;
+  padding: 50rpx 27rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 35rpx;
+  text-align: center;
+  color: #9CA3AF;
+  font-size: 25rpx;
+}

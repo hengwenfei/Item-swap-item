@@ -1,0 +1,22 @@
+<block wx:if="{{!hidden}}">
+  <view class="tabbar">
+    <block wx:for="{{tabs}}" wx:key="key">
+      <view
+        class="tabitem {{selected === index ? 'on' : ''}}"
+        data-index="{{index}}"
+        bindtap="onTab"
+      >
+        <view wx:if="{{item.key === 'messages' && badge > 0}}" class="badge-dot">{{badge > 99 ? '99+' : badge}}</view>
+        <view class="tabicon tabicon-{{item.key}}"></view>
+        <view class="tabtext">{{item.text}}</view>
+      </view>
+      <!-- 中央凸起「发起」：插在邻里帮与我的之间（原型 .tabpub） -->
+      <view wx:if="{{index === 1}}" class="tabitem tabitem-pub" catchtap="onPub">
+        <view class="tabpub">
+          <view class="tabpub-plus"></view>
+        </view>
+      </view>
+    </block>
+  </view>
+  <pub-sheet show="{{pubOpen}}" bind:close="onPubClose" bind:item="onPubItem" />
+</block>

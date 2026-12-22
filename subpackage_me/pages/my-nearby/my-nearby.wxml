@@ -1,0 +1,27 @@
+<view class="page page-pad">
+
+  <view class="nb-list" wx:if="{{list.length}}">
+    <view class="card nb-card" wx:for="{{list}}" wx:key="id" data-item="{{item}}" bindtap="onItem">
+      <view class="nb-item-head">
+        <text class="nb-item-title ellipsis">{{item.title}}</text>
+        <text class="tag {{item.status_cls}}">{{item.status_text}}</text>
+      </view>
+      <view class="nb-item-sub">{{item.type_text}} · {{item.time_text}}</view>
+      <view class="nb-item-coin" wx:if="{{item.coin_text}}">🍊 {{item.coin_text}}</view>
+    </view>
+  </view>
+
+  <view class="card nb-card" wx:if="{{loaded && !list.length}}">
+    <view class="empty">
+      <view class="empty-icon">🗺️</view>
+      <view class="empty-text">{{emptyText}}</view>
+    </view>
+    <view class="btn btn-primary nb-empty-btn" bindtap="onAdd">＋ 提供周边信息</view>
+  </view>
+
+  <view class="nb-more" wx:if="{{loading}}">加载中…</view>
+  <view class="nb-more" wx:if="{{!loading && hasMore}}">上拉加载更多</view>
+
+  <view class="btn btn-primary btn-block nb-add" wx:if="{{list.length}}" bindtap="onAdd">＋ 再提供一条</view>
+
+</view>

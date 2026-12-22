@@ -1,0 +1,146 @@
+/**
+ * 柚币明细样式（原型 coinLog L2192-2211，px → rpx ×1.923）
+ * 白底 + 18px 圆角卡片 + #E8EAED 描边；收支分组标题、+/− 绿红
+ */
+@import "../../../styles/common.wxss";
+
+.card {
+  border-radius: 35rpx;
+}
+
+/* ---------- 余额卡 ---------- */
+.cl-hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 35rpx;
+  margin-bottom: 0;
+  background: #EAF6EF;
+  border: none;
+}
+
+.cl-hero-label {
+  font-size: 27rpx;
+  color: #116E44;
+}
+
+.cl-hero-num {
+  margin-top: 8rpx;
+  font-size: 67rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+  line-height: 1.1;
+}
+
+.cl-hero-sub {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #116E44;
+}
+
+/* ---------- 分段标题 ---------- */
+.cl-sec-title {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  padding: 31rpx 4rpx 12rpx;
+}
+
+/* ---------- 收支规则 ---------- */
+.cl-rules {
+  padding: 11rpx 31rpx;
+  margin-bottom: 0;
+}
+
+.cl-rule {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 21rpx 0;
+  border-bottom: 2rpx solid #E8EAED;
+}
+
+.cl-rule:last-child {
+  border-bottom: none;
+}
+
+.cl-rule-label {
+  font-size: 27rpx;
+  color: #1A1A1A;
+}
+
+.cl-rule-value {
+  font-size: 27rpx;
+  font-weight: 800;
+  color: #116E44;
+}
+
+.cl-rule-minus {
+  color: #D9534F;
+}
+
+.cl-rule-empty {
+  padding: 21rpx 0;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+/* ---------- 日期分组 ---------- */
+.cl-day {
+  padding: 21rpx 4rpx 10rpx;
+  font-size: 23rpx;
+  color: #9CA3AF;
+}
+
+/* ---------- 收支记录 ---------- */
+.cl-list {
+  padding: 11rpx 31rpx;
+  margin-bottom: 0;
+}
+
+.cl-item {
+  display: flex;
+  align-items: center;
+  gap: 19rpx;
+  padding: 21rpx 0;
+  border-bottom: 2rpx solid #E8EAED;
+}
+
+.cl-item:last-child {
+  border-bottom: none;
+}
+
+.cl-item-reason {
+  font-size: 27rpx;
+  color: #1A1A1A;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-item-time {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+.cl-item-delta {
+  font-size: 29rpx;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.cl-plus {
+  color: #116E44;
+}
+
+.cl-minus {
+  color: #D9534F;
+}
+
+.cl-more {
+  text-align: center;
+  font-size: 23rpx;
+  color: #9CA3AF;
+  padding: 20rpx 0 30rpx;
+}

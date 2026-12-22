@@ -1,0 +1,44 @@
+<view wx:if="{{banners.length}}" class="hb-wrap">
+  <swiper class="hb-swiper" current="{{cur}}" autoplay circular interval="4000" bindchange="onChange">
+    <swiper-item wx:for="{{banners}}" wx:key="id" data-i="{{index}}" catchtap="onTap">
+      <view class="hb-card">
+        <!-- 平面装饰圆点：主绿 / 柚黄 α 派生，不抢文字 -->
+        <view class="hb-deco hb-deco-a"></view>
+        <view class="hb-deco hb-deco-b"></view>
+        <view class="hb-left">
+          <view class="hb-title">{{item.title}}</view>
+          <view class="hb-sub">{{item.sub}}</view>
+        </view>
+        <!-- 右侧块：传了图 → 首张图缩略图（点击 banner 可预览全部）；
+             没传图 → 保持原 emoji / 视频缩略块 -->
+        <view class="hb-right">
+          <image wx:if="{{item.images && item.images.length}}"
+                 class="hb-img"
+                 src="{{item.images[0]}}"
+                 mode="aspectFill" />
+          <!-- 设计规范：banner 右侧贴纸高度 82%，透明底直接铺在卡片底色上 -->
+          <image wx:elif="{{item.sticker}}"
+                 class="hb-sticker"
+                 src="{{item.sticker}}"
+                 mode="aspectFit" />
+          <block wx:else>
+            <view wx:if="{{item.type === 'video'}}" class="hb-video">
+              <view class="hb-play">▶</view>
+              <view class="hb-dur">0:60</view>
+            </view>
+            <view wx:else class="hb-ico">{{item.type === 'page' ? '🎁' : '🍊'}}</view>
+          </block>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+  <view class="hb-dots">
+    <view
+      wx:for="{{banners}}"
+      wx:key="id"
+      class="hb-dot {{cur === index ? 'on' : ''}}"
+      data-i="{{index}}"
+      catchtap="onDot"
+    ></view>
+  </view>
+</view>

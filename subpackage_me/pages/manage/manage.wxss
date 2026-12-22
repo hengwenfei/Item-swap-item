@@ -1,0 +1,147 @@
+@import "../../../styles/common.wxss";
+
+/* 管理台：白底 + 18px 圆角卡片，信息块对齐原型 manage L2370-2388 */
+
+.card {
+  border-radius: 35rpx;
+}
+
+.mg-bar {
+  margin: 23rpx 31rpx 0;
+  border-radius: 27rpx;
+}
+
+.mg-force {
+  margin-top: 40rpx;
+}
+
+.mg-tip {
+  font-size: 22rpx;
+  color: #6B7280;
+  line-height: 34rpx;
+  margin-top: 24rpx;
+  text-align: center;
+}
+
+.mg-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #FFFFFF;
+  padding: 23rpx 31rpx 0;
+}
+
+.mg-count-row {
+  margin-top: 21rpx;
+}
+
+.mg-sec-title {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.mg-audit {
+  font-size: 23rpx;
+  color: #116E44;
+}
+
+.mg-list {
+  padding-top: 15rpx;
+}
+
+.mg-state {
+  text-align: center;
+  font-size: 24rpx;
+  color: #6B7280;
+  padding: 80rpx 0;
+}
+
+.mg-card {
+  margin-bottom: 23rpx;
+  padding: 27rpx 31rpx;
+}
+
+.mg-head {
+  display: flex;
+  align-items: center;
+  gap: 19rpx;
+}
+
+.mg-emoji {
+  flex-shrink: 0;
+  font-size: 44rpx;
+  line-height: 1.1;
+}
+
+.mg-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.mg-title {
+  font-size: 27rpx;
+  color: #1A1A1A;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.mg-toptag {
+  margin-right: 8rpx;
+}
+
+.mg-meta {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.mg-tags {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 15rpx;
+}
+
+.mg-sum {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+/* 操作按钮：等宽一排，主操作绿实心白字 */
+.mg-ops {
+  display: flex;
+  gap: 15rpx;
+  margin-top: 21rpx;
+}
+
+.mg-btn {
+  flex: 1;
+  height: 62rpx;
+  line-height: 62rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  font-size: 25rpx;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+.mg-btn-main {
+  background: #1FA45B;
+  border: 2rpx solid #1FA45B;
+  color: #FFFFFF;
+}
+
+.mg-btn-line2 {
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  color: #6B7280;
+}
+
+.mg-btn-danger {
+  background: #FFFFFF;
+  border: 2rpx solid #F7D2CF;
+  color: #D9534F;
+}

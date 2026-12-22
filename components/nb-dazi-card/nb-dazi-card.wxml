@@ -1,0 +1,31 @@
+<view class="dz-card {{isTop ? 'dz-top' : ''}}" catchtap="onTap">
+  <view class="dz-cover" style="background: {{phBg}}">
+    <image wx:if="{{item.images && item.images.length}}" class="dz-img" src="{{item.images[0]}}" mode="aspectFill" />
+    <text wx:else class="dz-ph">{{phIcon}}</text>
+  </view>
+
+  <view class="dz-body">
+    <view wx:if="{{isTop || isOfficial}}" class="dz-tags">
+      <text wx:if="{{isTop}}" class="dz-tag dz-tag-y">📌 置顶</text>
+      <text wx:if="{{isOfficial}}" class="dz-tag dz-tag-g">官方公益</text>
+    </view>
+
+    <view class="dz-title">{{item.title}}</view>
+
+    <view class="dz-meta">
+      <text class="dz-tag dz-tag-n">{{item.cat}}</text>
+      <text class="dz-time">{{timeText}}</text>
+    </view>
+
+    <view class="dz-spacer"></view>
+
+    <view class="dz-foot">
+      <view class="dz-av">
+        <image wx:if="{{item.avatar}}" class="dz-av-img" src="{{item.avatar}}" />
+        <text wx:else class="dz-av-ch">{{item.nickName[0]}}</text>
+      </view>
+      <text class="dz-user">{{item.nickName}}</text>
+      <text class="dz-cmt">💬 {{commentCount}}</text>
+    </view>
+  </view>
+</view>

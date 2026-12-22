@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "热心邻居榜",
+  "usingComponents": {
+    "home-hot-sec": "/components/home-hot-sec/home-hot-sec"
+  }
+}

@@ -1,0 +1,66 @@
+/**
+ * 发起找搭子样式（原型 publishDazi L1317-1332，px → rpx ×2，柚安觅色板）
+ * 时间 / 人数上限 / 地点 / 费用 四字段已按 dev-plan-v2 P5 删除，不留占位。
+ */
+@import "../../styles/common.wxss";
+
+.verify-banner {
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 24rpx;
+  line-height: 36rpx;
+  padding: 16rpx 24rpx;
+}
+
+.pd-body {
+  padding: 24rpx 32rpx 40rpx;
+}
+
+.pd-guide {
+  display: block;
+}
+
+.pd-guide-b {
+  font-weight: 800;
+}
+
+/* 二期能力说明（橙底弱提示，对齐警示浅底 #F8ECEC） */
+.pd-note {
+  margin-top: 12rpx;
+  padding: 16rpx 24rpx;
+  background: #F8ECEC;
+  color: #D9534F;
+  font-size: 22rpx;
+  line-height: 34rpx;
+  border-radius: 20rpx;
+}
+
+.pd-card {
+  margin-top: 24rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+}
+
+/* 分类 chips 选中：搭子绿族（原型 daziCats chips grn，对齐 neighbor 板块同款） */
+.pd-cats .pd-chip-on {
+  background: #EAF6EF;
+  border-color: #1FA45B;
+  color: #116E44;
+  font-weight: 600;
+}
+
+.pd-uploader {
+  padding: 24rpx;
+}
+
+.pd-agree {
+  padding: 28rpx 0;
+  background: transparent;
+}
+
+.pd-submit {
+  margin-top: 8rpx;
+}

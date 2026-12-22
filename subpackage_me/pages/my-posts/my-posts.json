@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "我的发布",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 100,
+  "usingComponents": {
+    "goods-card": "../../../components/goods-card2/goods-card",
+    "want-card": "../../../components/want-card/want-card",
+    "empty-state": "../../../components/empty-state/empty-state"
+  }
+}

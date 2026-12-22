@@ -1,0 +1,275 @@
+/* 确认交易页（原型 orderConfirm） */
+
+.oc-page {
+  min-height: 100vh;
+  background: #F5F6F7;
+  box-sizing: border-box;
+  padding-bottom: 160rpx;
+}
+
+/* 顶部导航 */
+.oc-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding-left: 24rpx;
+  padding-right: 24rpx;
+  box-sizing: border-box;
+}
+
+.oc-back {
+  flex: none;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #F3F4F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.oc-back-ico {
+  font-size: 36rpx;
+  line-height: 1;
+  color: #1A1A1A;
+  margin-top: -2rpx;
+}
+
+.oc-title {
+  flex: 1;
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.oc-wrap {
+  padding: 24rpx;
+}
+
+/* 绿色提示条 */
+.oc-guide {
+  padding: 20rpx 24rpx;
+  background: #EAF6EF;
+  color: #116E44;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  line-height: 1.65;
+}
+
+.oc-card {
+  margin-top: 24rpx;
+  padding: 24rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.03);
+}
+
+/* 商品卡 */
+.oc-good {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.oc-img {
+  flex: none;
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 20rpx;
+  background: #F3F4F6;
+}
+
+.oc-img-ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #116E44;
+  background: #EAF6EF;
+}
+
+.oc-good-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.oc-good-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.oc-good-line {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 12rpx;
+}
+
+.oc-mode {
+  flex: none;
+  padding: 4rpx 16rpx;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+.oc-mode-sale { background: #CEEBDB; color: #116E44; }
+.oc-mode-rent { background: #E0F2E8; color: #116E44; }
+.oc-mode-give { background: #EAF6EF; color: #116E44; }
+.oc-mode-exchange { background: #EAF6EF; color: #116E44; }
+
+.oc-price {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.oc-good-sub {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+/* 交易信息行 */
+.oc-row {
+  display: flex;
+  gap: 24rpx;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #F3F4F6;
+}
+.oc-row:last-child { border-bottom: none; }
+
+.oc-row-k {
+  flex: none;
+  width: 130rpx;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.oc-row-v {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  color: #1A1A1A;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+/* 交易双方 */
+.oc-sec {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 16rpx;
+}
+
+.oc-party {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 14rpx 0;
+}
+
+.oc-av {
+  flex: none;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 28rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.oc-av-me {
+  background: #FFF4E5;
+}
+
+.oc-party-main {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  color: #1A1A1A;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-tag {
+  flex: none;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.oc-tag-want {
+  background: #FFF4E5;
+  color: #B45309;
+}
+
+.oc-note {
+  margin-top: 24rpx;
+  font-size: 22rpx;
+  color: #9CA3AF;
+  line-height: 1.7;
+}
+
+/* 底部按钮 */
+.oc-foot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 2rpx solid #F3F4F6;
+}
+
+.oc-btn {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.oc-btn-line {
+  background: #FFFFFF;
+  color: #1A1A1A;
+  border: 2rpx solid #E5E7EB;
+}
+
+.oc-btn-p {
+  flex: 2;
+  background: #1FA45B;
+  color: #FFFFFF;
+}
+
+/* 已被拍下置灰（V92 拍下即锁定） */
+.oc-btn-off {
+  background: #CBD5D1;
+  color: #FFFFFF;
+}

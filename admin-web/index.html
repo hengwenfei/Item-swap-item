@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>柚安觅 · 运营管理后台</title>
+<!--
+  P9 管理后台 12 panel（dev-plan-v2 §3 L278-309，V2-plan.2）：严格对齐
+  需求文档/index1.html 原型 —— 三组侧栏（增长 / 运营 / 系统）、全局 topbar
+  （fRange 快捷档位 + fStart/fEnd 起止日期 + fComm 小区 + fFake 含水军勾选 + scopeTip 口径提示）。
+  · 数据源：@cloudbase/js-sdk 直连云函数（event = { action, ...具名参数 }，
+    返回统一 { ok, code, data, msg }）。管理端 action 全部登记于
+    scripts/check-cloud-routes.js 的 SERVER_ONLY_ACTIONS：
+      数据看板 admin.dash · 用户活跃 admin.active · 交易数据 admin.funnel
+      邀请码 invite.list/gen/update · 分享转化 invite.stats
+      柚币配置 admin.coinRules/saveCoinRule · 积分商城 admin.shopList/shopSave/shopToggle
+      内容下架 admin.contentOffline · 删除 admin.contentRemove
+      水军 admin.fakeList/fakeMark（兑换订单沿用 exchange.listAll/ship/redeem/alerts）
+  · 水军口径（D7）：fFake 不勾 → dash/active/funnel 传 includeFake=false，
+    服务端剔除 users.isFake 的注册与互动数据；勾上仅用于核对原始值。
+  · 登录（D8）：scripts/make-admin-ticket.js 签 ticket → 本页粘贴 →
+    signInWithCustomTicket(fn)（fn 是「返回 ticket 的函数」，不是 ticket
+    字符串；该 SDK 失败不抛异常而返回 { error }，两处都得接住）后 callFunction
+    的 OPENID 反查 users 命中 needStaff。ticket 规范 `<private_key_id>/@@/<JWT>`，
+    payload 用 env/uid + 毫秒时间戳，有效期固定 10 分钟。
+    scope 为空 = 平台管理员（全量），scope='C00x' = 社区主理人（受限视图：
+    HOST_PANELS 六面板，数据自动限本小区；invite/share 平台观察面按云侧
+    needStaff 设计开放只读，生成 / 改名 / 停用等写操作按钮仅 admin 可见）。
+  · 使用前必改：文件头 ENV_ID 填云开发环境 ID（与 env.config.js 的 cloudEnv
+    同值），并在控制台「环境 → 登录授权」开启「自定义登录」。
+  · 部署位：云开发「静态网站托管」，访问地址 = env.config.js 的 adminWebUrl
+    https://cloud1-d9gkbz6qaccc54044-1517488180.tcloudbaseapp.com/
+    上传 admin-web/ 整个目录（含 cloudbase-sdk/，SDK 已本地化不走 CDN）到托管
+    根目录，index.html 即为入口；默认域名已备案，无需自备域名。
+    ⚠️ 控制台「环境 → 安全配置 → WEB 安全域名」需包含该域名，否则
+    signInWithCustomTicket / callFunction 会被跨域策略拦掉。
+-->
+<style>
+  :root{ --yel:#F7C948; --yel-d:#B58A12; --grn:#8CC63F; --line:#EFEFEF; --tx:#3D3D3D; --tx2:#9E9E9E; }
+  *{ box-sizing:border-box; margin:0; font-family:"PingFang SC","Microsoft YaHei",sans-serif; }
+  body{ display:flex; min-height:100vh; padding-bottom:36px; background:#F6F5F2; color:var(--tx); }
+  .side{ width:212px; background:#fff; border-right:1px solid var(--line); padding:16px 0; flex:none; display:flex; flex-direction:column; overflow:auto; }
+  .side h1{ font-size:18px; padding:0 18px 14px; border-bottom:1px solid var(--line); }
+  .side .grp{ font-size:11px; color:#C7C7C7; padding:12px 18px 4px; }
+  .side .it{ padding:10px 18px; font-size:13px; color:var(--tx2); cursor:pointer; border-left:3px solid transparent; }
+  .side .it:hover{ background:#FBF9F4; }
+  .side .it.on{ background:var(--yel); color:#5D4A0A; font-weight:700; border-left-color:var(--yel-d); }
+  .side .it.off{ opacity:.35; cursor:not-allowed; }
+  .side .it .badge{ float:right; display:none; min-width:18px; padding:0 5px; border-radius:99px; background:#E4635C; color:#fff; font-size:10px; line-height:18px; text-align:center; font-weight:700; }
+  .side .lg{ margin-top:auto; padding:14px 16px; border-top:1px solid var(--line); font-size:12px; color:var(--tx2); }
+  .side .lg textarea{ width:100%; height:64px; border:1px solid var(--line); border-radius:8px; padding:6px; font-size:11px; resize:vertical; }
+  .side .lg input{ width:100%; height:30px; border:1px solid var(--line); border-radius:8px; padding:4px 8px; font-size:12px; margin-bottom:6px; }
+  .side .lg .sw{ margin-top:6px; color:var(--tx2); cursor:pointer; text-decoration:underline; }
+  .side .lg .who{ font-size:13px; color:var(--tx); font-weight:700; margin-bottom:6px; }
+  .main{ flex:1; padding:20px 26px; overflow:auto; }
+  .panel{ display:none; } .panel.on{ display:block; }
+  .topbar{ display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+  .topbar .sub{ font-size:12px; color:var(--tx2); }
+  .topbar .sub.right{ margin-left:auto; }
+  .sw{ display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--tx2); cursor:pointer; }
+  h2{ font-size:17px; margin-bottom:8px; }
+  h2 .sub{ font-size:12px; color:var(--tx2); font-weight:400; }
+  .cards{ display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:16px; }
+  .kc{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .kc .n{ font-size:24px; font-weight:800; } .kc .t{ font-size:12px; color:var(--tx2); margin-top:5px; }
+  .kc .r{ font-size:11px; color:var(--grn); margin-top:4px; }
+  table{ width:100%; background:#fff; border-collapse:collapse; border-radius:14px; overflow:hidden; margin-bottom:14px; }
+  th,td{ padding:10px 13px; font-size:12.5px; border-bottom:1px solid var(--line); text-align:left; }
+  th{ background:#FAF8F4; color:var(--tx2); font-weight:600; }
+  td.op{ white-space:nowrap; }
+  .btn{ border:none; border-radius:8px; padding:5px 12px; font-size:12px; cursor:pointer; font-weight:600; }
+  .b-p{ background:var(--yel); } .b-g{ background:var(--grn); color:#fff; } .b-l{ background:#F5F5F5; color:var(--tx2); } .b-r{ background:#FDECEA; color:#E4635C; }
+  .row{ display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+  input,select,textarea{ border:1px solid var(--line); border-radius:9px; padding:7px 10px; font-size:12.5px; background:#fff; }
+  input.w60{ width:64px; text-align:center; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
+  .card h2{ font-size:14px; }
+  .tabs{ display:flex; gap:6px; margin-bottom:12px; }
+  .tab{ padding:6px 14px; border-radius:99px; background:#F2F0EB; font-size:12.5px; cursor:pointer; }
+  .tab.on{ background:var(--yel); font-weight:700; color:#5D4A0A; }
+  .funnel{ display:flex; gap:10px; flex-wrap:wrap; }
+  .fn{ flex:1; min-width:110px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center; }
+  .fn .v{ font-size:20px; font-weight:800; } .fn .k{ font-size:11.5px; color:var(--tx2); margin-top:3px; }
+  .bar{ height:8px; background:#F0EEE8; border-radius:99px; overflow:hidden; margin-top:5px; }
+  .bar i{ display:block; height:100%; background:var(--grn); }
+  #chart{ width:100%; height:220px; }
+  .tag{ display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; background:#F5F5F5; color:var(--tx2); }
+  .tag.on{ background:#EAF6DC; color:#5B8A22; } .tag.warn{ background:#FFF4D6; color:#8A6A0A; }
+  .tag.bad{ background:#FDECEA; color:#E4635C; }
+  .hint{ font-size:12px; color:var(--tx2); }
+
+  /* ===== Banner 多图上传缩略图网格 ===== */
+  .bn-img-grid { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin-top:10px; }
+  .bn-img { position:relative; width:100%; padding-top:100%; border-radius:8px; overflow:hidden; border:1px solid #EFEFEF; background:#FAFAFA; }
+  .bn-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .bn-img-idx { position:absolute; left:4px; top:4px; background:rgba(0,0,0,0.6); color:#fff; font-size:10px; padding:1px 5px; border-radius:4px; z-index:2; }
+  .bn-img-rm { position:absolute; right:4px; top:4px; background:rgba(228,99,92,0.92); color:#fff; font-size:12px; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:2; }
+
+  /* 列表格内缩略图（审核队列 / 资讯管理「图片」列）：点击新窗口看大图 */
+  .cell-img { width:44px; height:44px; object-fit:cover; border-radius:6px; cursor:pointer; margin:2px 4px 2px 0; border:1px solid #E8E2CF; vertical-align:middle; background:#F7F3E8; }
+  .cell-img-bad { display:inline-block; width:44px; height:44px; border-radius:6px; margin:2px 4px 2px 0; border:1px dashed #D8CFC0; background:#F7F3E8; color:#B0A48C; font-size:10px; line-height:44px; text-align:center; vertical-align:middle; }
+
+  .tip{ background:#FFFBEF; border:1px solid #F2E4B8; border-radius:10px; padding:10px 13px; font-size:12px; color:#8A6D1F; margin-bottom:12px; display:none; }
+  .load{ color:var(--tx2); text-align:center; padding:24px; font-size:13px; }
+  .err{ color:#E4635C; text-align:center; padding:24px; font-size:13px; }
+  .mask{ position:fixed; inset:0; background:rgba(0,0,0,.4); display:none; align-items:center; justify-content:center; z-index:99; }
+  .mask .box{ background:#fff; border-radius:16px; width:min(480px,92vw); max-height:82vh; overflow:auto; padding:22px; }
+  .box h3{ font-size:16px; margin-bottom:14px; }
+  .box label{ display:block; font-size:12px; color:var(--tx2); margin:10px 0 4px; }
+  .box input,.box select,.box textarea{ width:100%; }
+  .box textarea{ height:88px; resize:vertical; }
+  .box .ft{ display:flex; gap:10px; justify-content:flex-end; margin-top:16px; }
+  #toast{ position:fixed; left:50%; bottom:52px; transform:translateX(-50%); background:#3D3D3D; color:#fff; font-size:13px; padding:10px 18px; border-radius:10px; opacity:0; transition:opacity .25s; z-index:100; pointer-events:none; max-width:70vw; }
+  #toast.on{ opacity:1; } #toast.bad{ background:#E4635C; }
+  /* ICP 备案号：固定页脚居中，常规站点做法（点击跳工信部备案系统） */
+  .icp{ position:fixed; left:0; right:0; bottom:0; height:36px; line-height:36px; text-align:center; background:#F6F5F2; border-top:1px solid var(--line); z-index:20; }
+  .icp a{ font-size:12px; color:var(--tx2); text-decoration:none; }
+  .icp a:hover{ color:var(--tx); text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="side">
+  <h1>🍊 柚安觅后台</h1>
+  <div class="grp">📈 增长</div>
+  <div class="it on" data-p="dash">📊 数据看板</div>
+  <div class="it" data-p="info">📋 信息看板</div>
+  <div class="it" data-p="invite">🔗 邀请码管理</div>
+  <div class="it" data-p="share">📤 分享转化</div>
+  <div class="it" data-p="active">👣 用户活跃</div>
+  <div class="it" data-p="trade">🔄 交易数据</div>
+  <div class="grp">🍊 运营</div>
+  <div class="it" data-p="coin">🍊 柚币配置</div>
+  <div class="it" data-p="shop">🎁 积分商城<span id="shopBadge" class="badge"></span></div>
+  <div class="it" data-p="review">🛡️ 内容审核</div>
+  <div class="it" data-p="owner">🏠 业主认证</div>
+  <div class="it" data-p="feedcat">🍊 新鲜事词条</div>
+  <div class="it" data-p="splash">🚀 开屏配置</div>
+  <div class="it" data-p="banner">🖼️ Banner 配置</div>
+  <div class="it" data-p="news">📰 资讯管理</div>
+  <div class="grp">🔐 系统</div>
+  <div class="it" data-p="role">👥 权限与主理人</div>
+  <div class="it" data-p="fake">🚫 水军号管理</div>
+  <div class="lg" id="loginBox"></div>
+</div>
+
+<div class="main">
+  <div class="tip" id="envTip"></div>
+
+  <!-- ============ 全局条：统计口径 + 筛选（dash / active / trade 共用） ============ -->
+  <div class="topbar">
+    <select id="fRange" onchange="rangePreset()">
+      <option value="today" selected>当日</option>
+      <option value="7">近一周</option><option value="30">近30天</option>
+      <option value="183">半年内</option><option value="365">今年</option>
+      <option value="custom">自定义</option>
+    </select>
+    <input type="date" id="fStart" title="开始日期" onchange="onDatePick()">
+    <span class="sub">至</span>
+    <input type="date" id="fEnd" title="结束日期" onchange="onDatePick()">
+    <select id="fComm"><option value="">全部小区</option></select>
+    <label class="sw"><input type="checkbox" id="fFake"> 含水军数据</label>
+    <button class="btn b-p" onclick="reloadAll()">刷新</button>
+    <span class="sub" id="scopeTip">当前口径：剔除已标记水军的注册与互动数据</span>
+    <span class="sub right">数据源：云函数实时聚合 · 柚币新规：积极响应 +15 / 参与成团 +10</span>
+  </div>
+
+  <!-- ============ 📊 数据看板 ============ -->
+  <div class="panel on" id="p-dash">
+    <h2>数据看板 <span class="sub">数据源：stats / user_actions / trade_events / invites / shares / coin_logs · 支持小区与时间筛选</span></h2>
+    <div class="cards">
+      <div class="kc"><div class="n" id="kUv">—</div><div class="t">活跃用户 UV</div></div>
+      <div class="kc"><div class="n" id="kReg">—</div><div class="t">注册成功量</div><div class="r" id="kRegUsers"></div></div>
+      <div class="kc"><div class="n" id="kInv">—</div><div class="t">邀请/分享打开量</div><div class="r" id="kInvRate">—</div></div>
+      <div class="kc"><div class="n" id="kAct">—</div><div class="t">用户活跃行为数</div></div>
+      <div class="kc"><div class="n" id="kCoin">—</div><div class="t">柚币发放 / 消耗</div><div class="r" id="kCoinCost">—</div></div>
+    </div>
+    <div class="card"><h2>注册转化漏斗</h2><div class="funnel" id="regFunnel"></div></div>
+    <div class="card"><h2>核心趋势（启动 / 注册 / 发布 / 转发 · 近 14 天）</h2><canvas id="chart"></canvas></div>
+    <div class="card"><h2>活跃行为分布（user_actions）</h2><table id="actDist"></table></div>
+    <div class="card"><h2>埋点事件明细（stats）</h2><table id="evTable"></table></div>
+  </div>
+
+  <!-- ============ 📋 信息看板 ============ -->
+  <div class="panel" id="p-info">
+    <h2>信息看板 <span class="sub">已完成注册用户（选过小区）· 时间/小区跟随顶部全局筛选，与数据看板同一口径</span></h2>
+    <div class="row">
+      <input id="infoKw" placeholder="搜索昵称 / 手机号 / 用户 ID" style="flex:1;min-width:220px" onkeydown="if(event.key==='Enter')infoSearch()">
+      <button class="btn b-g" onclick="infoSearch()">搜索</button>
+      <span class="hint" id="infoCount"></span>
+    </div>
+    <table>
+      <thead><tr><th>头像</th><th>昵称</th><th>手机号</th><th>注册渠道</th><th>柚币</th><th>注册时间</th><th>最近登录</th></tr></thead>
+      <tbody id="infoBody"></tbody>
+    </table>
+    <div class="row">
+      <button class="btn b-l" onclick="infoGo(-1)">‹ 上一页</button>
+      <span class="hint" id="infoPageTip"></span>
+      <button class="btn b-l" onclick="infoGo(1)">下一页 ›</button>
+    </div>
+    <div class="hint">最近登录：users 表未单独记录登录时间，取该用户最新的 stats 埋点时间近似；注册渠道由 referrals 归因反推，无归因记为「自然注册」。</div>
+  </div>
+
+  <!-- ============ 🔗 邀请码管理 ============ -->
+  <div class="panel" id="p-invite">
+    <h2>邀请码管理 <span class="sub">渠道码（运营投放）与用户专属码，按码记录 打开量 → 注册成功量</span></h2>
+    <div class="row"><span class="hint" id="ivCount"></span></div>
+    <div class="card">
+      <div class="row">
+        <input id="ivName" placeholder="渠道名称，如：地推A组 / 电梯海报（≤30 字）" style="flex:1;min-width:220px">
+        <button class="btn b-g" onclick="genInvite()">＋ 生成渠道码</button>
+        <span class="hint">生成 / 改名 / 停用仅平台管理员；小程序码海报接口二期接入，现可将邀请码印在地推物料上</span>
+      </div>
+    </div>
+    <table><thead><tr><th>ID</th><th>名称</th><th>类型</th><th>邀请码</th><th>打开量</th><th>注册成功量</th><th>转化率</th><th>状态</th><th>操作</th></tr></thead><tbody id="ivBody"></tbody></table>
+  </div>
+
+  <!-- ============ 📤 分享转化 ============ -->
+  <div class="panel" id="p-share">
+    <h2>分享转化 <span class="sub">每个页面转发分享出去的 查看量 → 注册成功量</span></h2>
+    <div class="row"><span class="hint" id="shCount"></span></div>
+    <table><thead><tr><th>分享页面</th><th>分享次数</th><th>查看量</th><th>注册成功量</th><th>转化率</th><th>趋势</th></tr></thead><tbody id="shBody"></tbody></table>
+    <div class="hint">转发路径自动带 inv+s 双参数：打开即计查看量，打开者完成注册计注册成功量；分享奖励（+3 柚币）在好友首次实际打开且非分享者本人时经 coin 引擎发放。</div>
+  </div>
+
+  <!-- ============ 👣 用户活跃 ============ -->
+  <div class="panel" id="p-active">
+    <h2>用户活跃 <span class="sub">发布内容的数量与时间全量留痕：发动态 / 发交易 / 发组团 / 点赞 / 收藏 / 评论 / 转发 / 成交订单</span></h2>
+    <div class="cards">
+      <div class="kc"><div class="n" id="aTotal">—</div><div class="t">活跃行为总数</div></div>
+      <div class="kc"><div class="n" id="aPub">—</div><div class="t">发布类</div></div>
+      <div class="kc"><div class="n" id="aInt">—</div><div class="t">互动类（赞/藏/评/转发）</div></div>
+      <div class="kc"><div class="n" id="aDeal">—</div><div class="t">成交订单</div></div>
+      <div class="kc"><div class="n" id="aUser">—</div><div class="t">活跃用户数</div></div>
+    </div>
+    <div class="card"><h2>用户活跃汇总（按活跃度 Top 20）</h2><table id="auBody"></table></div>
+    <div class="card"><h2>活跃明细（最近 200 条）</h2><table id="adBody"></table></div>
+  </div>
+
+  <!-- ============ 🔄 交易数据 ============ -->
+  <div class="panel" id="p-trade">
+    <h2>交易数据 <span class="sub">置换：发起/参与/成功/失败　·　找搭子：发起/参与/退出/成功/失败（trade_events）</span></h2>
+    <div class="hint" style="margin-bottom:12px">📌 按新规则：<b>置换成交仅响应方 +15</b>（发布方不加分）、<b>成团仅参与者 +10</b>（发起人组局不加分，二期启用），明细末列已标注奖励归属。</div>
+    <div class="card"><h2>置换漏斗</h2><div class="funnel" id="fnSwap"></div></div>
+    <div class="card"><h2>找搭子漏斗（二期启用 · 当前仅记录埋点）</h2><div class="funnel" id="fnDazi"></div></div>
+    <div class="card"><h2>明细（最近 200 条）</h2><table id="trBody"></table></div>
+  </div>
+
+  <!-- ============ 🍊 柚币配置 ============ -->
+  <div class="panel" id="p-coin">
+    <h2>柚币配置 <span class="sub">15 条规则四组全部可配置，改完立即生效，后期调数值无需发版</span></h2>
+    <div class="hint" style="margin-bottom:10px">📌 <b>积分导向：鼓励积极响应</b>——置换成交后<b>仅响应方</b>加分（发布方不加分）；组团二期开放（参与者 +10）。转发分享为<b>好友实际打开后</b>发放。发布类消耗规则当前<b>全部停用（发布免费）</b>，余额不足不影响发布；如需恢复扣币，需同时启用对应规则并回填 PUBLISH_COST_RULES 映射。改 delta / 每日上限 / 状态立即写 coin_rules 集合（唯一记账出口 coin 云函数，ref_id 幂等）。</div>
+    <div class="tabs">
+      <div class="tab on" data-t="system">系统发放</div>
+      <div class="tab" data-t="task">做任务发放</div>
+      <div class="tab" data-t="publish">发任务消耗</div>
+      <div class="tab" data-t="exchange">兑换消耗</div>
+    </div>
+    <div class="card">
+      <div class="hint" id="coinHint" style="margin-bottom:10px"></div>
+      <table><thead><tr><th>规则</th><th>说明（可改）</th><th>柚币</th><th>每日上限</th><th>状态</th><th>操作</th></tr></thead><tbody id="crBody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- ============ 🎁 积分商城 ============ -->
+  <div class="panel" id="p-shop">
+    <h2>积分商城 <span class="sub">实物礼品 / 商家权益，兑换订单在此发货或核销</span></h2>
+    <div class="card">
+      <div class="row">
+        <select id="gfKind" onchange="onGiftKindChange()">
+          <option value="gift">实物礼品</option>
+          <option value="coupon">商家权益</option>
+        </select>
+        <input id="gfName" placeholder="名称" style="flex:1;min-width:130px">
+        <input id="gfCoin" type="number" placeholder="所需柚币" style="width:100px">
+        <input id="gfStock" type="number" placeholder="库存" style="width:80px">
+        <input id="gfMerchant" placeholder="商家名称（商家权益必填）" style="width:150px">
+        <input id="gfDays" type="number" placeholder="有效天数" value="30" style="width:90px">
+        <button class="btn b-g" onclick="addGift()">＋ 新增</button>
+        <span class="hint">新增默认上架；增删改仅平台管理员（admin.shopSave）</span>
+      </div>
+      <div class="row">
+        <input id="gfDesc" placeholder="说明（≤120 字）" style="flex:1;min-width:160px">
+        <input id="gfTip" placeholder="使用说明（商家权益，如：节假日不可用）" style="flex:1;min-width:200px">
+      </div>
+    </div>
+    <table><thead><tr><th>名称</th><th>类型</th><th>商家</th><th>所需柚币</th><th>库存</th><th>状态</th><th>操作</th></tr></thead><tbody id="gfBody"></tbody></table>
+
+    <h2 style="margin-top:18px">兑换订单 <span class="sub">新兑换自动提醒（每 20 秒轮询）；商家券凭券码核销</span></h2>
+    <div class="row">
+      <select id="odStatus" onchange="renderOrders()">
+        <option value="">全部状态</option>
+        <option value="pending">待处理（待发货/待使用）</option>
+        <option value="shipped">已发货</option>
+        <option value="used">已核销</option>
+        <option value="canceled">已取消</option>
+      </select>
+      <input id="rdCode" placeholder="输入券码核销" style="width:200px">
+      <button class="btn b-g" onclick="redeemByCode()">核销券码</button>
+      <span class="hint">商家券到店核销后状态变为「已核销」</span>
+    </div>
+    <table><thead><tr><th>订单号</th><th>礼品/权益</th><th>类型</th><th>用户</th><th>柚币</th><th>数量</th><th>券码</th><th>有效期</th><th>状态</th><th>下单时间</th><th>操作</th></tr></thead><tbody id="odBody"></tbody></table>
+  </div>
+
+  <!-- ============ 🛡️ 内容审核 ============ -->
+  <div class="panel" id="p-review">
+    <h2>内容审核 <span class="sub">先审后发；主理人仅见本小区，管理员全平台且独有删除权</span></h2>
+    <div class="row"><button class="btn b-l" onclick="renderReview()">↻ 刷新队列</button><span class="hint" id="rvCount"></span></div>
+    <table><thead><tr><th>类型</th><th>内容</th><th>图片</th><th>作者</th><th>小区</th><th>提交时间</th><th>状态</th><th>操作</th></tr></thead><tbody id="rvBody"></tbody></table>
+    <div class="card" style="margin-top:16px">
+      <h2>已上架内容紧急处置（下架 / 删除）</h2>
+      <div class="row">
+        <select id="offType"><option value="idles">闲置</option><option value="wants">求物</option><option value="feeds">动态</option><option value="news">周边资讯</option></select>
+        <input id="offId" placeholder="内容 ID（可从小程序详情页复制，如 IL1001）" style="flex:1;min-width:200px">
+        <button class="btn b-l" onclick="offlineContent()">下架</button>
+        <button class="btn b-r" onclick="removeContent()">删除（admin）</button>
+      </div>
+      <div class="hint">下架：闲置/求物置 offline、动态/资讯置 rejected 并留原因留痕（主理人仅限本小区）；删除：物理删除且不可恢复，仅平台管理员。置顶入口在小程序管理页（仅上架帖可置顶）。</div>
+    </div>
+  </div>
+
+  <!-- ============ 🏠 业主认证审核 ============ -->
+  <div class="panel" id="p-owner">
+    <h2>业主认证 <span class="sub">用户上传物业缴费单，OCR 自动匹配小区；未匹配的转人工审核</span></h2>
+    <div class="row"><button class="btn b-l" onclick="renderOwnerVerify()">↻ 刷新队列</button><span class="hint" id="ovCount"></span></div>
+    <table><thead><tr><th>用户</th><th>小区</th><th>房号</th><th>缴费单</th><th>识别文字</th><th>来源</th><th>提交时间</th><th>操作</th></tr></thead><tbody id="ovBody"></tbody></table>
+    <div class="hint">通过后用户档案 owner_verified=1，帖子展示「已认证业主」；驳回需填写原因，用户可重新提交。</div>
+  </div>
+
+  <!-- ============ 🍊 小区新鲜事词条 ============ -->
+  <div class="panel" id="p-feedcat">
+    <h2>小区新鲜事词条 <span class="sub">发布页与首页分类 chips 共用，改完即时生效，无需发版</span></h2>
+    <div class="card">
+      <div class="row">
+        <input id="fcCats" placeholder="如：邻里互助,闲置转让,失物招领,宠物,亲子" style="flex:1;min-width:300px">
+        <button class="btn b-g" onclick="saveFeedCats()">保存词条</button>
+      </div>
+      <div class="hint">使用中文或英文逗号分隔；留空则回退内置默认词条。写 configs.feed_cats（config.set）</div>
+    </div>
+  </div>
+
+  <!-- ============ 🚀 开屏配置 ============ -->
+  <div class="panel" id="p-splash">
+    <h2>开屏页配置 <span class="sub">活动条 + 文案覆盖，改完用户下次打开即生效</span></h2>
+    <div class="card">
+      <h2>活动条（不展示则标题留空）</h2>
+      <div class="row">
+        <label style="width:70px">图标</label>
+        <input id="spIcon" placeholder="🎉" style="width:80px">
+        <label style="width:70px">标题</label>
+        <input id="spTitle" placeholder="如：中秋业主联谊会" style="flex:1;min-width:220px">
+      </div>
+      <div class="row">
+        <label style="width:70px">副标题</label>
+        <input id="spSub" placeholder="可选，如：9月20日 18:00 中心广场" style="flex:1;min-width:220px">
+        <label class="sw" style="margin-left:12px">
+          <input type="checkbox" id="spShow" style="width:auto"> 展示活动条
+        </label>
+      </div>
+      <div class="row">
+        <label style="width:70px">配图</label>
+        <input id="spImage" placeholder="点右侧「＋ 上传图片」选择文件，留空用图标" style="flex:1;min-width:260px" readonly>
+        <button id="spUpload" class="btn b-p" onclick="pickSplashImg()">＋ 上传图片</button>
+        <button class="btn b-l" onclick="clearSplashImg()">清除</button>
+        <img id="spImagePreview" style="width:56px;height:56px;border-radius:8px;object-fit:cover;background:#F2F0EB;display:none" alt="">
+        <input type="file" id="spImageFile" accept="image/*" style="display:none" onchange="uploadSplashImg(this)">
+      </div>
+      <div class="hint">点「＋ 上传图片」从本机选图（≤2MB），自动上传云存储并把 fileID 写入配置；图片建议方形，小程序端裁成 88rpx 圆角小图。仅平台管理员可改。</div>
+      <div class="hint">写 configs.splash_activity（JSON 字符串）+ splash_bg / splash_slogan / splash_sub_slogan / splash_tags</div>
+    </div>
+    <div class="card">
+      <h2>开屏整屏背景图 <span class="sub">设置后图片铺满开屏页，品牌文案与按钮隐藏（文案由图自带）</span></h2>
+      <div class="row">
+        <input id="spBg" placeholder="点右侧「＋ 上传图片」选择文件，留空则用黄底品牌页" style="flex:1;min-width:260px" readonly>
+        <button id="spBgUpload" class="btn b-p" onclick="pickSplashBg()">＋ 上传图片</button>
+        <button class="btn b-l" onclick="clearSplashBg()">清除</button>
+        <img id="spBgPreview" style="width:96px;height:56px;border-radius:8px;object-fit:cover;background:#F2F0EB;display:none" alt="">
+        <input type="file" id="spBgFile" accept="image/*" style="display:none" onchange="uploadSplashBg(this)">
+      </div>
+      <div class="hint">建议竖版（如 750×1334），小程序端 aspectFill 裁切铺满；点任意位置或等图加载完 1.2s 自动进首页。配置键 configs.splash_bg。仅平台管理员可改。</div>
+    </div>
+    <div class="card">
+      <h2>开屏文案覆盖</h2>
+      <div class="row">
+        <label style="width:90px">主标语</label>
+        <input id="spSlogan" placeholder="住同小区，上柚安觅" style="flex:1;min-width:220px">
+      </div>
+      <div class="row">
+        <label style="width:90px">副标语</label>
+        <input id="spSubSlogan" placeholder="远亲不如近邻 · 让社区更有温度" style="flex:1;min-width:220px">
+      </div>
+      <div class="row">
+        <label style="width:90px">底部标签</label>
+        <input id="spTags" placeholder="邻里互助 · 闲置循环 · 公益课堂" style="flex:1;min-width:220px">
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn b-g" onclick="saveSplash()">保存开屏配置</button>
+        <span class="hint">活动条 / 背景图 / 三条文案一次保存</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 🖼️ Banner 配置 ============ -->
+  <div class="panel" id="p-banner">
+    <h2>Banner 配置 <span class="sub">首页 / 邻里帮·闲置置换 / 邻里帮·找搭子 三个位置，改完小程序实时生效</span></h2>
+    <div class="card">
+      <div class="row"><select id="bnPos"><option value="home">首页</option><option value="swap">邻里帮·闲置置换</option><option value="dazi">邻里帮·找搭子</option></select>
+      <input id="bnTitle" placeholder="标题" style="flex:1"><input id="bnSub" placeholder="副标题" style="flex:1">
+      <select id="bnType"><option value="none">仅展示</option><option value="page">跳页面</option><option value="video">视频</option></select>
+      <input id="bnSort" type="number" value="0" style="width:70px" title="排序值，小的在前">
+      <button class="btn b-g" onclick="addBanner()">＋ 新增</button></div>
+      <div class="hint">仅 admin 可操作；comms 投放小区编辑弹窗内可选填（空 = 全部小区）</div>
+    </div>
+    <table><thead><tr><th>位置</th><th>标题</th><th>类型</th><th>排序</th><th>状态</th><th>操作</th></tr></thead><tbody id="bnBody"></tbody></table>
+  </div>
+
+  <!-- ============ 📰 资讯管理 ============ -->
+  <div class="panel" id="p-news">
+    <h2>资讯管理 <span class="sub">商家 / 街道 / 物业 / 政府 / 停车场 / 公厕 / 加油站</span></h2>
+    <div class="row">
+      <button class="btn b-g" onclick="openNewsModal(null)">＋ 后台录入</button>
+      <select id="nwStatus" onchange="renderNews()"><option value="">全部状态</option><option value="published">已发布</option><option value="draft">草稿</option><option value="pending">待人工复核（用户投稿）</option><option value="rejected">已驳回</option></select>
+      <span class="hint">用户投稿走待复核队列（小程序 audit 页也可处理）；后台录入只经 draft/published</span>
+    </div>
+    <table><thead><tr><th>分类</th><th>标题</th><th>图片</th><th>来源</th><th>状态</th><th>操作</th></tr></thead><tbody id="nwBody"></tbody></table>
+  </div>
+
+  <!-- ============ 👥 权限与主理人 ============ -->
+  <div class="panel" id="p-role">
+    <h2>权限矩阵 <span class="sub">可配置；服务端强制校验，前端隐藏不算数</span></h2>
+    <table><thead><tr><th>角色</th><th>发布内容</th><th>评论互动</th><th>审核/置顶/驳回</th><th>内容下架·删帖</th><th>Banner 配置</th><th>积分商城管理</th><th>后台访问</th></tr></thead>
+    <tbody>
+      <tr><td>基础用户</td><td>✕</td><td>✓</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td></tr>
+      <tr><td>实名认证业主</td><td>✓</td><td>✓</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td></tr>
+      <tr><td>社区主理人</td><td>✓</td><td>✓</td><td>✓（仅本小区）</td><td>✓（下架本小区）</td><td>✓（本小区）</td><td>✕</td><td>✓（受限视图）</td></tr>
+      <tr><td>平台管理员</td><td>✓</td><td>✓</td><td>✓（全平台）</td><td>✓（含物理删除）</td><td>✓（全部）</td><td>✓</td><td>✓（全部）</td></tr>
+    </tbody></table>
+    <div class="card" style="margin-top:14px">
+      <h2>主理人管理</h2>
+      <div class="row">
+        <input id="hsUser" placeholder="用户 ID（U 开头，可从小程序「用户详情」复制）" style="flex:1;min-width:220px">
+        <select id="hsComm"></select>
+        <button class="btn b-g" onclick="appointHost()">任命为主理人</button>
+        <span class="hint">任命 / 换绑小区均写 users.host_comm；卸任恢复任命前身份（host_pre_role）</span>
+      </div>
+      <table><thead><tr><th>昵称</th><th>负责小区</th><th>任命时间</th><th>状态</th><th>操作</th></tr></thead><tbody id="hostBody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- ============ 🚫 水军号管理 ============ -->
+  <div class="panel" id="p-fake">
+    <h2>水军号管理 <span class="sub">工作人员注册的水军号，其注册与互动数据全部可从统计中剔除</span></h2>
+    <div class="hint" style="margin-bottom:12px">标记后：数据<b>保留不删除</b>，所有看板 / 排行 / 活跃 / 交易统计默认剔除该账号；勾顶部「含水军数据」可临时核对原始值。封禁限流是另一套机制（user_controls），与本标记互不影响。</div>
+    <div class="card">
+      <div class="row">
+        <input id="fkUser" placeholder="用户 ID（U 开头，可从小程序「用户详情」复制）" style="flex:1;min-width:220px">
+        <button class="btn b-r" onclick="markFake()">＋ 标记为水军</button>
+        <span class="hint">标记 admin 账号或自己会被服务端拒绝</span>
+      </div>
+    </div>
+    <table><thead><tr><th>昵称</th><th>用户 ID</th><th>手机号</th><th>小区</th><th>柚币余额</th><th>标记时间</th><th>状态</th><th>操作</th></tr></thead><tbody id="fkBody"></tbody></table>
+  </div>
+</div>
+
+<div class="mask" id="modal"><div class="box"><h3 id="mTitle"></h3><div id="mBody"></div><div class="ft"><button class="btn b-l" onclick="closeModal()">取消</button><button class="btn b-g" id="mOk">确认</button></div></div></div>
+<div id="toast"></div>
+
+<script src="./cloudbase-sdk/cloudbase.full.js"></script>
+<script>
+/* ================= 配置区（部署前必改） ================= */
+const ENV_ID = 'cloud1-d9gkbz6qaccc54044';   // 云开发环境 ID（cloud1 为显示名），与 env.config.js cloudEnv 同值；控制台需开启「自定义登录」
+
+/* 行为/事件中文说明（与 core/config.js USER_ACTION_NAMES · TRACK_EVENTS 白名单同源） */
+const ALABEL = {
+  app_launch:'启动小程序', page_view:'浏览页面', register_done:'注册完成', share:'转发分享',
+  publish_submit:'提交发布', publish_swap:'发布置换贴', publish_want:'发布求物贴', publish_feed:'发动态',
+  publish_near:'提供周边信息', publish_dazi:'发布组团帖', like:'点赞', collect:'收藏', comment:'评论',
+  follow:'关注邻居', chat:'私聊互动', deal_order:'成交订单', verify:'实名认证', verify_submit:'提交实名认证',
+  swap_view:'浏览闲置详情', want_view:'浏览求物详情', feed_view:'浏览动态详情', news_view:'浏览资讯详情',
+  userhome_view:'浏览邻居主页', banner_click:'banner 点击', home_seg:'首页四段切换',
+  neighbor_tab:'邻里帮板块切换', dazi_view:'搭子详情浏览', msg_send:'消息发送', report:'报错提交'
+};
+const ATYPE = { idle:'闲置', want:'求物', feed:'动态', news:'周边资讯', dazi:'组团', user:'用户' };
+const TRADE_EVENT_TEXT = { create:'发起', join:'参与', quit:'退出', success:'成功', fail:'失败' };
+
+const POS_TEXT = { home: '首页', swap: '邻里帮·闲置置换', dazi: '邻里帮·找搭子' };
+const TYPE_TEXT = { none: '仅展示', page: '跳页面', video: '视频' };
+const NEWS_STATUS_TEXT = { draft: '草稿', pending: '待人工复核', published: '已发布', rejected: '已驳回' };
+
+/* 柚币规则四组提示（与需求文档/index1.html HINTS 同源） */
+const GROUP_HINTS = {
+  system: '系统发放：由系统自动判定发放（当前仅每日登录，数值以本页配置为准）。改数值或关开关立即生效。',
+  task: '做任务发放：用户完成指定行为后发放，每日上限防刷（0 = 不限次）；一次性规则（实名认证）防重领。',
+  publish: '发任务消耗：发布内容时扣减，余额不足无法发布。数值调到 0 等于免费发布。',
+  exchange: '兑换消耗：礼品按各自定价扣减（此处柚币列不生效）；商家权益为预留接口，二期启用。'
+};
+
+const state = { app: null, auth: null, authed: false, role: '', scope: '', commMap: {} };
+/* host 受限视图：云侧 needStaff 的观察面板（数据看板/邀请码/分享/活跃/交易/审核）；
+   其余 panel 的 action 均为 needAdmin，host 越权会被服务端拒绝 */
+const HOST_PANELS = ['dash', 'invite', 'share', 'active', 'trade', 'review'];
+
+/* ================= 基础设施 ================= */
+function esc(s) {
+  return String(s === undefined || s === null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+/** onclick 内嵌 JS 字符串参数：JSON 序列化后把 " 转 &quot;。
+ *  直接拼 JSON.stringify 会因属性定界符同为 " 而截断 onclick（语法错误）；
+ *  &quot; 由 HTML 解析还原为 "，JSON 转义（\" 等）保持完整 → 点击可执行 */
+function jsArg(v) {
+  return JSON.stringify(String(v === undefined || v === null ? '' : v)).replace(/"/g, '&quot;');
+}
+function fmtTime(ts) {
+  if (!ts) return '—';
+  const d = new Date(Number(ts)), p = n => (n < 10 ? '0' + n : '' + n);
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+let toastTimer = null;
+function toast(msg, bad) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = bad ? 'bad on' : 'on';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = ''; }, 2600);
+}
+/** 统一云函数调用：event = { action, ...data }，返回统一归一后的 { ok, code, data, msg } */
+async function call(fn, action, data) {
+  const res = await state.app.callFunction({ name: fn, data: Object.assign({ action: action }, data || {}) });
+  const r = res && res.result;
+  if (r && typeof r.ok === 'boolean') { return r; }
+  return { ok: false, code: 5000, data: r, msg: '云函数返回格式异常' };
+}
+/** 表体状态行：loading / 空态 / 错误 / 未登录引导 */
+function stateRow(bodyId, cols, mode, text) {
+  document.getElementById(bodyId).innerHTML =
+    '<tr><td colspan="' + cols + '" class="' + (mode === 'err' ? 'err' : 'load') + '">' + esc(text) + '</td></tr>';
+}
+/** 各 renderXxx 前置守卫：未登录 / host 越权面板时给引导行，返回 false 中断渲染 */
+function guard(bodyId, cols, panel) {
+  if (!ENV_ID) { stateRow(bodyId, cols, 'load', '请先在本文件头配置 ENV_ID（云开发环境 ID）'); return false; }
+  if (!state.app || !state.auth) { stateRow(bodyId, cols, 'load', '云 SDK 未就绪（CDN 加载失败或初始化异常），请检查网络后刷新'); return false; }
+  if (!state.authed) { stateRow(bodyId, cols, 'load', '请先在左下角粘贴 ticket 登录（scripts/make-admin-ticket.js 生成）'); return false; }
+  if (panel && state.role === 'host' && HOST_PANELS.indexOf(panel) === -1) {
+    stateRow(bodyId, cols, 'err', '主理人为受限视图，仅可访问增长观察与内容审核面板');
+    return false;
+  }
+  return true;
+}
+function commName(id) {
+  const s = String(id || '');
+  if (!s) return '全部小区';
+  return state.commMap[s] ? state.commMap[s] : s;
+}
+function commNames(list) {
+  const a = [].concat(list || []);
+  if (!a.length) return '全部小区';
+  return a.map(commName).join('、');
+}
+/** 日期 → YYYY-MM-DD（本地时区，不用 toISOString 避免时区偏移） */
+function fmtDate(d) {
+  const p = n => (n < 10 ? '0' : '') + n;
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+/** 快捷区间：下拉选项换算成起止日期，默认「当日」 */
+function rangePreset() {
+  const v = document.getElementById('fRange').value;
+  if (v === 'custom') { return; }
+  const now = new Date();
+  const end = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let start = new Date(end);
+  if (v === 'today') { /* 当日：起止同一天 */ }
+  else if (v === '7') { start.setDate(start.getDate() - 6); }
+  else if (v === '30') { start.setDate(start.getDate() - 29); }
+  else if (v === '183') { start.setDate(start.getDate() - 182); }
+  else if (v === '365') { start = new Date(now.getFullYear(), 0, 1); }
+  document.getElementById('fStart').value = fmtDate(start);
+  document.getElementById('fEnd').value = fmtDate(end);
+  reloadAll();
+}
+/** 手动改日期：自动切到「自定义」并按新区间查询 */
+function onDatePick() {
+  document.getElementById('fRange').value = 'custom';
+  reloadAll();
+}
+/** 当前区间 → 毫秒时间戳（start 取当日 00:00:00，end 取当日 23:59:59.999，含首尾） */
+function rangeQuery() {
+  const s = document.getElementById('fStart').value;
+  const e = document.getElementById('fEnd').value;
+  const start = s ? new Date(s + 'T00:00:00').getTime() : 0;
+  const end = e ? new Date(e + 'T23:59:59.999').getTime() : 0;
+  if (start && end && start > end) { return { start: end, end: start }; }
+  return { start: start, end: end };
+}
+/** 全局 topbar 查询参数（dash / active / trade / info 共用；fFake 即 D7 includeFake） */
+function topQuery() {
+  return Object.assign({
+    comm: document.getElementById('fComm').value,
+    includeFake: document.getElementById('fFake').checked
+  }, rangeQuery());
+}
+function updateScopeTip() {
+  const el = document.getElementById('scopeTip');
+  const fake = document.getElementById('fFake').checked;
+  el.textContent = (fake
+    ? '当前口径：含水军原始数据（仅用于核对）'
+    : '当前口径：剔除已标记水军的注册与互动数据')
+    + (state.role === 'host' ? ' · 主理人视图：仅本小区' : '');
+}
+/** 顶部刷新：按当前口径重渲染激活 panel（面板数据量大，不做全量并发拉取） */
+function reloadAll() {
+  updateScopeTip();
+  const on = document.querySelector('.side .it.on');
+  if (on) { RENDERERS[on.dataset.p](); }
+}
+/** 漏斗方块（原型 .fn 同款） */
+function funnelHTML(steps) {
+  return steps.map(x =>
+    '<div class="fn"><div class="v"' + (x[2] ? ' style="color:#4C7A16"' : '') + '>' + x[1] + '</div><div class="k">' + x[0] + '</div></div>'
+  ).join('');
+}
+
+/* ================= 通用弹窗 ================= */
+function openModal(title, bodyHtml, okText, onOk, after) {
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mBody').innerHTML = bodyHtml;
+  document.getElementById('mOk').textContent = okText || '确认';
+  document.getElementById('mOk').onclick = async function () {
+    try {
+      const inputs = {};
+      document.querySelectorAll('#mBody [id]').forEach(el => { inputs[el.id] = el.value; });
+      await onOk(inputs);
+      closeModal();
+    } catch (e) {
+      toast(e && e.message ? e.message : '操作失败', true);
+    }
+  };
+  document.getElementById('modal').style.display = 'flex';
+  /* body 注入完成后执行一次 after，用于初始化异步渲染（多图缩略图等） */
+  if (typeof after === 'function') { try { after(); } catch (e) {} }
+}
+function closeModal() { document.getElementById('modal').style.display = 'none'; }
+document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+/** 驳回弹窗：goods/want 写 reject_reason，feed/news 写 remark，由调用方适配 payload */
+function openRejectModal(title, onOk) {
+  openModal('驳回：' + title,
+    '<label>驳回原因（必填，' + (title.indexOf('闲置') === 0 ? 'reject_reason' : 'remark') + '，≤200 字）</label><textarea id="rvRemark" placeholder="请说明驳回原因"></textarea>',
+    '确认驳回',
+    async inputs => {
+      const remark = (inputs.rvRemark || '').trim();
+      if (!remark) { throw new Error('请填写驳回原因'); }
+      await onOk(remark);
+    });
+}
+
+/* ================= 导航 + 全局筛选 ================= */
+function nav() {
+  document.querySelectorAll('.side .it').forEach(it => it.onclick = () => {
+    if (it.classList.contains('off')) { toast('主理人受限视图不可访问该面板', true); return; }
+    document.querySelectorAll('.side .it').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(x => x.classList.remove('on'));
+    it.classList.add('on'); document.getElementById('p-' + it.dataset.p).classList.add('on');
+    RENDERERS[it.dataset.p]();
+  });
+  /* 柚币配置四组 tab */
+  document.querySelectorAll('.tab[data-t]').forEach(t => t.onclick = () => {
+    document.querySelectorAll('.tab[data-t]').forEach(x => x.classList.remove('on'));
+    t.classList.add('on'); coinGroup = t.dataset.t; renderCoinRules();
+  });
+  /* 含水军数据勾选 → 即时重载 */
+  document.getElementById('fFake').onchange = () => { updateScopeTip(); reloadAll(); };
+  /* 默认「当日」：起止日期都填今天 */
+  const todayStr = fmtDate(new Date());
+  document.getElementById('fStart').value = todayStr;
+  document.getElementById('fEnd').value = todayStr;
+}
+
+/* ================= 登录（D8 自定义登录：账密为主，ticket 粘贴为备用通道） ================= */
+/** 登录框模式：account=账密（走 login 云函数 admin.login 出票），ticket=本地脚本出票后粘贴 */
+state.loginMode = 'account';
+function renderLoginBox() {
+  const box = document.getElementById('loginBox');
+  if (!state.authed) {
+    if (state.loginMode === 'ticket') {
+      box.innerHTML = '<div class="who">未登录 · ticket 通道</div>' +
+        '<textarea id="tk" placeholder="粘贴 ticket（node scripts/make-admin-ticket.js 生成）"></textarea>' +
+        '<div style="margin-top:8px"><button class="btn b-g" onclick="doLogin()">登录</button></div>' +
+        '<div class="sw" onclick="switchLoginMode(\'account\')">改用账号密码登录</div>';
+      return;
+    }
+    box.innerHTML = '<div class="who">未登录</div>' +
+      '<input id="acc" placeholder="手机号或昵称" autocomplete="username" />' +
+      '<input id="pwd" type="password" placeholder="密码" autocomplete="current-password" />' +
+      '<div style="margin-top:8px"><button class="btn b-g" onclick="doLogin()">登录</button></div>' +
+      '<div class="sw" onclick="switchLoginMode(\'ticket\')">使用 ticket 登录（开发者）</div>';
+    return;
+  }
+  const roleText = state.role === 'admin' ? '平台管理员' : (state.role === 'host' ? '社区主理人 · ' + commName(state.scope) : state.role);
+  box.innerHTML = '<div class="who">' + esc(roleText) + '</div>' +
+    '<button class="btn b-l" onclick="logout()">退出登录</button>';
+  /* host 受限视图：admin 独有面板置灰 */
+  document.querySelectorAll('.side .it').forEach(it => {
+    it.classList.toggle('off', state.role === 'host' && HOST_PANELS.indexOf(it.dataset.p) === -1);
+  });
+}
+/** 切换登录通道（账密 ↔ ticket 粘贴），ticket 通道保留给开发者兜底 */
+function switchLoginMode(mode) { state.loginMode = mode; renderLoginBox(); }
+
+/** 匿名登录打底：CloudBase SDK 要求先有登录态才会放行 callFunction
+    （否则报 unauthenticated/credentials not found，请求根本发不出去）。
+    匿名身份只是「拿到调云函数的凭证」，没有任何面板权限——
+    管理员身份仍由 admin.login 校验角色+密码后出正式 ticket 替换。 */
+async function ensureAnonAuth() {
+  try {
+    const r = await state.auth.signInAnonymously();
+    /* 该版本 SDK 失败不抛异常而是返回 { error }（同 signInWithCustomTicket 风格） */
+    if (r && r.error) { throw new Error(r.error.message || r.error.code || '匿名登录被拒'); }
+    return null;
+  } catch (e) {
+    return '匿名登录失败（' + (e && e.message ? e.message : '未知错误') +
+      '）：请到云开发控制台「环境 → 登录授权」开启「匿名登录」后刷新重试';
+  }
+}
+
+/** 账密通道：login 云函数 admin.login 校验角色后云端出票，再用票走自定义登录 */
+async function doLogin() {
+  if (!ENV_ID) { toast('请先配置 ENV_ID', true); return; }
+  if (!state.auth) { toast('云 SDK 未就绪（CDN 加载失败或初始化异常），请刷新重试', true); return; }
+  /* 在点击手势内申请通知权限（await 之后浏览器可能不再认作用户手势） */
+  initNotifyPermission();
+
+  if (state.loginMode === 'account') {
+    const acc = (document.getElementById('acc').value || '').trim();
+    const pwd = document.getElementById('pwd').value || '';
+    if (!acc || !pwd) { toast('请输入账号和密码', true); return; }
+    /* 先拿匿名凭证，否则 callFunction 被 SDK 拦（unauthenticated），到不了云函数 */
+    const anonErr = await ensureAnonAuth();
+    if (anonErr) { toast(anonErr, true); return; }
+    try {
+      const r = await call('login', 'admin.login', { account: acc, password: pwd });
+      if (!r || !r.ok) { toast('登录失败：' + (r && r.msg ? r.msg : '未知错误'), true); return; }
+      await signInWithTicket(r.data.ticket);
+    } catch (e) {
+      console.error('[admin-web] 账密登录失败', e);
+      toast('登录失败：' + (e && e.message ? e.message : '服务异常'), true);
+    }
+    return;
+  }
+
+  const ticket = (document.getElementById('tk').value || '').trim();
+  if (!ticket) { toast('请先粘贴 ticket', true); return; }
+  await signInWithTicket(ticket);
+}
+
+/** 自定义登录出票后的公共落位（两个通道共用） */
+async function signInWithTicket(ticket) {
+  try {
+    /* SDK 约定：signInWithCustomTicket 收「返回 ticket 的函数」而非 ticket 字符串
+       （cloudbase.full.js 内部 setCustomSignFunc(e4) 后回调用它取票）；且该版本
+       SDK 失败不抛异常而是返回 { error }，两种形态都要接住，否则真实原因被吞 */
+    const lr = await state.auth.signInWithCustomTicket(function () { return Promise.resolve(ticket); });
+    if (lr && lr.error) { throw new Error(lr.error.message || lr.error.code || 'ticket 被服务端拒绝'); }
+    await probeRole();
+    toast('登录成功');
+    renderLoginBox();
+    refreshSideComm();
+    updateScopeTip();
+    startExchangeAlerts();
+    document.querySelector('.side .it.on').click();
+  } catch (e) {
+    console.error('[admin-web] 登录失败', e);
+    toast('登录失败：' + (e && e.message ? e.message : 'ticket 无效或已过期'), true);
+  }
+}
+async function logout() {
+  try { await state.auth.signOut(); } catch (e) { /* 本地态清理失败不阻塞 */ }
+  stopExchangeAlerts();
+  state.authed = false; state.role = ''; state.scope = '';
+  renderLoginBox();
+  updateScopeTip();
+  renderDash();
+  toast('已退出');
+}
+/** 身份探明：overview 不带 comm —— scope 空 = admin，scope='C00x' = host（该小区） */
+async function probeRole() {
+  const r = await call('track', 'track.overview', { query: { days: 7 } });
+  if (!r.ok) {
+    const why = r.msg || ('错误码 ' + r.code);
+    throw new Error('身份校验未通过：' + why + '（需管理员或主理人）');
+  }
+  state.scope = r.data.scope || '';
+  state.role = state.scope ? 'host' : 'admin';
+  state.authed = true;
+}
+/** 公开读小区清单：填 fComm / 任命下拉（user.listCommunities 为公开 action） */
+async function loadCommunities() {
+  if (!ENV_ID || !state.app) return;
+  const r = await call('user', 'user.listCommunities');
+  if (!r.ok || !Array.isArray(r.data)) { return; }
+  state.commMap = {};
+  r.data.forEach(c => { state.commMap[c.id] = c.name; });
+  const opts = r.data.slice().sort((a, b) => (a.sort || 0) - (b.sort || 0))
+    .map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>').join('');
+  document.getElementById('fComm').innerHTML = '<option value="">全部小区</option>' + opts;
+  document.getElementById('hsComm').innerHTML = opts;
+}
+function refreshSideComm() {
+  /* host 登录后看板小区下拉锁定本小区（服务端也会强制，这里避免无效查询） */
+  const sel = document.getElementById('fComm');
+  if (state.role === 'host') {
+    sel.value = state.scope;
+    sel.disabled = true;
+  } else {
+    sel.disabled = false;
+  }
+}
+
+/* ================= 📋 信息看板 ================= */
+const infoState = { page: 1, pageSize: 20, keyword: '', total: 0 };
+
+/** cloud:// 头像批量换临时链接；失败静默回落首字母 */
+async function infoAvatars(list) {
+  const ids = [];
+  list.forEach(u => {
+    if (u.avatar && u.avatar.indexOf('cloud://') === 0 && ids.indexOf(u.avatar) === -1) {
+      ids.push(u.avatar);
+    }
+  });
+  const map = {};
+  if (!ids.length || !state.app) { return map; }
+  try {
+    const r = await state.app.getTempFileURL({ fileList: ids });
+    ((r && r.fileList) || []).forEach(f => {
+      if (f && f.fileID && f.tempFileURL) { map[f.fileID] = f.tempFileURL; }
+    });
+  } catch (e) { /* 换链失败：头像回落首字母 */ }
+  return map;
+}
+
+async function renderInfo() {
+  if (!guard('infoBody', 7, 'info')) { return; }
+  stateRow('infoBody', 7, 'load', '加载中…');
+  /* 信息看板跟随顶栏的全局时间区间/小区/水军筛选，保证与数据看板注册量同口径 */
+  const q = Object.assign({
+    page: infoState.page, pageSize: infoState.pageSize, keyword: infoState.keyword
+  }, topQuery());
+  const r = await call('admin', 'admin.userInfo', { query: q });
+  if (!r.ok) { stateRow('infoBody', 7, 'err', r.msg || '加载失败'); return; }
+
+  const d = r.data || {};
+  const list = d.list || [];
+  infoState.total = d.total || 0;
+  const urls = await infoAvatars(list);
+
+  document.getElementById('infoCount').textContent =
+    '当前区间已注册 ' + infoState.total + ' 人'
+    + (d.capped ? '（已达单次读取上限 3000，请用搜索缩小范围）' : '');
+  document.getElementById('infoPageTip').textContent =
+    '第 ' + (d.page || 1) + ' 页 / 共 '
+    + Math.max(1, Math.ceil(infoState.total / infoState.pageSize)) + ' 页';
+
+  document.getElementById('infoBody').innerHTML = list.length ? list.map(u => {
+    const url = urls[u.avatar];
+    const initial = esc(String(u.nickName || '?').slice(0, 1));
+    const av = url
+      ? '<img src="' + esc(url) + '" alt="' + initial + '" style="width:32px;height:32px;border-radius:50%;object-fit:cover;display:block">'
+      : '<span style="display:inline-flex;width:32px;height:32px;border-radius:50%;background:#F0EAD8;align-items:center;justify-content:center;font-size:13px;color:#8A7A4A">'
+        + initial + '</span>';
+    return '<tr><td>' + av + '</td>'
+      + '<td>' + esc(u.nickName) + (u.fake ? ' <span class="hint">水军</span>' : '') + '</td>'
+      + '<td>' + esc(u.phone || '—') + '</td>'
+      + '<td>' + esc(u.channel || '—') + '</td>'
+      + '<td>' + Number(u.coins || 0) + '</td>'
+      + '<td>' + fmtTime(u.createTime) + '</td>'
+      + '<td>' + fmtTime(u.lastLogin) + '</td></tr>';
+  }).join('') : '<tr><td colspan="7" class="load">没有匹配的用户</td></tr>';
+}
+
+function infoSearch() {
+  const el = document.getElementById('infoKw');
+  infoState.keyword = String((el && el.value) || '').trim();
+  infoState.page = 1;
+  renderInfo();
+}
+
+function infoGo(delta) {
+  const next = infoState.page + Number(delta || 0);
+  const max = Math.max(1, Math.ceil(infoState.total / infoState.pageSize));
+  if (next < 1 || next > max) { return; }
+  infoState.page = next;
+  renderInfo();
+}
+
+/* ================= 📊 数据看板（admin.dash） ================= */
+async function renderDash() {
+  if (!guard('evTable', 2, 'dash')) { return; }
+  ['kUv', 'kReg', 'kInv', 'kAct', 'kCoin'].forEach(id => { document.getElementById(id).textContent = '…'; });
+  document.getElementById('kRegUsers').textContent = '';
+  document.getElementById('kInvRate').textContent = '';
+  document.getElementById('kCoinCost').textContent = '';
+  document.getElementById('regFunnel').innerHTML = '<div class="fn"><div class="v">…</div><div class="k">加载中</div></div>';
+  stateRow('actDist', 3, 'load', '加载中…');
+  stateRow('evTable', 2, 'load', '加载中…');
+  const r = await call('admin', 'admin.dash', { query: topQuery() });
+  if (!r.ok) {
+    ['kUv', 'kReg', 'kInv', 'kAct', 'kCoin'].forEach(id => { document.getElementById(id).textContent = '—'; });
+    document.getElementById('kRegUsers').textContent = '';
+    stateRow('actDist', 3, 'err', r.msg || '加载失败');
+    stateRow('evTable', 2, 'err', r.msg || '加载失败');
+    return;
+  }
+  const d = r.data, k = d.kpi || {};
+  document.getElementById('kUv').textContent = k.uv;
+  document.getElementById('kReg').textContent = k.regDone;
+  /* 主值 = users 表完成注册（选过小区）人数，与信息看板同口径；
+     register_done 埋点条数只作完整性参考 */
+  const regEv = Number(k.regEvents || 0);
+  const regUsersEl = document.getElementById('kRegUsers');
+  regUsersEl.textContent = '埋点事件 ' + regEv + ' 条（仅供参考）';
+  regUsersEl.style.color = '';
+  document.getElementById('kInv').textContent = k.inviteOpen;
+  document.getElementById('kInvRate').textContent = '注册转化 ' + (k.inviteRate || 0) + '%（' + (k.inviteReg || 0) + ' 人）';
+  document.getElementById('kAct').textContent = k.actions;
+  document.getElementById('kCoin').textContent = Number(k.coinGiven || 0).toLocaleString();
+  document.getElementById('kCoinCost').textContent = '消耗 ' + Number(k.coinCost || 0).toLocaleString();
+
+  document.getElementById('regFunnel').innerHTML = funnelHTML([
+    ['邀请/分享打开量', k.inviteOpen || 0],
+    ['注册成功量', k.inviteReg || 0],
+    ['转化率', (k.inviteRate || 0) + '%', true]
+  ]);
+
+  drawTrend(d.trend || []);
+
+  const dist = (d.actionDist || []).slice().sort((a, b) => b[1] - a[1]);
+  const distTotal = dist.reduce((s, x) => s + x[1], 0);
+  document.getElementById('actDist').innerHTML =
+    '<thead><tr><th>行为</th><th>次数</th><th>占比</th></tr></thead><tbody>' +
+    (dist.length ? dist.map(a =>
+      '<tr><td>' + esc(ALABEL[a[0]] || a[0]) + ' <span class="hint">' + esc(a[0]) + '</span></td><td>' + a[1] + '</td>' +
+      '<td>' + (distTotal ? Math.round(a[1] * 100 / distTotal) : 0) + '%</td></tr>').join('')
+      : '<tr><td colspan="3" class="load">窗口内暂无活跃行为</td></tr>') + '</tbody>';
+
+  const events = d.events || [];
+  document.getElementById('evTable').innerHTML =
+    '<thead><tr><th>事件</th><th>次数</th></tr></thead><tbody>' +
+    (events.length ? events.map(e =>
+      '<tr><td>' + esc(ALABEL[e[0]] || e[0]) + ' <span class="hint">' + esc(e[0]) + '</span></td><td>' + e[1] + '</td></tr>').join('')
+      : '<tr><td colspan="2" class="load">窗口内暂无埋点数据</td></tr>') + '</tbody>';
+}
+/** 四折线趋势（原型同款画法，admin.dash 的 14 天 trend：启动/注册/发布/转发） */
+function drawTrend(trend) {
+  const cvs = document.getElementById('chart'), c = cvs.getContext('2d');
+  cvs.width = cvs.offsetWidth || 900; cvs.height = 220; c.clearRect(0, 0, cvs.width, 220);
+  if (!trend.length) { c.fillStyle = '#9E9E9E'; c.font = '13px sans-serif'; c.fillText('暂无数据', 46, 100); return; }
+  const series = [['#F7C948', '启动', 'app_launch'], ['#8CC63F', '注册', 'register_done'], ['#F5A25D', '发布', 'publish_submit'], ['#E4635C', '转发', 'share']];
+  const W = cvs.width - 70, H = 160, base = 195;
+  let max = 1;
+  trend.forEach(l => series.forEach(s => { if (Number(l[s[2]]) > max) { max = Number(l[s[2]]); } }));
+  max = max * 1.2;
+  c.strokeStyle = '#EFEFEF'; c.beginPath(); c.moveTo(40, 10); c.lineTo(40, base); c.lineTo(cvs.width - 10, base); c.stroke();
+  c.fillStyle = '#9E9E9E'; c.font = '11px sans-serif';
+  for (let g = 0; g < trend.length; g += 3) {
+    c.fillText(trend[g].day && trend[g].day.slice(5), 40 + g * (W / 13), base + 16);
+  }
+  series.forEach((s, k) => {
+    c.strokeStyle = s[0]; c.lineWidth = 2.2; c.beginPath();
+    trend.forEach((l, i) => {
+      const x = 40 + i * (W / Math.max(trend.length - 1, 1));
+      const y = base - (Number(l[s[2]]) || 0) / max * H;
+      i ? c.lineTo(x, y) : c.moveTo(x, y);
+    });
+    c.stroke();
+    c.fillStyle = s[0]; c.font = '12px sans-serif'; c.fillText(s[1], cvs.width - 50, 30 + k * 18);
+  });
+}
+
+/* ================= 🔗 邀请码管理（invite.list/gen/update） ================= */
+async function renderInvites() {
+  if (!guard('ivBody', 9, 'invite')) { return; }
+  stateRow('ivBody', 9, 'load', '加载中…');
+  document.getElementById('ivCount').textContent = '';
+  const r = await call('invite', 'invite.list', { query: { pageSize: 200 } });
+  if (!r.ok) { stateRow('ivBody', 9, 'err', r.msg || '加载失败'); return; }
+  const rows = (r.data && r.data.list) || [];
+  if (!rows.length) { stateRow('ivBody', 9, 'load', '暂无邀请码（用户注册后自动生成专属码；渠道码在上方生成）'); return; }
+  document.getElementById('ivCount').textContent = '共 ' + rows.length + ' 个邀请码';
+  const isAdmin = state.role === 'admin';
+  document.getElementById('ivBody').innerHTML = rows.map(v => {
+    const rate = Number(v.rate) || 0;
+    return '<tr><td>' + esc(v.id) + '</td>' +
+      '<td>' + esc(v.name || (v.type === 'user' ? '用户专属码' : '渠道码')) + '</td>' +
+      '<td><span class="tag">' + (v.type === 'channel' ? '渠道码' : '用户码') + '</span></td>' +
+      '<td><b>' + esc(v.code) + '</b></td>' +
+      '<td>' + (Number(v.open_count) || 0) + '</td>' +
+      '<td>' + (Number(v.reg_count) || 0) + '</td>' +
+      '<td>' + rate + '%<div class="bar"><i style="width:' + Math.min(rate, 100) + '%"></i></div></td>' +
+      '<td><span class="tag ' + (v.enabled ? 'on' : 'bad') + '">' + (v.enabled ? '启用' : '停用') + '</span></td>' +
+      '<td class="op">' + (v.type === 'channel' && isAdmin
+        ? '<button class="btn b-l" onclick="renameInvite(' + jsArg(v.id) + ',' + jsArg(v.name || '') + ')">改名</button> ' +
+          '<button class="btn ' + (v.enabled ? 'b-r' : 'b-g') + '" onclick="toggleInvite(' + jsArg(v.id) + ',' + (!v.enabled) + ')">' + (v.enabled ? '停用' : '启用') + '</button>'
+        : '—') + '</td></tr>';
+  }).join('');
+}
+async function genInvite() {
+  if (!state.authed || state.role !== 'admin') { toast('仅平台管理员可生成渠道码', true); return; }
+  const name = document.getElementById('ivName').value.trim();
+  if (!name) { toast('请填写渠道名称', true); return; }
+  const r = await call('invite', 'invite.gen', { payload: { name: name } });
+  if (!r.ok) { toast(r.msg || '生成失败', true); return; }
+  toast('已生成渠道码：' + (r.data && r.data.code ? r.data.code : ''));
+  document.getElementById('ivName').value = '';
+  renderInvites();
+}
+function renameInvite(id, name) {
+  openModal('渠道码改名', '<label>渠道名称（必填，≤30 字）</label><input id="mIvName" value="' + esc(name) + '">', '保存', async inputs => {
+    const nm = (inputs.mIvName || '').trim();
+    if (!nm) { throw new Error('渠道名称不能为空'); }
+    const r = await call('invite', 'invite.update', { payload: { id: id, name: nm } });
+    if (!r.ok) { throw new Error(r.msg || '保存失败'); }
+    toast('已改名');
+    renderInvites();
+  });
+}
+async function toggleInvite(id, enabled) {
+  const r = await call('invite', 'invite.update', { payload: { id: id, enabled: !!enabled } });
+  if (!r.ok) { toast(r.msg || '操作失败', true); return; }
+  toast(enabled ? '已启用' : '已停用');
+  renderInvites();
+}
+
+/* ================= 📤 分享转化（invite.stats） ================= */
+async function renderShares() {
+  if (!guard('shBody', 6, 'share')) { return; }
+  stateRow('shBody', 6, 'load', '加载中…');
+  document.getElementById('shCount').textContent = '';
+  const r = await call('invite', 'invite.stats', { query: {} });
+  if (!r.ok) { stateRow('shBody', 6, 'err', r.msg || '加载失败'); return; }
+  const rows = (r.data && r.data.shares) || [];
+  if (!rows.length) { stateRow('shBody', 6, 'load', '暂无分享记录（小程序页面转发后在此聚合）'); return; }
+  document.getElementById('shCount').textContent = '共 ' + rows.length + ' 个页面产生分享';
+  document.getElementById('shBody').innerHTML = rows.map(s => {
+    const rate = Number(s.rate) || 0;
+    const pageText = (s.title ? s.title : s.page);
+    return '<tr><td>' + esc(pageText || '未知页面') + '<div class="hint">' + esc(s.page || '') + '</div></td>' +
+      '<td>' + (Number(s.share_count) || 0) + '</td>' +
+      '<td>' + (Number(s.view_count) || 0) + '</td>' +
+      '<td>' + (Number(s.reg_count) || 0) + '</td>' +
+      '<td>' + rate + '%</td>' +
+      '<td style="width:140px"><div class="bar"><i style="width:' + Math.min(rate * 3, 100) + '%"></i></div></td></tr>';
+  }).join('');
+}
+
+/* ================= 👣 用户活跃（admin.active） ================= */
+async function renderActive() {
+  if (!guard('adBody', 4, 'active')) { return; }
+  ['aTotal', 'aPub', 'aInt', 'aDeal', 'aUser'].forEach(id => { document.getElementById(id).textContent = '…'; });
+  stateRow('auBody', 6, 'load', '加载中…');
+  stateRow('adBody', 4, 'load', '加载中…');
+  const r = await call('admin', 'admin.active', { query: topQuery() });
+  if (!r.ok) {
+    ['aTotal', 'aPub', 'aInt', 'aDeal', 'aUser'].forEach(id => { document.getElementById(id).textContent = '—'; });
+    stateRow('auBody', 6, 'err', r.msg || '加载失败');
+    stateRow('adBody', 4, 'err', r.msg || '加载失败');
+    return;
+  }
+  const d = r.data, k = d.kpi || {};
+  document.getElementById('aTotal').textContent = k.total;
+  document.getElementById('aPub').textContent = k.publish;
+  document.getElementById('aInt').textContent = k.interact;
+  document.getElementById('aDeal').textContent = k.deal;
+  document.getElementById('aUser').textContent = k.users;
+
+  const summary = d.summary || [];
+  document.getElementById('auBody').innerHTML =
+    '<thead><tr><th>用户</th><th>总活跃</th><th>发布</th><th>互动</th><th>成交</th><th>最近活跃</th></tr></thead><tbody>' +
+    (summary.length ? summary.map(u =>
+      '<tr><td>' + esc(u[0]) + '</td><td>' + u[1] + '</td><td>' + u[2] + '</td><td>' + u[3] + '</td><td>' + u[4] + '</td><td>' + esc(u[5]) + '</td></tr>').join('')
+      : '<tr><td colspan="6" class="load">窗口内暂无活跃用户</td></tr>') + '</tbody>';
+
+  const detail = d.detail || [];
+  document.getElementById('adBody').innerHTML =
+    '<thead><tr><th>用户</th><th>行为</th><th>对象类型</th><th>时间</th></tr></thead><tbody>' +
+    (detail.length ? detail.map(a =>
+      '<tr><td>' + esc(a[0]) + '</td><td>' + esc(ALABEL[a[1]] || a[1]) + '</td><td>' + esc(ATYPE[a[2]] || a[2] || '—') + '</td><td>' + esc(a[3]) + '</td></tr>').join('')
+      : '<tr><td colspan="4" class="load">窗口内暂无活跃明细</td></tr>') + '</tbody>';
+}
+
+/* ================= 🔄 交易数据（admin.funnel） ================= */
+function tradeFunnelHTML(s, rate) {
+  const steps = [
+    ['发起', s.create], ['参与', s.join], ['退出', s.quit], ['成功', s.success], ['失败', s.fail],
+    ['成功率', rate + '%', true]
+  ];
+  return funnelHTML(steps);
+}
+async function renderTrade() {
+  if (!guard('trBody', 6, 'trade')) { return; }
+  document.getElementById('fnSwap').innerHTML = '<div class="fn"><div class="v">…</div><div class="k">加载中</div></div>';
+  document.getElementById('fnDazi').innerHTML = '<div class="fn"><div class="v">…</div><div class="k">加载中</div></div>';
+  stateRow('trBody', 6, 'load', '加载中…');
+  const r = await call('admin', 'admin.funnel', { query: topQuery() });
+  if (!r.ok) {
+    stateRow('trBody', 6, 'err', r.msg || '加载失败');
+    document.getElementById('fnSwap').innerHTML = '<div class="fn"><div class="v">—</div><div class="k">加载失败</div></div>';
+    document.getElementById('fnDazi').innerHTML = '<div class="fn"><div class="v">—</div><div class="k">加载失败</div></div>';
+    return;
+  }
+  const d = r.data;
+  document.getElementById('fnSwap').innerHTML = tradeFunnelHTML(d.swap || {}, d.swap_rate || 0);
+  document.getElementById('fnDazi').innerHTML = tradeFunnelHTML(d.dazi || {}, d.dazi_rate || 0);
+
+  const list = d.list || [];
+  document.getElementById('trBody').innerHTML =
+    '<thead><tr><th>业务</th><th>对象</th><th>用户</th><th>事件</th><th>时间</th><th>柚币归属（新规则）</th></tr></thead><tbody>' +
+    (list.length ? list.map(t =>
+      '<tr><td>' + (t.biz === 'swap' ? '置换' : '找搭子') + '</td>' +
+      '<td style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(t.title) + '">' + esc(t.title) + '</td>' +
+      '<td>' + esc(t.nickName) + '</td>' +
+      '<td><span class="tag ' + (t.event === 'success' ? 'on' : t.event === 'fail' ? 'bad' : '') + '">' + esc(TRADE_EVENT_TEXT[t.event] || t.event) + '</span></td>' +
+      '<td>' + esc(t.time_text) + '</td>' +
+      '<td style="color:' + (t.reward === '—' ? '#9E9E9E' : '#4C7A16') + ';font-weight:600">' + esc(t.reward || '—') + '</td></tr>').join('')
+      : '<tr><td colspan="6" class="load">窗口内暂无交易事件</td></tr>') + '</tbody>';
+}
+
+/* ================= 🍊 柚币配置（admin.coinRules / saveCoinRule） ================= */
+let coinGroup = 'system';
+async function renderCoinRules() {
+  document.getElementById('coinHint').textContent = GROUP_HINTS[coinGroup] || '';
+  if (!guard('crBody', 6, 'coin')) { return; }
+  stateRow('crBody', 6, 'load', '加载中…');
+  const r = await call('admin', 'admin.coinRules', { query: {} });
+  if (!r.ok) { stateRow('crBody', 6, 'err', r.msg || '加载失败'); return; }
+  const list = ((r.data && r.data.list) || []).filter(x => x.group === coinGroup);
+  if (!list.length) { stateRow('crBody', 6, 'load', '该组暂无规则'); return; }
+  const isAdmin = state.role === 'admin';
+  const isExch = coinGroup === 'exchange';
+  document.getElementById('crBody').innerHTML = list.map(x => {
+    const sign = x.type === 'cost' ? '−' : '+';
+    const absDelta = Math.abs(Number(x.delta) || 0);
+    const nameCell = '<td><b>' + esc(x.name) + '</b><div class="hint">' + esc(x.key) + (x.once ? ' · 一次性' : '') + '</div></td>';
+    const remarkCell = isAdmin
+      ? '<td style="min-width:200px"><input id="rm_' + esc(x.key) + '" value="' + esc(x.remark || '') + '" style="width:100%"></td>'
+      : '<td>' + esc(x.remark || '') + '</td>';
+    const deltaCell = isAdmin && !isExch
+      ? '<td>' + sign + '<input class="w60" type="number" min="0" step="1" value="' + absDelta + '" id="d_' + esc(x.key) + '"></td>'
+      : '<td>' + sign + absDelta + (isExch ? '<div class="hint">按礼品定价</div>' : '') + '</td>';
+    const limitCell = isAdmin
+      ? '<td><input class="w60" type="number" min="0" value="' + (Number(x.dailyLimit) || 0) + '" id="l_' + esc(x.key) + '"><div class="hint">0 = 不限</div></td>'
+      : '<td>' + (Number(x.dailyLimit) || 0) + '</td>';
+    return '<tr>' + nameCell + remarkCell + deltaCell + limitCell +
+      '<td><span class="tag ' + (x.enabled ? 'on' : 'bad') + '">' + (x.enabled ? '启用' : '停用') + '</span></td>' +
+      '<td class="op">' + (isAdmin
+        ? '<button class="btn b-p" onclick="saveCoinRuleRow(\'' + esc(x.key) + '\')">保存</button> ' +
+          '<button class="btn b-l" onclick="toggleCoinRule(\'' + esc(x.key) + '\',' + (!x.enabled) + ')">' + (x.enabled ? '停用' : '启用') + '</button>'
+        : '<span class="hint">仅查看</span>') + '</td></tr>';
+  }).join('');
+}
+/** 保存单行：delta（兑换组按定价不传）/ dailyLimit / remark（说明） */
+async function saveCoinRuleRow(key) {
+  const payload = { key: key };
+  const isExch = coinGroup === 'exchange';
+  if (!isExch) {
+    const dEl = document.getElementById('d_' + key);
+    if (dEl) {
+      const v = parseInt(dEl.value, 10);
+      if (isNaN(v) || v < 0) { toast('柚币数值必须为非负整数', true); return; }
+      payload.delta = v;
+    }
+  }
+  const lEl = document.getElementById('l_' + key);
+  if (lEl) {
+    const v = parseInt(lEl.value, 10);
+    if (isNaN(v) || v < 0) { toast('每日上限必须为非负整数', true); return; }
+    payload.dailyLimit = v;
+  }
+  const rEl = document.getElementById('rm_' + key);
+  if (rEl) { payload.remark = rEl.value; }
+  const r = await call('admin', 'admin.saveCoinRule', { payload: payload });
+  if (!r.ok) { toast(r.msg || '保存失败', true); return; }
+  toast('已保存：' + key);
+  renderCoinRules();
+}
+async function toggleCoinRule(key, enabled) {
+  const r = await call('admin', 'admin.saveCoinRule', { payload: { key: key, enabled: !!enabled } });
+  if (!r.ok) { toast(r.msg || '操作失败', true); return; }
+  toast(enabled ? '已启用：' + key : '已停用：' + key);
+  renderCoinRules();
+}
+
+/* ================= 🎁 积分商城（admin.shopList/shopSave/shopToggle + 订单发货/核销 + 兑换提醒） ================= */
+async function renderShop() {
+  await Promise.all([renderGifts(), renderOrders()]);
+}
+function giftKind() {
+  const el = document.getElementById('gfKind');
+  return el ? el.value : 'gift';
+}
+function onGiftKindChange() {
+  const coupon = giftKind() === 'coupon';
+  const m = document.getElementById('gfMerchant');
+  if (m) { m.placeholder = coupon ? '商家名称（必填）' : '商家名称（商家权益必填）'; }
+}
+async function renderGifts() {
+  if (!guard('gfBody', 7, 'shop')) { return; }
+  stateRow('gfBody', 7, 'load', '加载中…');
+  const r = await call('admin', 'admin.shopList', { query: { pageSize: 200 } });
+  if (!r.ok) { stateRow('gfBody', 7, 'err', r.msg || '加载失败'); return; }
+  const rows = (r.data && r.data.list) || [];
+  if (!rows.length) { stateRow('gfBody', 7, 'load', '暂无礼品或商家权益，请在上方新增'); return; }
+  const isAdmin = state.role === 'admin';
+  document.getElementById('gfBody').innerHTML = rows.map(g => {
+    const coupon = g.kind === 'coupon';
+    return '<tr><td>' + esc(g.name) + '</td>' +
+      '<td><span class="tag ' + (coupon ? 'warn' : '') + '">' + (coupon ? '商家权益' : '实物') + '</span></td>' +
+      '<td>' + esc(coupon ? (g.merchant || '—') : '—') + '</td>' +
+      '<td>' + (Number(g.coin) || 0) + '</td><td>' + (Number(g.stock) || 0) + '</td>' +
+      '<td><span class="tag ' + (g.status === 'online' ? 'on' : 'bad') + '">' + (g.status === 'online' ? '上架' : '下架') + (Number(g.stock) === 0 ? '（售罄）' : '') + '</span></td>' +
+      '<td class="op">' + (isAdmin
+        ? '<button class="btn b-l" onclick="openGiftModal(' + jsArg(g.id) + ')">编辑</button> ' +
+          '<button class="btn ' + (g.status === 'online' ? 'b-r' : 'b-g') + '" onclick="toggleGift(' + jsArg(g.id) + ',' + (g.status === 'online' ? '\'offline\'' : '\'online\'') + ')">' + (g.status === 'online' ? '下架' : '上架') + '</button> ' +
+          '<button class="btn b-r" onclick="removeGift(' + jsArg(g.id) + ')">删除</button>'
+        : '<span class="hint">仅查看</span>') + '</td></tr>';
+  }).join('');
+}
+async function addGift() {
+  if (!state.authed || state.role !== 'admin') { toast('仅平台管理员可新增', true); return; }
+  const kind = giftKind();
+  const payload = {
+    kind: kind,
+    name: document.getElementById('gfName').value,
+    coin: parseInt(document.getElementById('gfCoin').value, 10),
+    stock: parseInt(document.getElementById('gfStock').value, 10),
+    desc: document.getElementById('gfDesc').value,
+    merchant: document.getElementById('gfMerchant').value,
+    valid_days: parseInt(document.getElementById('gfDays').value, 10) || 30,
+    use_tip: document.getElementById('gfTip').value
+  };
+  if (!payload.name.trim()) { toast('请填写名称', true); return; }
+  if (kind === 'coupon' && !payload.merchant.trim()) { toast('商家权益必须填写商家名称', true); return; }
+  const r = await call('admin', 'admin.shopSave', { payload: payload });
+  afterGiftOp(r, '已新增');
+  if (r.ok) {
+    ['gfName', 'gfCoin', 'gfStock', 'gfDesc', 'gfMerchant', 'gfTip'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('gfDays').value = '30';
+  }
+}
+function afterGiftOp(r, msg) {
+  if (!r.ok) { toast(r.msg || '操作失败', true); return; }
+  toast(msg || '操作成功'); renderGifts();
+}
+async function toggleGift(id, status) {
+  const r = await call('admin', 'admin.shopToggle', { payload: { id: id, status: status } });
+  afterGiftOp(r, status === 'online' ? '已上架' : '已下架');
+}
+async function removeGift(id) {
+  openModal('删除礼品', '<div class="hint">有兑换订单引用时服务端会拒删（提示改为下架）。确定删除？</div>', '确认删除', async () => {
+    const r = await call('coin', 'gift.remove', { id: id });
+    afterGiftOp(r, '已删除');
+  });
+}
+function openGiftModal(id) {
+  call('admin', 'admin.shopList', { query: { pageSize: 200 } }).then(r => {
+    const g = ((r.data && r.data.list) || []).find(x => String(x.id) === String(id));
+    if (!g) { toast('该礼品不存在，请刷新', true); return; }
+    const coupon = g.kind === 'coupon';
+    openModal('编辑礼品 / 商家权益', [
+      '<label>类型</label><select id="mKind"><option value="gift"' + (coupon ? '' : ' selected') + '>实物礼品</option><option value="coupon"' + (coupon ? ' selected' : '') + '>商家权益</option></select>',
+      '<label>名称（≤30 字）</label><input id="mName" value="' + esc(g.name) + '">',
+      '<label>商家名称（商家权益必填，≤30 字）</label><input id="mMerchant" value="' + esc(g.merchant || '') + '">',
+      '<label>所需柚币（正整数）</label><input id="mCoin" type="number" value="' + (Number(g.coin) || 0) + '">',
+      '<label>库存（非负整数）</label><input id="mStock" type="number" value="' + (Number(g.stock) || 0) + '">',
+      '<label>有效期天数（商家权益，1~3650）</label><input id="mDays" type="number" value="' + (Number(g.valid_days) || 30) + '">',
+      '<label>说明（≤120 字）</label><input id="mDesc" value="' + esc(g.desc || '') + '">',
+      '<label>使用说明（商家权益，≤200 字）</label><input id="mTip" value="' + esc(g.use_tip || '') + '">',
+      '<label>排序（0~999，小的在前）</label><input id="mSort" type="number" value="' + (Number(g.sort) || 0) + '">',
+      '<label>状态</label><select id="mStatus"><option value="online"' + (g.status === 'online' ? ' selected' : '') + '>上架</option><option value="offline"' + (g.status === 'offline' ? ' selected' : '') + '>下架</option></select>'
+    ].join(''), '保存', async inputs => {
+      const kind = inputs.mKind || 'gift';
+      const merchant = (inputs.mMerchant || '').trim();
+      if (!inputs.mName.trim()) { throw new Error('请填写名称'); }
+      if (kind === 'coupon' && !merchant) { throw new Error('商家权益必须填写商家名称'); }
+      /* 状态切换走 shopToggle 单独生效（shopSave 不收 status） */
+      const rr = await call('admin', 'admin.shopSave', { payload: {
+        id: id, kind: kind, name: inputs.mName, merchant: merchant,
+        coin: parseInt(inputs.mCoin, 10), stock: parseInt(inputs.mStock, 10),
+        valid_days: parseInt(inputs.mDays, 10) || 30, desc: inputs.mDesc,
+        use_tip: inputs.mTip, sort: parseInt(inputs.mSort, 10) || 0
+      } });
+      if (!rr.ok) { throw new Error(rr.msg || '保存失败'); }
+      if (inputs.mStatus !== g.status) {
+        const tr = await call('admin', 'admin.shopToggle', { payload: { id: id, status: inputs.mStatus } });
+        if (!tr.ok) { throw new Error(tr.msg || '状态切换失败'); }
+      }
+      toast('已保存');
+      renderGifts();
+    });
+  });
+}
+async function renderOrders() {
+  if (!guard('odBody', 11, 'shop')) { return; }
+  stateRow('odBody', 11, 'load', '加载中…');
+  const status = document.getElementById('odStatus').value;
+  const r = await call('coin', 'exchange.listAll', { query: { status: status, pageSize: 100 } });
+  if (!r.ok) { stateRow('odBody', 11, 'err', r.msg || '加载失败'); return; }
+  const rows = (r.data && r.data.list) || [];
+  if (!rows.length) { stateRow('odBody', 11, 'load', '暂无兑换订单'); return; }
+  const isAdmin = state.role === 'admin';
+  document.getElementById('odBody').innerHTML = rows.map(o => {
+    const coupon = o.kind === 'coupon';
+    const tag = o.status === 'shipped' || o.status === 'used' ? 'on' : o.status === 'canceled' ? 'bad' : (o.expired ? 'bad' : 'warn');
+    const op = !isAdmin ? '—'
+      : (o.status === 'pending'
+        ? (coupon
+          ? '<button class="btn b-g" onclick="redeemOrder(' + jsArg(o.id) + ')">核销</button>'
+          : '<button class="btn b-g" onclick="shipOrder(' + jsArg(o.id) + ')">发货</button>')
+        : ((o.redeem_remark || o.ship_remark) ? '<span class="hint">' + esc(o.redeem_remark || o.ship_remark) + '</span>' : '—'));
+    return '<tr><td>' + esc(o.id) + '</td><td>' + esc(o.gift_name || '—') + '</td>' +
+      '<td><span class="tag ' + (coupon ? 'warn' : '') + '">' + (coupon ? '商家权益' : '实物') + '</span></td>' +
+      '<td>' + esc(o.nickName || o.user_id || '—') + '</td>' +
+      '<td>' + (Number(o.coin) || 0) + '</td><td>' + (Number(o.quantity) || 1) + '</td>' +
+      '<td>' + (coupon ? '<span class="hint">' + esc(o.coupon_code || '—') + '</span>' : '—') + '</td>' +
+      '<td>' + (coupon ? esc(o.valid_until_text || '—') : '—') + '</td>' +
+      '<td><span class="tag ' + tag + '">' + esc(o.status_text || o.status) + '</span></td>' +
+      '<td>' + esc(o.time_text || fmtTime(o.create_time)) + '</td>' +
+      '<td class="op">' + op + '</td></tr>';
+  }).join('');
+}
+function shipOrder(id) {
+  openModal('订单发货：' + id, '<label>发货备注（选填，≤200 字，落 ship_remark 留痕）</label><textarea id="mRemark" placeholder="如：顺丰 SF1234567890"></textarea>', '确认发货', async inputs => {
+    const r = await call('coin', 'exchange.ship', { id: id, payload: { remark: inputs.mRemark || '' } });
+    if (!r.ok) { throw new Error(r.msg || '发货失败'); }
+    toast('已发货');
+    renderOrders(); renderGifts();
+  });
+}
+/** 商家券核销（订单行）：payload { order_id, remark }，服务端置 status='used' */
+function redeemOrder(id) {
+  openModal('核销商家券：' + id, '<label>核销备注（选填，≤200 字，落 redeem_remark 留痕）</label><textarea id="mRemark" placeholder="如：已到店消费"></textarea>', '确认核销', async inputs => {
+    const r = await call('coin', 'exchange.redeem', { payload: { order_id: id, remark: inputs.mRemark || '' } });
+    if (!r.ok) { throw new Error(r.msg || '核销失败'); }
+    toast('已核销');
+    renderOrders();
+  });
+}
+/** 商家券按券码核销：payload { coupon_code }，成功后清空输入并刷新列表 */
+async function redeemByCode() {
+  const el = document.getElementById('rdCode');
+  const code = (el.value || '').trim().toUpperCase();
+  if (!code) { toast('请输入券码', true); return; }
+  const r = await call('coin', 'exchange.redeem', { payload: { coupon_code: code } });
+  if (!r.ok) { toast(r.msg || '核销失败', true); return; }
+  el.value = '';
+  toast('已核销：' + code);
+  renderOrders();
+}
+
+/* ---------- 新兑换提醒（20s 轮询 exchange.alerts + 红点 / toast / 桌面通知 / 提示音） ---------- */
+const ALERT_SINCE_KEY = 'ya_shop_alert_since';
+let alertTimer = null;
+let beepCtx = null;
+function setShopBadge(n) {
+  const el = document.getElementById('shopBadge');
+  if (!el) { return; }
+  const num = Number(n) || 0;
+  el.textContent = num > 99 ? '99+' : String(num);
+  el.style.display = num > 0 ? 'inline-block' : 'none';
+}
+/** 桌面通知权限只在用户手势（登录点击）里申请，非手势调用会被浏览器直接忽略 */
+function initNotifyPermission() {
+  try {
+    if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  } catch (e) { /* 浏览器不支持通知时静默跳过 */ }
+}
+function desktopNotify(title, body) {
+  try {
+    if (typeof Notification === 'undefined' || Notification.permission !== 'granted') { return; }
+    new Notification(title, { body: body });
+  } catch (e) { /* 通知失败不影响页面内提醒 */ }
+}
+/** 短促提示音：WebAudio 双音，无需音频文件；浏览器要求先有用户手势才允许播音 */
+function beep() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { return; }
+    if (!beepCtx) { beepCtx = new AC(); }
+    if (beepCtx.state === 'suspended') { beepCtx.resume(); }
+    [880, 1180].forEach(function (freq, i) {
+      const osc = beepCtx.createOscillator();
+      const gain = beepCtx.createGain();
+      const t0 = beepCtx.currentTime + i * 0.18;
+      osc.type = 'sine'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.12, t0 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.16);
+      osc.connect(gain); gain.connect(beepCtx.destination);
+      osc.start(t0); osc.stop(t0 + 0.18);
+    });
+  } catch (e) { /* 无音频设备 / 被策略拦下时静默跳过 */ }
+}
+async function pollExchangeAlerts() {
+  /* 提醒接口是 needAdmin：主理人（host）轮询只会拿到 403，直接跳过 */
+  if (!state.authed || state.role !== 'admin' || !state.app) { return; }
+  const saved = Number(localStorage.getItem(ALERT_SINCE_KEY) || 0);
+  const r = await call('coin', 'exchange.alerts', { query: { since: saved } });
+  if (!r.ok) { return; }
+  const d = r.data || {};
+  const fresh = d.list || [];
+  setShopBadge(d.pending_total || 0);
+  if (!saved) {
+    /* 首次轮询只建基线：历史待处理订单不刷屏，之后只播报新产生的 */
+    localStorage.setItem(ALERT_SINCE_KEY, String(Date.now()));
+    return;
+  }
+  if (!fresh.length) { return; }
+  const latest = fresh.reduce(function (m, o) { return Math.max(m, Number(o.create_time) || 0); }, 0);
+  localStorage.setItem(ALERT_SINCE_KEY, String(latest || Date.now()));
+  const one = fresh[0];
+  const text = fresh.length === 1
+    ? '新兑换：' + (one.gift_name || '礼品') + ' · ' + (one.nickName || '邻居') + (one.kind === 'coupon' ? '（商家权益）' : '')
+    : '有 ' + fresh.length + ' 笔新兑换待处理';
+  toast(text);
+  desktopNotify('柚安觅 · 新兑换提醒', text);
+  beep();
+  const on = document.querySelector('.side .it.on');
+  if (on && on.dataset.p === 'shop') { renderOrders(); }
+}
+function startExchangeAlerts() {
+  stopExchangeAlerts();
+  if (!state.authed || state.role !== 'admin') { setShopBadge(0); return; }
+  pollExchangeAlerts();
+  alertTimer = setInterval(pollExchangeAlerts, 20000);
+}
+function stopExchangeAlerts() {
+  if (alertTimer) { clearInterval(alertTimer); alertTimer = null; }
+  setShopBadge(0);
+}
+
+/* ================= 🛡️ 内容审核（四类队列 + 紧急处置） ================= */
+const REVIEW_KINDS = [
+  { type: 'goods', tag: '闲置', fn: 'goods' },
+  { type: 'want', tag: '求物', fn: 'want' },
+  { type: 'feed', tag: '动态', fn: 'feed' },
+  { type: 'news', tag: '周边', fn: 'news' }
+];
+async function renderReview() {
+  if (!guard('rvBody', 8, 'review')) { return; }
+  stateRow('rvBody', 8, 'load', '加载中…');
+  document.getElementById('rvCount').textContent = '';
+  /* 四队列并行拉取：goods/want 需注入 kind 字段（与小程序适配层同规则） */
+  const jobs = REVIEW_KINDS.map(k => {
+    const data = k.type === 'goods' || k.type === 'want'
+      ? { kind: k.type, query: { pageSize: 100 } }
+      : { query: { pageSize: 100 } };
+    return call('review', k.fn + '.listPendingAudit', data).then(r => ({ k: k, r: r }));
+  });
+  const all = await Promise.all(jobs);
+  let rows = [], broken = [];
+  all.forEach(x => {
+    if (!x.r.ok) { broken.push(x.k.tag + '：' + (x.r.msg || '加载失败')); return; }
+    (x.r.data.list || []).forEach(row => { rows.push({ k: x.k, row: row }); });
+  });
+  if (broken.length && !rows.length) { stateRow('rvBody', 8, 'err', broken.join('；')); return; }
+  if (!rows.length) { stateRow('rvBody', 8, 'load', '队列已清空，暂无待审内容'); return; }
+  document.getElementById('rvCount').textContent = '待审 ' + rows.length + ' 条' + (broken.length ? '（' + broken.join('；') + '）' : '');
+  const isAdmin = state.role === 'admin';
+  document.getElementById('rvBody').innerHTML = rows.map(x => {
+    const r = x.row, k = x.k;
+    const content = k.type === 'feed' ? (r.content || '') : (r.title || '');
+    const cat = k.type === 'feed' || k.type === 'news' ? ' <span class="tag">' + esc(r.cat || '') + '</span>' : ' <span class="tag">' + esc(r.category || '') + '</span>';
+    const comm = k.type === 'goods' || k.type === 'want' ? commName(r.community_id) : commNames(r.comms);
+    const author = k.type === 'news' ? (r.nickName || '邻居') : (r.user_id || '—');
+    const ts = k.type === 'goods' || k.type === 'want' ? r.create_time : (r.create_time || 0);
+    return '<tr><td>' + k.tag + '</td>' +
+      '<td style="max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(content) + '">' + esc(content) + cat + '</td>' +
+      '<td>' + imgCell(r.images, 3) + '</td>' +
+      '<td>' + esc(author) + '</td><td>' + esc(comm) + '</td><td>' + esc(r.time_text || fmtTime(ts)) + '</td>' +
+      '<td><span class="tag warn">' + esc(r.status_text || '待审核') + '</span></td>' +
+      '<td class="op">' +
+      '<button class="btn b-g" onclick="auditRow(' + jsArg(k.type) + ',' + jsArg(r.id) + ',true)">通过</button> ' +
+      '<button class="btn b-l" onclick="auditRow(' + jsArg(k.type) + ',' + jsArg(r.id) + ',false,' + jsArg(content) + ')">驳回</button>' +
+      (isAdmin ? ' <button class="btn b-r" onclick="removeRow(' + jsArg(k.type) + ',' + jsArg(r.id) + ',' + jsArg(content) + ')">删除</button>' : '') +
+      '</td></tr>';
+  }).join('');
+}
+/** 审核结论分发：goods/want 用 audit_status 双词表，feed/news 用 pass+remark 三态词表（服务端各自白名单） */
+async function auditRow(type, id, pass, title) {
+  if (pass) {
+    const payload = (type === 'goods' || type === 'want')
+      ? { audit_status: 'pass' }
+      : { pass: true };
+    const r = await call('review', type + '.audit', { id: id, kind: type, payload: payload });
+    afterOp(r, '已通过' + (r.data && r.data.rewarded ? '（柚币已按规则发放）' : ''));
+  } else {
+    openRejectModal((type === 'goods' ? '闲置' : type === 'want' ? '求物' : type === 'feed' ? '动态' : '周边') + ' · ' + (title || ''), async remark => {
+      const payload = (type === 'goods' || type === 'want')
+        ? { audit_status: 'manual_reject', reject_reason: remark }
+        : { pass: false, remark: remark };
+      const r = await call('review', type + '.audit', { id: id, kind: type, payload: payload });
+      afterOp(r, '已驳回');
+    });
+  }
+}
+/** 队列删除（仅 admin，goods/want 有 kind 注入；feed/news 队列行不提供删除 —— 三态内容以驳回留档为准） */
+async function removeRow(type, id, title) {
+  if (type !== 'goods' && type !== 'want') { return; }
+  openModal('删除：' + (title || ''), '<div class="hint">物理删除且不可恢复（服务端 needAdmin，审计留痕）。确定继续？</div>', '确认删除', async () => {
+    const r = await call('review', type + '.remove', { id: id, kind: type });
+    afterOp(r, '已删除');
+  });
+}
+/** 已上架内容紧急下架（admin.contentOffline：needStaff，host 限本小区） */
+function offlineContent() {
+  const targetType = document.getElementById('offType').value;
+  const id = document.getElementById('offId').value.trim();
+  if (!id) { toast('请填写内容 ID', true); return; }
+  openModal('下架内容：' + id,
+    '<label>下架原因（必填，留 reject_reason / remark 留痕，≤200 字）</label><textarea id="mReason" placeholder="请说明下架原因"></textarea>',
+    '确认下架',
+    async inputs => {
+      const reason = (inputs.mReason || '').trim();
+      if (!reason) { throw new Error('请填写下架原因'); }
+      const r = await call('admin', 'admin.contentOffline', { payload: { target_type: targetType, id: id, reason: reason } });
+      if (!r.ok) { throw new Error(r.msg || '下架失败'); }
+      toast('已下架：' + id);
+      document.getElementById('offId').value = '';
+      renderReview();
+    });
+}
+/** 已上架内容删除（admin.contentRemove：仅 admin，物理删除 + 审计留痕） */
+function removeContent() {
+  if (state.role !== 'admin') { toast('仅平台管理员可删除内容', true); return; }
+  const targetType = document.getElementById('offType').value;
+  const id = document.getElementById('offId').value.trim();
+  if (!id) { toast('请填写内容 ID', true); return; }
+  openModal('删除内容：' + id, '<div class="hint">物理删除且不可恢复（needAdmin + 审计留痕）。确定继续？</div>', '确认删除', async () => {
+    const r = await call('admin', 'admin.contentRemove', { payload: { target_type: targetType, id: id } });
+    if (!r.ok) { throw new Error(r.msg || '删除失败'); }
+    toast('已删除：' + id);
+    document.getElementById('offId').value = '';
+    renderReview();
+  });
+}
+function afterOp(r, okMsg) {
+  if (!r.ok) { toast(r.msg || '操作失败', true); throw new Error(r.msg || '操作失败'); }
+  toast(okMsg || '操作成功');
+  renderReview();
+}
+
+/* ================= 🏠 业主认证审核 ================= */
+async function renderOwnerVerify() {
+  if (!guard('ovBody', 8, 'owner')) { return; }
+  stateRow('ovBody', 8, 'load', '加载中…');
+  const r = await call('user', 'user.listOwnerVerify', { query: { status: 1 } });
+  if (!r.ok) { stateRow('ovBody', 8, 'err', r.msg || '加载失败'); return; }
+  const rows = (r.data && r.data.list) || [];
+  document.getElementById('ovCount').textContent = '待审核 ' + ((r.data && r.data.total) || rows.length) + ' 条';
+  if (!rows.length) { stateRow('ovBody', 8, 'load', '暂无待审核的业主认证'); return; }
+  document.getElementById('ovBody').innerHTML = rows.map(u =>
+    '<tr><td>' + esc(u.nickName || u.user_id) + '</td>' +
+    '<td>' + esc(u.community_name || u.community_id) + '</td>' +
+    '<td>' + esc(u.building_room || '—') + '</td>' +
+    /* 缴费单图片：cloud:// 协议浏览器打不开，用云端换好的临时链接 bill_url
+       直接内嵌缩略图（点击放大），链接兜底「查看」 */
+    '<td>' + (u.bill_url
+      ? '<a href="' + esc(u.bill_url) + '" target="_blank" rel="noopener">' +
+        '<img src="' + esc(u.bill_url) + '" alt="缴费单" style="max-width:120px;max-height:90px;border-radius:6px;display:block">' +
+        '</a>'
+      : (u.bill ? '<a href="' + esc(u.bill) + '" target="_blank" rel="noopener">查看</a>' : '—')) + '</td>' +
+    '<td class="hint" style="max-width:260px;white-space:pre-wrap">' + esc(String(u.ocr_text || '未识别').slice(0, 120)) + '</td>' +
+    '<td>' + (u.match === 'auto' ? '自动匹配' : '人工待审') + '</td>' +
+    '<td>' + (u.submit_time ? new Date(u.submit_time).toLocaleString() : '—') + '</td>' +
+    '<td class="op"><button class="btn b-g" onclick="auditOwner(' + jsArg(u.user_id) + ',' + jsArg(u.nickName) + ',true)">通过</button> ' +
+    '<button class="btn b-r" onclick="auditOwner(' + jsArg(u.user_id) + ',' + jsArg(u.nickName) + ',false)">驳回</button></td></tr>').join('');
+}
+async function auditOwner(userId, nick, pass) {
+  let remark = '';
+  if (!pass) {
+    remark = window.prompt('驳回原因（用户可见）', '缴费单信息不清晰，请重新上传');
+    if (remark === null) { return; }
+    if (!remark.trim()) { toast('驳回必须填写原因', true); return; }
+  }
+  const r = await call('user', 'user.auditOwnerVerify', { payload: { user_id: userId, pass: pass, remark: remark } });
+  if (!r.ok) { toast(r.msg || '操作失败', true); return; }
+  toast(pass ? '已通过：' + nick : '已驳回：' + nick);
+  renderOwnerVerify();
+}
+
+/* ================= 🍊 新鲜事词条 ================= */
+async function renderFeedCats() {
+  const el = document.getElementById('fcCats');
+  if (!el) { return; }
+  if (!state.app || !state.authed) { el.value = ''; return; }
+  const r = await call('admin', 'config.get', { key: 'feed_cats' });
+  if (r && r.ok) { el.value = (r.data || ''); }
+}
+async function saveFeedCats() {
+  if (state.role !== 'admin') { toast('仅平台管理员可修改词条', true); return; }
+  const el = document.getElementById('fcCats');
+  const v = String(el.value || '')
+    .split(/[,，]/).map(s => s.trim()).filter(Boolean).join(',');
+  const r = await call('admin', 'config.set', { key: 'feed_cats', value: v, remark: '小区新鲜事词条（逗号分隔）' });
+  if (!r.ok) { toast(r.msg || '保存失败', true); return; }
+  el.value = v;
+  toast(v ? '已保存：' + v : '已清空，回退默认词条');
+}
+
+/* ================= 🚀 开屏配置 ================= */
+async function renderSplash() {
+  if (!state.app || !state.authed) { return; }
+  const [act, slogan, subSlogan, tags, bg] = await Promise.all([
+    call('admin', 'config.get', { key: 'splash_activity' }),
+    call('admin', 'config.get', { key: 'splash_slogan' }),
+    call('admin', 'config.get', { key: 'splash_sub_slogan' }),
+    call('admin', 'config.get', { key: 'splash_tags' }),
+    call('admin', 'config.get', { key: 'splash_bg' })
+  ]);
+  /* 活动条 JSON：格式错误时静默回落默认，不阻塞面板打开 */
+  let a = {};
+  try { a = act && act.ok && act.data ? JSON.parse(act.data) : {}; } catch (e) { a = {}; }
+  document.getElementById('spIcon').value = a.icon || '';
+  document.getElementById('spTitle').value = a.title || '';
+  document.getElementById('spSub').value = a.sub || '';
+  document.getElementById('spShow').checked = !!(a.show && a.title);
+  document.getElementById('spImage').value = a.image || '';
+  previewSplashImg();
+  /* 整屏背景图：单条配置键，空 = 不铺图（黄底品牌页） */
+  document.getElementById('spBg').value = (bg && bg.ok && bg.data) || '';
+  previewSplashBg();
+  document.getElementById('spSlogan').value = (slogan && slogan.ok && slogan.data) || '';
+  document.getElementById('spSubSlogan').value = (subSlogan && subSlogan.ok && subSlogan.data) || '';
+  document.getElementById('spTags').value = (tags && tags.ok && tags.data) || '';
+}
+
+/* ---------------- 开屏配图：admin 直传云存储 ---------------- */
+/** 角色拦截：开屏配置仅平台管理员可改 */
+function guardSplashAdmin() {
+  if (state.role !== 'admin') { toast('仅平台管理员可修改开屏配置', true); return false; }
+  return true;
+}
+
+function pickSplashImg() {
+  if (!guardSplashAdmin()) { return; }
+  document.getElementById('spImageFile').click();
+}
+
+function pickSplashBg() {
+  if (!guardSplashAdmin()) { return; }
+  document.getElementById('spBgFile').click();
+}
+
+/**
+ * 直传云存储，返回 fileID；prefix 决定目录（splash/act 活动条小图、splash/bg 整屏背景图）。
+ * 失败统一抛错，由 runSplashUpload 兜底 toast。
+ * 云存储安全规则需允许该登录用户写（默认「所有用户可读，仅创建者可写」即可满足：
+ * 管理员写得进去，小程序端其他用户也读得到）。
+ */
+async function uploadCloudImage(file, prefix) {
+  if (!/^image\//.test(file.type)) { throw new Error('请选择图片文件'); }
+  if (file.size > 2 * 1024 * 1024) { throw new Error('图片请控制 2MB 以内'); }
+  /* app.uploadFile 为主；个别版本只在 storage 上暴露，两种都试一遍 */
+  const up = state.app
+    ? (typeof state.app.uploadFile === 'function'
+      ? state.app.uploadFile.bind(state.app)
+      : (state.app.storage && typeof state.app.storage.uploadFile === 'function'
+        ? state.app.storage.uploadFile.bind(state.app.storage)
+        : null))
+    : null;
+  if (!up) { throw new Error('云 SDK 未就绪，请刷新重试'); }
+
+  const ext = (file.type.split('/')[1] || 'png').replace('jpeg', 'jpg');
+  const cloudPath = prefix + '/' + Date.now() + '-' + Math.floor(Math.random() * 1e6) + '.' + ext;
+  const r = await up({ cloudPath: cloudPath, filePath: file });
+  /* 该 SDK 失败时不抛异常的可能性也存在，两种形态都接住 */
+  if (r && r.code) { throw new Error(r.message || ('上传失败 ' + r.code)); }
+  const fileID = (r && (r.fileID || (r.fileList && r.fileList[0] && r.fileList[0].fileID))) || '';
+  if (!fileID) { throw new Error('上传未返回 fileID'); }
+  return fileID;
+}
+
+/** 选图 → 上传 → 写回隐藏输入框 → 预览；按钮置忙防重复点击 */
+async function runSplashUpload(input, prefix, btnId, inputId, preview) {
+  const file = input.files && input.files[0];
+  input.value = ''; /* 清空 value，同一张图才能再次选择 */
+  if (!file) { return; }
+  const btn = document.getElementById(btnId);
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '上传中…';
+  try {
+    const fileID = await uploadCloudImage(file, prefix);
+    document.getElementById(inputId).value = fileID;
+    await preview();
+    toast('图片已上传，点「保存开屏配置」生效');
+  } catch (e) {
+    console.error('[admin-web] 开屏配图上传失败', e);
+    toast('上传失败：' + (e && e.message ? e.message : '请检查云存储权限与 WEB 安全域名'), true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+}
+
+/** 活动条配图（88rpx 小图） */
+function uploadSplashImg(input) {
+  return runSplashUpload(input, 'splash/act', 'spUpload', 'spImage', previewSplashImg);
+}
+
+/** 整屏背景图（铺满开屏页） */
+function uploadSplashBg(input) {
+  return runSplashUpload(input, 'splash/bg', 'spBgUpload', 'spBg', previewSplashBg);
+}
+
+/** 清除活动条配图（只清表单与预览，点保存后才落库为空） */
+function clearSplashImg() {
+  if (!guardSplashAdmin()) { return; }
+  document.getElementById('spImage').value = '';
+  previewSplashImg();
+}
+
+/** 清除整屏背景图（落库为空后开屏回退黄底品牌页） */
+function clearSplashBg() {
+  if (!guardSplashAdmin()) { return; }
+  document.getElementById('spBg').value = '';
+  previewSplashBg();
+}
+
+/**
+ * 通用预览：cloud:// fileID 需 getTempFileURL 转 https 才能进 <img>；
+ * https URL 直接用。预览失败静默隐藏，不阻塞保存。
+ */
+async function previewCloudImg(inputId, imgId) {
+  const v = String(document.getElementById(inputId).value || '').trim();
+  const img = document.getElementById(imgId);
+  if (!v) { img.style.display = 'none'; img.src = ''; return; }
+  let url = v;
+  if (v.indexOf('cloud://') === 0) {
+    try {
+      const r = await state.app.getTempFileURL({ fileList: [v] });
+      const first = (r && r.fileList && r.fileList[0]) || {};
+      url = first.tempFileURL || '';
+    } catch (e) { url = ''; }
+  }
+  if (url) { img.src = url; img.style.display = 'block'; }
+  else { img.style.display = 'none'; }
+}
+
+function previewSplashImg() { return previewCloudImg('spImage', 'spImagePreview'); }
+function previewSplashBg() { return previewCloudImg('spBg', 'spBgPreview'); }
+async function saveSplash() {
+  if (state.role !== 'admin') { toast('仅平台管理员可修改开屏配置', true); return; }
+  const icon = String(document.getElementById('spIcon').value || '🎉').trim() || '🎉';
+  const title = String(document.getElementById('spTitle').value || '').trim();
+  const sub = String(document.getElementById('spSub').value || '').trim();
+  const image = String(document.getElementById('spImage').value || '').trim();
+  const bg = String(document.getElementById('spBg').value || '').trim();
+  const show = document.getElementById('spShow').checked && !!title;
+  const act = JSON.stringify({ show: show, icon: icon, title: title, sub: sub, image: image });
+  const rows = [
+    { key: 'splash_activity', value: act, remark: '开屏活动条（JSON）' },
+    { key: 'splash_bg', value: bg, remark: '开屏整屏背景图' },
+    { key: 'splash_slogan', value: String(document.getElementById('spSlogan').value || '').trim(), remark: '开屏主标语' },
+    { key: 'splash_sub_slogan', value: String(document.getElementById('spSubSlogan').value || '').trim(), remark: '开屏副标语' },
+    { key: 'splash_tags', value: String(document.getElementById('spTags').value || '').trim(), remark: '开屏底部标签' }
+  ];
+  /* 逐条 set：config.setMany 在 admin 侧未封装时退化为串行调用 */
+  for (let i = 0; i < rows.length; i++) {
+    const r = await call('admin', 'config.set', rows[i]);
+    if (!r.ok) { toast(r.msg || ('保存失败：' + rows[i].key), true); return; }
+  }
+  toast(bg ? '已保存（开屏使用整屏背景图）' : (show ? '已保存（含活动条）' : '已保存（黄底品牌页）'));
+}
+
+/* ================= 🖼️ Banner 配置 ================= */
+
+/** 把 banner 的 hidden input 解析成数组（容错：JSON 串 / 逗号串 / 空串） */
+function parseBannerImgs(v) {
+  if (!v) return [];
+  try {
+    const r = JSON.parse(v);
+    return Array.isArray(r) ? r.map(function (s) { return String(s || '').trim(); }).filter(Boolean) : [];
+  } catch (e) {}
+  return String(v).split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+}
+
+/**
+ * 列表格「图片」列：最多 max 张缩略图，点击新窗口看大图，超出显示 +N。
+ * 数据经云函数出口 resolveFileIds 已是 https 临时链接（10 分钟时效，刷新列表即换新）；
+ * onerror 兜底成占位块，不静默裂图。
+ */
+function imgCell(images, max) {
+  const list = (Array.isArray(images) ? images : []).filter(Boolean);
+  if (!list.length) return '—';
+  const lim = max || 3;
+  const show = list.slice(0, lim);
+  return show.map(function (s, i) {
+    return '<img class="cell-img" src="' + esc(s) + '" alt="" title="点击查看大图" ' +
+      'onclick="window.open(this.dataset.u)" data-u="' + esc(s) + '" ' +
+      'onerror="this.outerHTML=\'<span class=&quot;cell-img-bad&quot;>失效</span>\'">';
+  }).join('') + (list.length > lim ? '<span class="hint">+' + (list.length - lim) + '</span>' : '');
+}
+
+/** 编辑 banner 弹窗里：渲染多图缩略图网格（支持删图、cloud:// 换 https 临时链接） */
+async function bannerImagesInit(hiddenId, gridId) {
+  const hid = document.getElementById(hiddenId);
+  const grid = document.getElementById(gridId);
+  if (!hid || !grid) { return; }
+  const list = parseBannerImgs(hid.value);
+  if (!list.length) {
+    grid.innerHTML = '<div class="hint" style="grid-column:1/-1">暂未上传图片（选首张做 banner 背景图，点击 banner 可预览全部）</div>';
+    return;
+  }
+  grid.innerHTML = '';
+  for (let i = 0; i < list.length; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'bn-img';
+    cell.innerHTML =
+      '<span class="bn-img-idx">#' + (i + 1) + '</span>' +
+      '<span class="bn-img-rm" onclick="bannerImageRemove(\'' + hiddenId + '\',\'' + gridId + '\',' + i + ')">✕</span>' +
+      '<img data-s="' + esc(list[i]) + '">';
+    grid.appendChild(cell);
+  }
+  /* cloud:// 换临时链接再显示（换不到就跳过） */
+  if (state.app && typeof state.app.getTempFileURL === 'function') {
+    const rows = Array.prototype.slice.call(grid.querySelectorAll('img'));
+    for (let i = 0; i < rows.length; i++) {
+      const s = rows[i].dataset.s;
+      if (String(s || '').indexOf('cloud://') !== 0) { rows[i].src = s; continue; }
+      try {
+        const r = await state.app.getTempFileURL({ fileList: [s] });
+        const hit = r && r.fileList && r.fileList[0] && r.fileList[0].tempFileURL;
+        if (hit) rows[i].src = hit; else rows[i].remove();
+      } catch (e) { rows[i].remove(); }
+    }
+  } else {
+    grid.querySelectorAll('img').forEach(function (im) { im.src = im.dataset.s; });
+  }
+}
+
+/** 选图 → 上传 dir 目录（缺省 banner/）→ 追加到数组 → 重渲染 */
+async function bannerImagePick(input, hiddenId, gridId, btnId, dir) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file) { return; }
+  const hid = document.getElementById(hiddenId);
+  const btn = btnId ? document.getElementById(btnId) : null;
+  const list = parseBannerImgs(hid ? hid.value : '');
+  if (list.length >= 9) { toast('最多上传 9 张', true); return; }
+  if (btn) { btn.disabled = true; btn.textContent = '上传中…'; }
+  try {
+    const fileID = await uploadCloudImage(file, dir || 'banner');
+    list.push(fileID);
+    if (hid) hid.value = JSON.stringify(list);
+    await bannerImagesInit(hiddenId, gridId);
+    toast('已上传（' + list.length + '/9）');
+  } catch (e) {
+    toast(e && e.message ? e.message : '上传失败', true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '选择图片'; }
+  }
+}
+
+/** 删某张图并重渲染 */
+function bannerImageRemove(hiddenId, gridId, idx) {
+  const hid = document.getElementById(hiddenId);
+  if (!hid) { return; }
+  const list = parseBannerImgs(hid.value);
+  list.splice(idx, 1);
+  hid.value = list.length ? JSON.stringify(list) : '';
+  bannerImagesInit(hiddenId, gridId);
+}
+
+async function renderBanner() {
+  if (!guard('bnBody', 6, 'banner')) { return; }
+  stateRow('bnBody', 6, 'load', '加载中…');
+  const r = await call('banner', 'banner.listAll', { query: {} });
+  if (!r.ok) { stateRow('bnBody', 6, 'err', r.msg || '加载失败'); return; }
+  const rows = r.data || [];
+  if (!rows.length) { stateRow('bnBody', 6, 'load', '暂无 banner，请在上方新增'); return; }
+  document.getElementById('bnBody').innerHTML = rows.map(b =>
+    '<tr><td>' + esc(POS_TEXT[b.pos] || b.pos) + '</td><td>' + esc(b.title) + '</td>' +
+    '<td>' + esc(TYPE_TEXT[b.type] || b.type) + (b.type === 'page' ? '<div class="hint">' + esc(b.url) + '</div>' : '') + '</td>' +
+    '<td>' + (Number(b.sort) || 0) + '</td>' +
+    '<td><span class="tag ' + (b.status === 'online' ? 'on' : 'bad') + '">' + (b.status === 'online' ? '已上线' : '已下线') + '</span></td>' +
+    '<td class="op"><button class="btn b-l" onclick="openBannerModal(' + jsArg(b.id) + ')">编辑</button> ' +
+    '<button class="btn ' + (b.status === 'online' ? 'b-r' : 'b-g') + '" onclick="toggleBanner(' + jsArg(b.id) + ',' + (b.status === 'online' ? '\'offline\'' : '\'online\'') + ')">' + (b.status === 'online' ? '下线' : '上线') + '</button> ' +
+    '<button class="btn b-r" onclick="removeBanner(' + jsArg(b.id) + ')">删除</button></td></tr>').join('');
+}
+async function addBanner() {
+  if (!guard('bnBody', 6, 'banner')) { return; }
+  const payload = {
+    pos: document.getElementById('bnPos').value,
+    title: document.getElementById('bnTitle').value,
+    sub: document.getElementById('bnSub').value,
+    type: document.getElementById('bnType').value,
+    sort: Number(document.getElementById('bnSort').value) || 0,
+    status: 'online', comms: []
+  };
+  if (!payload.title) { toast('请填写主标题', true); return; }
+  const r = await call('banner', 'banner.create', { payload: payload });
+  afterBannerOp(r, '已新增');
+}
+function afterBannerOp(r, msg) {
+  if (!r.ok) { toast(r.msg || '操作失败', true); return; }
+  toast(msg || '操作成功'); renderBanner();
+}
+async function toggleBanner(id, status) {
+  const r = await call('banner', 'banner.update', { id: id, payload: { status: status } });
+  afterBannerOp(r, status === 'online' ? '已上线' : '已下线');
+}
+async function removeBanner(id) {
+  openModal('删除 banner', '<div class="hint">物理删除且不可恢复，审计留痕。确定？</div>', '确认删除', async () => {
+    const r = await call('banner', 'banner.remove', { id: id });
+    afterBannerOp(r, '已删除');
+  });
+}
+function openBannerModal(id) {
+  call('banner', 'banner.listAll', { query: {} }).then(r => {
+    const b = (r.data || []).find(x => String(x.id) === String(id));
+    if (!b) { toast('该 banner 不存在，请刷新', true); return; }
+    const imgsInit = JSON.stringify([].concat(b.images || []));
+    openModal('编辑 banner', [
+      '<label>投放位</label><select id="mPos">' + Object.keys(POS_TEXT).map(p => '<option value="' + p + '"' + (b.pos === p ? ' selected' : '') + '>' + POS_TEXT[p] + '</option>').join('') + '</select>',
+      '<label>主标题</label><input id="mTitle" value="' + esc(b.title) + '">',
+      '<label>副标题</label><input id="mSub" value="' + esc(b.sub || '') + '">',
+      '<label>图片（首张做 banner 背景图，点击 banner 可预览全部；最多 9 张，≤2MB/张）</label>',
+      '<div class="row" style="align-items:flex-start;gap:12px">',
+      '<input type="hidden" id="mImgs" value="' + esc(imgsInit) + '">',
+      '<input type="file" id="mImgFile" accept="image/*" style="display:none" onchange="bannerImagePick(this,\'mImgs\',\'mImgsGrid\',\'mImgBtn\')">',
+      '<button type="button" class="btn b-l" id="mImgBtn" onclick="document.getElementById(\'mImgFile\').click()">选择图片</button>',
+      '</div>',
+      '<div id="mImgsGrid" class="bn-img-grid"></div>',
+      '<label>跳转类型</label><select id="mType">' + Object.keys(TYPE_TEXT).map(t => '<option value="' + t + '"' + (b.type === t ? ' selected' : '') + '>' + TYPE_TEXT[t] + '</option>').join('') + '</select>',
+      '<label>页面路径（type=page 必填）</label><input id="mUrl" value="' + esc(b.url || '') + '">',
+      '<label>视频地址（type=video 必填）</label><input id="mVideo" value="' + esc(b.video || '') + '">',
+      '<label>排序值（小的在前）</label><input id="mSort" type="number" value="' + (Number(b.sort) || 0) + '">',
+      '<label>状态</label><select id="mStatus"><option value="online"' + (b.status === 'online' ? ' selected' : '') + '>上线</option><option value="offline"' + (b.status === 'offline' ? ' selected' : '') + '>下线</option></select>',
+      '<label>投放小区 id（逗号分隔，留空 = 全部小区）</label><input id="mComms" value="' + esc([].concat(b.comms || []).join(',')) + '">'
+    ].join(''), '保存', async inputs => {
+      const payload = {
+        pos: inputs.mPos, title: inputs.mTitle, sub: inputs.mSub,
+        images: parseBannerImgs(inputs.mImgs),
+        type: inputs.mType, url: inputs.mUrl, video: inputs.mVideo,
+        sort: Number(inputs.mSort) || 0,
+        status: inputs.mStatus, comms: inputs.mComms.split(',').map(s => s.trim()).filter(Boolean)
+      };
+      const rr = await call('banner', 'banner.update', { id: id, payload: payload });
+      afterBannerOp(rr, '已保存');
+    }, async () => {
+      /* 弹窗渲染完：初始化多图缩略图网格 */
+      await bannerImagesInit('mImgs', 'mImgsGrid');
+    });
+  });
+}
+
+/** 新增 banner：走弹窗复用 openBannerModal 的多图上传区 */
+function addBanner() {
+  if (!guard('bnBody', 6, 'banner')) { return; }
+  openModal('新增 banner', [
+    '<label>投放位</label><select id="mPos">' + Object.keys(POS_TEXT).map(p => '<option value="' + p + '"' + (p === 'home' ? ' selected' : '') + '>' + POS_TEXT[p] + '</option>').join('') + '</select>',
+    '<label>主标题</label><input id="mTitle">',
+    '<label>副标题</label><input id="mSub">',
+    '<label>图片（首张做 banner 背景图，点击 banner 可预览全部；最多 9 张，≤2MB/张）</label>',
+    '<div class="row" style="align-items:flex-start;gap:12px">',
+    '<input type="hidden" id="mImgs" value="">',
+    '<input type="file" id="mImgFile" accept="image/*" style="display:none" onchange="bannerImagePick(this,\'mImgs\',\'mImgsGrid\',\'mImgBtn\')">',
+    '<button type="button" class="btn b-l" id="mImgBtn" onclick="document.getElementById(\'mImgFile\').click()">选择图片</button>',
+    '</div>',
+    '<div id="mImgsGrid" class="bn-img-grid"></div>',
+    '<label>跳转类型</label><select id="mType">' + Object.keys(TYPE_TEXT).map(t => '<option value="' + t + '">' + TYPE_TEXT[t] + '</option>').join('') + '</select>',
+    '<label>页面路径（type=page 必填）</label><input id="mUrl">',
+    '<label>视频地址（type=video 必填）</label><input id="mVideo">',
+    '<label>排序值（小的在前）</label><input id="mSort" type="number" value="0">',
+    '<label>投放小区 id（逗号分隔，留空 = 全部小区）</label><input id="mComms">'
+  ].join(''), '保存', async inputs => {
+    const payload = {
+      pos: inputs.mPos,
+      title: inputs.mTitle, sub: inputs.mSub,
+      images: parseBannerImgs(inputs.mImgs),
+      type: inputs.mType, url: inputs.mUrl, video: inputs.mVideo,
+      sort: Number(inputs.mSort) || 0,
+      status: 'online', comms: inputs.mComms.split(',').map(s => s.trim()).filter(Boolean)
+    };
+    if (!payload.title) { toast('请填写主标题', true); return; }
+    const r = await call('banner', 'banner.create', { payload: payload });
+    afterBannerOp(r, '已新增');
+  }, async () => {
+    await bannerImagesInit('mImgs', 'mImgsGrid');
+  });
+}
+
+/* ================= 📰 资讯管理 ================= */
+/* 旧的单封面上传三函数（newsCoverPick / newsCoverPreview / newsCoverClear）已删除：
+   资讯图片统一走多图网格 newsImagePick('news/cover') + bannerImagesInit + bannerImageRemove。 */
+
+async function renderNews() {
+  if (!guard('nwBody', 6, 'news')) { return; }
+  stateRow('nwBody', 6, 'load', '加载中…');
+  const status = document.getElementById('nwStatus').value;
+  const r = await call('news', 'news.listAll', { query: { status: status, pageSize: 100 } });
+  if (!r.ok) { stateRow('nwBody', 6, 'err', r.msg || '加载失败'); return; }
+  const rows = (r.data && r.data.list) || [];
+  if (!rows.length) { stateRow('nwBody', 6, 'load', '暂无资讯'); return; }
+  document.getElementById('nwBody').innerHTML = rows.map(n =>
+    '<tr><td>' + esc(n.cat) + '</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(n.title) + '">' + esc(n.title) + '</td>' +
+    /* 图片列：优先 images（用户投稿多图），旧数据兜底单 cover */
+    '<td>' + imgCell((n.images && n.images.length ? n.images : (n.cover ? [n.cover] : [])), 3) + '</td>' +
+    '<td>' + esc(n.source || '—') + '</td>' +
+    '<td><span class="tag ' + (n.status === 'published' ? 'on' : n.status === 'rejected' ? 'bad' : 'warn') + '">' + esc(NEWS_STATUS_TEXT[n.status] || n.status) + '</span></td>' +
+    '<td class="op"><button class="btn b-l" onclick="openNewsModal(' + jsArg(n.id) + ')">编辑</button> ' +
+    (n.status === 'published'
+      ? '<button class="btn b-r" onclick="setNewsStatus(' + jsArg(n.id) + ',\'draft\')">转草稿</button>'
+      : '<button class="btn b-g" onclick="setNewsStatus(' + jsArg(n.id) + ',\'published\')">发布</button>') + ' ' +
+    '<button class="btn b-r" onclick="removeNews(' + jsArg(n.id) + ')">删除</button></td></tr>').join('');
+}
+async function setNewsStatus(id, status) {
+  const r = await call('news', 'news.update', { id: id, payload: { status: status } });
+  afterNewsOp(r, status === 'published' ? '已发布' : '已转草稿');
+}
+async function removeNews(id) {
+  openModal('删除资讯', '<div class="hint">物理删除且不可恢复，审计留痕。确定？</div>', '确认删除', async () => {
+    const r = await call('news', 'news.remove', { id: id });
+    afterNewsOp(r, '已删除');
+  });
+}
+function afterNewsOp(r, msg) {
+  if (!r.ok) { toast(r.msg || '操作失败', true); return; }
+  toast(msg || '操作成功'); renderNews();
+}
+/** 后台录入 / 编辑共用弹窗：管理端只走 draft/published，不进复核队列 */
+function openNewsModal(id) {
+  if (!state.authed || state.role !== 'admin') { toast('仅平台管理员可操作', true); return; }
+  const isEdit = !!id;
+  const load = isEdit
+    ? call('news', 'news.listAll', { query: { pageSize: 100 } }).then(r => (r.data && r.data.list || []).find(n => String(n.id) === String(id)))
+    : Promise.resolve(null);
+  load.then(n => {
+    if (isEdit && !n) { toast('该资讯不存在，请刷新', true); return; }
+    /* 多图回填：优先 images 数组；旧数据只有单 cover 时兜底成一张 */
+    const imgsInit = (n && Array.isArray(n.images) && n.images.length)
+      ? n.images.slice()
+      : (n && n.cover ? [n.cover] : []);
+    openModal(isEdit ? '编辑资讯' : '后台录入资讯', [
+      '<label>分类</label><select id="mCat">' + ['商家', '街道', '物业', '政府', '停车场', '公厕', '加油站'].map(c => '<option' + (n && n.cat === c ? ' selected' : '') + '>' + c + '</option>').join('') + '</select>',
+      '<label>标题</label><input id="mTitle" value="' + esc(n ? n.title : '') + '">',
+      '<label>摘要（留空取正文前 60 字）</label><input id="mSummary" value="' + esc(n ? (n.summary || '') : '') + '">',
+      '<label>正文</label><textarea id="mContent">' + esc(n ? (n.content || '') : '') + '</textarea>',
+      '<label>图片（首张做列表缩略图与详情首图，详情页可查看全部；最多 9 张，≤2MB/张）</label>',
+      '<div class="row" style="align-items:flex-start;gap:12px">',
+      '<input type="hidden" id="mImgs" value="' + esc(JSON.stringify(imgsInit)) + '">',
+      '<input type="file" id="mImgFile" accept="image/*" style="display:none" onchange="newsImagePick(this)">',
+      '<button type="button" class="btn b-l" id="mImgBtn" onclick="document.getElementById(\'mImgFile\').click()">选择图片</button>',
+      '</div>',
+      '<div id="mImgsGrid" class="bn-img-grid"></div>',
+      '<label>来源标注</label><input id="mSource" value="' + esc(n ? (n.source || '') : '物业服务中心') + '">',
+      '<label>状态</label><select id="mStatus"><option value="draft"' + (n && n.status === 'draft' ? ' selected' : '') + '>草稿</option><option value="published"' + (!n || n.status === 'published' ? ' selected' : '') + '>发布</option></select>',
+      '<label>可见小区 id（逗号分隔，留空 = 全部小区）</label><input id="mComms" value="' + esc(n ? [].concat(n.comms || []).join(',') : '') + '">'
+    ].join(''), '保存', async inputs => {
+      const imgs = parseBannerImgs(inputs.mImgs);
+      const payload = {
+        cat: inputs.mCat, title: inputs.mTitle, summary: inputs.mSummary, content: inputs.mContent,
+        images: imgs,
+        cover: imgs[0] || '',
+        source: inputs.mSource, status: inputs.mStatus,
+        comms: inputs.mComms.split(',').map(s => s.trim()).filter(Boolean)
+      };
+      const rr = isEdit
+        ? await call('news', 'news.update', { id: id, payload: payload })
+        : await call('news', 'news.create', { payload: payload });
+      afterNewsOp(rr, '已保存');
+    }, function () {
+      /* 弹窗 DOM 就绪后渲染多图缩略图网格（编辑态回填） */
+      bannerImagesInit('mImgs', 'mImgsGrid');
+    });
+  });
+}
+
+/** 资讯多图：选图 → 上传 news/cover 目录 → 追加进数组（复用 banner 的网格渲染/删除） */
+async function newsImagePick(input) {
+  await bannerImagePick(input, 'mImgs', 'mImgsGrid', 'mImgBtn', 'news/cover');
+}
+
+/* ================= 👥 权限与主理人 ================= */
+async function renderRole() {
+  if (!guard('hostBody', 5, 'role')) { return; }
+  stateRow('hostBody', 5, 'load', '加载中…');
+  const r = await call('admin', 'host.list', { query: { pageSize: 100 } });
+  if (!r.ok) { stateRow('hostBody', 5, 'err', r.msg || '加载失败'); return; }
+  const rows = (r.data && r.data.list) || [];
+  if (!rows.length) { stateRow('hostBody', 5, 'load', '暂无主理人，请在上方任命'); return; }
+  document.getElementById('hostBody').innerHTML = rows.map(h =>
+    '<tr><td>' + esc(h.nickName) + ' <span class="hint">' + esc(h.user_id) + '</span></td>' +
+    '<td>' + esc(h.comm_name || h.host_comm) + '</td>' +
+    '<td>' + fmtTime(h.appointed_time) + '</td>' +
+    '<td><span class="tag on">在职</span></td>' +
+    '<td><button class="btn b-r" onclick="dismissHost(' + jsArg(h.user_id) + ',' + jsArg(h.nickName) + ')">卸任</button></td></tr>').join('');
+}
+async function appointHost() {
+  if (!state.authed || state.role !== 'admin') { toast('仅平台管理员可任命', true); return; }
+  const userId = document.getElementById('hsUser').value.trim();
+  const commId = document.getElementById('hsComm').value;
+  if (!userId) { toast('请填写用户 ID', true); return; }
+  if (!commId) { toast('请选择小区', true); return; }
+  const r = await call('admin', 'host.appoint', { payload: { user_id: userId, comm_id: commId } });
+  if (!r.ok) { toast(r.msg || '任命失败', true); return; }
+  toast('已任命 ' + (r.data.nickName || '') + ' 为「' + (r.data.comm_name || commId) + '」主理人');
+  document.getElementById('hsUser').value = '';
+  renderRole();
+}
+function dismissHost(userId, nick) {
+  openModal('卸任主理人：' + nick, '<div class="hint">卸任后恢复其任命前身份（host_pre_role），绑定小区清空。确定？</div>', '确认卸任', async () => {
+    const r = await call('admin', 'host.dismiss', { payload: { user_id: userId } });
+    if (!r.ok) { toast(r.msg || '卸任失败', true); throw new Error(r.msg || '卸任失败'); }
+    toast('已卸任');
+    renderRole();
+  });
+}
+
+/* ================= 🚫 水军号管理（admin.fakeList / fakeMark） ================= */
+async function renderFake() {
+  if (!guard('fkBody', 8, 'fake')) { return; }
+  stateRow('fkBody', 8, 'load', '加载中…');
+  const r = await call('admin', 'admin.fakeList', { query: { pageSize: 200 } });
+  if (!r.ok) { stateRow('fkBody', 8, 'err', r.msg || '加载失败'); return; }
+  const rows = (r.data && r.data.list) || [];
+  if (!rows.length) { stateRow('fkBody', 8, 'load', '暂无被标记的水军号，请在上方标记'); return; }
+  document.getElementById('fkBody').innerHTML = rows.map(u =>
+    '<tr><td>' + esc(u.nickName) + '</td>' +
+    '<td><span class="hint">' + esc(u.user_id) + '</span></td>' +
+    '<td>' + esc(u.phone_mask || '—') + '</td>' +
+    '<td>' + esc(u.community_id ? commName(u.community_id) : '—') + '</td>' +
+    '<td>' + (Number(u.coins) || 0) + '</td>' +
+    '<td>' + fmtTime(u.marked_time) + '</td>' +
+    '<td><span class="tag bad">已标记</span></td>' +
+    '<td><button class="btn b-l" onclick="unFakeUser(' + jsArg(u.user_id) + ',' + jsArg(u.nickName) + ')">取消标记</button></td></tr>').join('');
+}
+async function markFake() {
+  if (!state.authed || state.role !== 'admin') { toast('仅平台管理员可标记', true); return; }
+  const userId = document.getElementById('fkUser').value.trim();
+  if (!userId) { toast('请填写用户 ID', true); return; }
+  openModal('标记水军：' + userId,
+    '<div class="hint">标记后该账号数据保留不删除，但所有看板 / 排行 / 活跃 / 交易统计默认剔除（勾「含水军数据」可核对）。确定？</div>',
+    '确认标记',
+    async () => {
+      const r = await call('admin', 'admin.fakeMark', { payload: { user_id: userId, isFake: true } });
+      if (!r.ok) { throw new Error(r.msg || '标记失败'); }
+      toast('已标记为水军');
+      document.getElementById('fkUser').value = '';
+      renderFake();
+    });
+}
+async function unFakeUser(userId, nick) {
+  openModal('取消标记：' + nick, '<div class="hint">取消后该账号数据重新计入全站统计。确定？</div>', '确认取消', async () => {
+    const r = await call('admin', 'admin.fakeMark', { payload: { user_id: userId, isFake: false } });
+    if (!r.ok) { toast(r.msg || '操作失败', true); throw new Error(r.msg || '操作失败'); }
+    toast('已取消标记');
+    renderFake();
+  });
+}
+
+/* ================= 启动 ================= */
+const RENDERERS = {
+  dash: renderDash, info: renderInfo, invite: renderInvites, share: renderShares,
+  active: renderActive, trade: renderTrade,
+  coin: renderCoinRules, shop: renderShop,
+  review: renderReview, banner: renderBanner, news: renderNews,
+  owner: renderOwnerVerify, feedcat: renderFeedCats, splash: renderSplash,
+  role: renderRole, fake: renderFake
+};
+function boot() {
+  if (!ENV_ID) {
+    const t = document.getElementById('envTip');
+    t.style.display = 'block';
+    t.textContent = '未配置 ENV_ID：请编辑 admin-web/index.html 文件头的 ENV_ID（云开发环境 ID，与 env.config.js 的 cloudEnv 同值），并确认控制台已开启「自定义登录」。';
+  }
+  if (typeof cloudbase === 'undefined') {
+    toast('云 SDK 未加载（CDN 不可达），登录与数据功能不可用', true);
+  } else if (ENV_ID) {
+    try {
+      state.app = cloudbase.init({ env: ENV_ID });
+      state.auth = state.app.auth({ persistence: 'local' });
+    } catch (e) {
+      toast('云 SDK 初始化失败：' + (e && e.message ? e.message : ''), true);
+    }
+  }
+  renderLoginBox();
+  loadCommunities();
+  nav();
+  /* 刷新后已有登录态则静默恢复身份 */
+  if (ENV_ID && state.auth && state.auth.hasLoginState()) {
+    probeRole().then(() => {
+      renderLoginBox(); refreshSideComm(); updateScopeTip();
+      startExchangeAlerts();
+      document.querySelector('.side .it.on').click();
+    }).catch(() => { /* 登录态失效：保持未登录视图 */ renderDash(); });
+  } else {
+    renderDash();
+  }
+}
+boot();
+</script>
+<footer class="icp">
+  <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">陕ICP备2026015712号</a>
+</footer>
+</body>
+</html>

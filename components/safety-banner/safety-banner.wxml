@@ -1,0 +1,5 @@
+<view wx:if="{{text && !hidden}}" class="sb sb-{{type}}" catchtap="onTap">
+  <view class="sb-icon">{{icon}}</view>
+  <view class="sb-text">{{text}}</view>
+  <view wx:if="{{closable}}" class="sb-close" catchtap="onClose">×</view>
+</view>

@@ -1,0 +1,183 @@
+/* 申请面板：组件作用域字面量色值（pub-sheet 半屏范式 + 原型 applySheet L1640-1653） */
+
+.as-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.42);
+  z-index: 60;
+}
+
+.as-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 61;
+  background: #FFFFFF;
+  border-radius: 54rpx 54rpx 0 0;
+  padding: 42rpx 38rpx 62rpx;
+  padding-bottom: calc(62rpx + env(safe-area-inset-bottom));
+  animation: as-up 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+@keyframes as-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+/* 顶部拖拽手柄 */
+.as-handle {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: #E5E7EB;
+  margin: -12rpx auto 26rpx;
+}
+
+.as-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.as-title {
+  font-size: 35rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.as-close {
+  color: #9CA3AF;
+  font-size: 33rpx;
+  padding: 6rpx 6rpx 6rpx 23rpx;
+}
+
+.as-lab {
+  font-size: 26rpx;
+  color: #6B7280;
+  margin-bottom: 16rpx;
+}
+
+/* 已选交换物的取消入口 */
+.as-clear {
+  margin-left: 12rpx;
+  color: #1FA45B;
+  font-size: 24rpx;
+}
+
+/* 横滑可选闲置卡（原型 108px 宽卡） */
+.as-scroll {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 20rpx;
+  padding-bottom: 12rpx;
+  white-space: nowrap;
+}
+
+.as-offer {
+  flex: none;
+  width: 216rpx;
+  border: 3rpx solid #E8EAED;
+  border-radius: 32rpx;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.as-offer-on {
+  border-color: #1FA45B;
+}
+
+.as-cover {
+  width: 100%;
+  height: 128rpx;
+  background: #EAF6EF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.as-img {
+  width: 100%;
+  height: 100%;
+}
+
+.as-ph {
+  font-size: 50rpx;
+  font-weight: 700;
+  color: #116E44;
+}
+
+.as-name {
+  padding: 12rpx 16rpx;
+  font-size: 23rpx;
+  color: #1A1A1A;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 无可选闲置：虚线卡引导去发布 */
+.as-none {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 26rpx 0 22rpx;
+  border: 3rpx dashed #E8EAED;
+  border-radius: 32rpx;
+}
+
+.as-none-t {
+  font-size: 25rpx;
+  color: #6B7280;
+}
+
+.as-none-btn {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #116E44;
+}
+
+.as-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 150rpx;
+  margin-top: 24rpx;
+  padding: 20rpx;
+  background: #F3F4F6;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  color: #1A1A1A;
+}
+
+.as-guide {
+  margin-top: 24rpx;
+  padding: 20rpx 28rpx;
+  background: #EAF6EF;
+  border-radius: 28rpx;
+  font-size: 24rpx;
+  line-height: 1.65;
+  color: #116E44;
+}
+
+.as-submit {
+  width: 100%;
+  margin-top: 28rpx;
+  padding: 20rpx 0;
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 700;
+  border-radius: 999rpx;
+  border: none;
+}
+
+.as-submit::after {
+  border: none;
+}

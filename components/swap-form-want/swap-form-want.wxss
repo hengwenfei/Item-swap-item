@@ -1,0 +1,74 @@
+/* 发布求物表单：组件作用域字面量色值（与 swap-form-idle 同构） */
+
+.sfw {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 分区标题：12px 灰字 + 字距 */
+.sfw-lab {
+  margin: 35rpx 0 17rpx;
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
+  color: #9CA3AF;
+}
+
+.sfw-lab-first {
+  margin-top: 28rpx;
+}
+
+.sfw-modes {
+  display: flex;
+  gap: 19rpx;
+}
+
+.sfw-mode {
+  flex: 1;
+  text-align: center;
+  padding: 27rpx 0;
+  border-radius: 27rpx;
+  background: #FFFFFF;
+  border: 3rpx solid #E8EAED;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  box-sizing: border-box;
+}
+
+.sfw-mode-on {
+  background: #EAF6EF;
+  border-color: #1FA45B;
+  color: #116E44;
+}
+
+/* wx-input 自带默认高度，box-sizing:border-box 下再加垂直 padding 会把内容盒压到接近 0，
+   文字被上下裁切。统一改由 height/line-height 撑高、padding 只留水平（同 .fd-input 写法）。 */
+.sfw-inp {
+  box-sizing: border-box;
+  width: 100%;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0 27rpx;
+  background: #F3F4F6;
+  border: 2rpx solid #E8EAED;
+  border-radius: 27rpx;
+  font-size: 27rpx;
+  color: #1A1A1A;
+}
+
+.sfw-area {
+  height: 150rpx;
+  min-height: 150rpx;
+  line-height: 42rpx;
+  padding: 19rpx 27rpx;
+}
+
+.sfw-picker-txt {
+  font-size: 27rpx;
+  color: #1A1A1A;
+  line-height: 84rpx;
+}
+
+.sfw-ph {
+  color: #9CA3AF;
+}

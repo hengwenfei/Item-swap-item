@@ -1,0 +1,193 @@
+/* 评论半屏弹层：统一遮罩 rgba(0,0,0,.45) + 顶部圆角 54rpx（组件作用域用字面量色值） */
+:host {
+  display: block;
+}
+
+.cs-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 90;
+}
+
+.cs-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 91;
+  background: #FFFFFF;
+  border-radius: 54rpx 54rpx 0 0;
+  padding: 38rpx 38rpx calc(38rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  transition: bottom 0.18s ease;
+  animation: cs-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+/* 键盘弹起后弹层已按键盘高度上移，不再叠加底部安全区留白 */
+.cs-panel-kb {
+  padding-bottom: 38rpx;
+}
+
+@keyframes cs-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+.cs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.cs-title {
+  font-size: 31rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.cs-close {
+  font-size: 34rpx;
+  line-height: 1;
+  color: #9CA3AF;
+  padding: 6rpx 10rpx;
+}
+
+.cs-ta {
+  width: 100%;
+  min-height: 170rpx;
+  max-height: 420rpx;
+  box-sizing: border-box;
+  padding: 24rpx;
+  border: 2rpx solid #E8EAED;
+  border-radius: 26rpx;
+  background: #F3F4F6;
+  font-size: 29rpx;
+  line-height: 1.7;
+  color: #1A1A1A;
+}
+
+.cs-ph {
+  color: #9CA3AF;
+}
+
+.cs-emoji {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20rpx;
+  padding: 10rpx 0;
+  border-top: 2rpx solid #E8EAED;
+}
+
+.cs-emoji-item {
+  width: 12.5%;
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  font-size: 40rpx;
+}
+
+.cs-imgrow {
+  display: flex;
+  align-items: center;
+  margin-top: 18rpx;
+}
+
+.cs-imgbox {
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 18rpx;
+  border: 2rpx solid #E8EAED;
+  background: #F3F4F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  flex: none;
+}
+
+.cs-imgtip {
+  margin-left: 18rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+/* 已选评论图缩略行（≤3，与九宫格视觉同源） */
+.cs-pick {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 18rpx;
+}
+
+.cs-pick-item {
+  position: relative;
+  width: 128rpx;
+  height: 128rpx;
+  flex: none;
+}
+
+.cs-pick-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 18rpx;
+  border: 2rpx solid #E8EAED;
+  background: #F3F4F6;
+}
+
+.cs-pick-x {
+  position: absolute;
+  top: -12rpx;
+  right: -12rpx;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: rgba(17, 24, 39, 0.72);
+  color: #FFFFFF;
+  font-size: 22rpx;
+  line-height: 36rpx;
+  text-align: center;
+}
+
+/* 选图上传中：入口置灰防重复点 */
+.cs-tool-dis {
+  opacity: 0.4;
+}
+
+.cs-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 26rpx;
+}
+
+.cs-tools {
+  display: flex;
+  align-items: center;
+}
+
+.cs-tool {
+  font-size: 44rpx;
+  line-height: 1;
+  margin-right: 38rpx;
+}
+
+.cs-send {
+  margin: 0;
+  height: 74rpx;
+  line-height: 74rpx;
+  padding: 0 52rpx;
+  border-radius: 999rpx;
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-size: 27rpx;
+  font-weight: 700;
+  border: none;
+}
+
+.cs-send::after {
+  border: none;
+}

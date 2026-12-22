@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "社区资讯",
+  "usingComponents": {
+    "news-row": "/components/news-row/news-row"
+  }
+}

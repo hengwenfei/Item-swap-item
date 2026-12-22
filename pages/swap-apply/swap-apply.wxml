@@ -1,0 +1,93 @@
+<view class="page">
+
+  <block wx:if="{{post}}">
+    <view class="page-pad">
+
+      <!-- 目标帖子摘要 -->
+      <view class="card tg">
+        <view class="tg-ph">{{post.cover_text}}</view>
+        <view class="flex1 ml-12">
+          <view class="fs-30 bold t-main ellipsis">{{post.title}}</view>
+          <view class="row wrap mt-8">
+            <text class="tag" wx:if="{{post.type_text}}">{{post.type_text}}</text>
+            <text class="tg-val" wx:if="{{postType === 'goods' && post.type === 'sale'}}">￥{{post.price}}</text>
+            <text class="tg-val" wx:elif="{{postType === 'goods' && post.type === 'rent'}}">￥{{post.price}}/{{post.price_unit || '次'}}</text>
+            <text class="tg-val" wx:elif="{{postType === 'goods' && post.type === 'give'}}">免费 · 自取</text>
+            <text class="tg-val tg-ex" wx:elif="{{postType === 'goods' && post.type === 'exchange'}}">期望交换 {{post.exchange_for || '面议'}}</text>
+            <text class="tg-val tg-want" wx:elif="{{postType === 'want' && post.want_type === 'exchange'}}">可换 {{post.offer_desc || '面议'}}</text>
+            <text class="tg-val" wx:elif="{{postType === 'want' && post.want_type === 'purchase'}}">￥{{post.max_price}} 预算上限</text>
+          </view>
+          <view class="fs-22 t-weak mt-8 ellipsis">
+            {{post.nickName || '邻里邻居'}}<text wx:if="{{post.distance_text}}"> · {{post.distance_text}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 聊天安全提示 -->
+      <view class="card sb-card">
+        <safety-banner type="info" text="{{chatSafety}}" />
+      </view>
+
+      <!-- 申请留言 -->
+      <view class="card">
+        <view class="form-label form-required">申请留言</view>
+        <textarea
+          class="form-textarea"
+          value="{{message}}"
+          maxlength="{{msgMax}}"
+          placeholder="打个招呼，说明你的交换意向或方便面交的时间地点"
+          placeholder-class="form-placeholder"
+          bindinput="onMessageInput" />
+        <view class="form-counter">{{msgLen}}/{{msgMax}}</view>
+        <view class="form-tip">留言会经过安全检测，含微信号/QQ/手机号/外链等引流信息会被拦截</view>
+      </view>
+
+      <!-- 交换物：仅「闲置 + 置换」类型需要 -->
+      <view class="card" wx:if="{{showOffer}}">
+        <view class="form-label">选择我的闲置作为交换物</view>
+
+        <block wx:if="{{offers.length > 0}}">
+          <view
+            class="of {{offerPostId === item.id ? 'of-on' : ''}}"
+            wx:for="{{offers}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            data-title="{{item.title}}"
+            bindtap="onSelectOffer">
+            <view class="of-ph">{{item.cover_text}}</view>
+            <view class="flex1 ml-12">
+              <view class="fs-28 t-main ellipsis">{{item.title}}</view>
+              <view class="fs-22 t-weak mt-8" wx:if="{{item.condition}}">{{item.condition}}</view>
+            </view>
+            <view class="check-box {{offerPostId === item.id ? 'check-box-on' : ''}}"></view>
+          </view>
+          <view class="form-tip">选填，再次点击可取消；对方同意后再沟通交割细节。</view>
+        </block>
+
+        <block wx:elif="{{offerLoaded}}">
+          <view class="form-tip">你还没有可用于交换的闲置，可先去发布</view>
+          <view class="link fs-26 mt-12" bindtap="goPublishGoods">去发布闲置 ›</view>
+        </block>
+
+        <view wx:else class="loading-more">加载中…</view>
+      </view>
+
+      <view class="ap-note">对方同意后即可在聊天中约定面交时间与地点，平台不参与实物交割与收款。</view>
+
+      <view class="footer-holder"></view>
+    </view>
+
+    <view class="footer-bar">
+      <view class="btn btn-primary btn-lg btn-block {{submitting ? 'btn-disabled' : ''}}" bindtap="onSubmit">提交申请</view>
+    </view>
+  </block>
+
+  <empty-state
+    wx:elif="{{loaded}}"
+    icon="失"
+    text="内容不存在或已被删除"
+    btn-text="返回首页"
+    bind:action="goIndex" />
+
+  <view wx:else class="loading-more">加载中…</view>
+</view>

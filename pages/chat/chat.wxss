@@ -1,0 +1,408 @@
+@import "../../styles/common.wxss";
+
+/* 聊天页整屏三段式布局：顶部帖子卡 / 中部消息流 / 底部输入栏
+ * 对齐原型 chat()：白底、浅绿自聊气泡、白底描边对方气泡 */
+.ct-page {
+  height: 100vh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.ct-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24rpx;
+}
+
+/* ---------- 顶部帖子卡 ---------- */
+.ct-head {
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border-bottom: 2rpx solid var(--line);
+}
+
+.ct-post {
+  display: flex;
+  align-items: flex-start;
+  padding: 23rpx 27rpx;
+  gap: 19rpx;
+}
+
+.ct-cover {
+  width: 85rpx;
+  height: 85rpx;
+  border-radius: 14rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 37rpx;
+  background: var(--blk-g);
+  color: var(--grn-d);
+}
+
+.ct-cover-want {
+  background: var(--blk-o);
+  color: var(--org-d);
+}
+
+/* 聊一聊置顶卡商品封面图（有图优先，无图退回文字首字） */
+.ct-cover-img {
+  width: 85rpx;
+  height: 85rpx;
+  border-radius: 14rpx;
+  flex-shrink: 0;
+  background: var(--blk-g);
+}
+
+.ct-post-title {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: var(--tx);
+  line-height: 1.5;
+}
+
+/* 聊一聊置顶商品卡：卖/租/送徽标 + 价格（对齐原型 chatItem） */
+.ct-mode-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 14rpx;
+  border-radius: 10rpx;
+  background: var(--blk-g);
+  color: var(--grn-d);
+  font-size: 21rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ct-price {
+  margin-left: 12rpx;
+  font-size: 28rpx;
+  font-weight: 800;
+  color: var(--tx);
+  line-height: 1;
+}
+
+/* 聊一聊置顶卡「我想要」按钮（原型 chatItem，含放大镜图标） */
+.ct-want {
+  margin-left: auto;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+.ct-want-ico {
+  width: 24rpx;
+  height: 24rpx;
+  flex-shrink: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* 已拍下 / 已完成：置灰不可点（对齐原型 V96 常驻按钮禁用态） */
+.ct-want-dis {
+  background: #F0F1F3;
+  color: #9AA3AE;
+}
+
+.ct-post-hint {
+  font-size: 22rpx;
+  color: var(--tx2);
+  margin-left: 12rpx;
+}
+
+.ct-report {
+  font-size: 23rpx;
+  color: var(--tx2);
+  padding: 6rpx 0 6rpx 20rpx;
+  flex-shrink: 0;
+}
+
+.ct-agree {
+  padding: 16rpx 27rpx;
+  background: #EAF6EF;
+  border-top: 2rpx solid var(--line);
+}
+
+.ct-agree-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  color: #116E44;
+  margin-right: 16rpx;
+}
+
+/* 置换方式：浅绿描边教学卡（原型 tradeGuide） */
+.ct-guide {
+  margin: 16rpx 27rpx 0;
+  padding: 25rpx 27rpx;
+  background: #F6FBF8;
+  border: 2rpx solid #BFE3CF;
+  border-radius: 31rpx;
+  flex-shrink: 0;
+}
+
+.ct-guide-h {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.ct-guide-ico {
+  flex: none;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.ct-guide-title {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #116E44;
+}
+
+.ct-guide-line {
+  font-size: 25rpx;
+  color: #1A1A1A;
+  line-height: 1.95;
+}
+
+.ct-guide-hl {
+  color: #116E44;
+  font-weight: 700;
+}
+
+/* ---------- 消息流 ---------- */
+.ct-scroll {
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 23rpx 27rpx 0;
+  background: #FFFFFF;
+}
+
+.ct-sys {
+  max-width: 560rpx;
+  margin: 0 auto 24rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 10rpx;
+  background: var(--line);
+  color: var(--tx2);
+  font-size: 22rpx;
+  line-height: 32rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.ct-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 27rpx;
+}
+
+.ct-row-self {
+  justify-content: flex-end;
+}
+
+.ct-avatar {
+  width: 65rpx;
+  height: 65rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 15rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: #116E44;
+  background: #EAF6EF;
+}
+
+.ct-side {
+  max-width: 75%;
+  align-items: flex-start;
+}
+
+.ct-row-self .ct-side {
+  align-items: flex-end;
+}
+
+/* 对方气泡：白底 + 描边，左上小圆角（原型 4px 16px 16px 16px） */
+.ct-bubble {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 19rpx 27rpx;
+  border-radius: 8rpx 31rpx 31rpx 31rpx;
+  background: var(--bg2);
+  border: 2rpx solid var(--line);
+  color: var(--tx);
+  font-size: 27rpx;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+/* 自聊气泡：浅绿底 + 右上小圆角（原型 16px 4px 16px 16px） */
+.ct-bubble-self {
+  background: #EAF6EF;
+  border: none;
+  border-radius: 31rpx 8rpx 31rpx 31rpx;
+  color: var(--tx);
+}
+
+/* 图片消息气泡：无内边距卡片，点按放大预览 */
+.ct-img {
+  width: 320rpx;
+  height: 320rpx;
+  border-radius: 16rpx;
+  background: var(--line);
+}
+
+.ct-time {
+  font-size: 20rpx;
+  color: var(--tx3);
+  margin-top: 8rpx;
+}
+
+.ct-time-self {
+  text-align: right;
+}
+
+.ct-nomsg {
+  padding: 80rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--tx2);
+}
+
+/* 顶部历史消息加载提示 */
+.ct-more {
+  padding: 0 0 20rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--tx3);
+}
+
+.ct-scroll-pad {
+  height: 24rpx;
+}
+
+/* ---------- 底部输入栏 ---------- */
+.ct-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 19rpx;
+  background: #FFFFFF;
+  border-top: 2rpx solid var(--line);
+  padding: 19rpx 27rpx calc(19rpx + env(safe-area-inset-bottom));
+}
+
+.ct-emoji {
+  flex-shrink: 0;
+  width: 48rpx;
+  height: 48rpx;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.2'/%3E%3Ccircle cx='9' cy='9.8' r='.5' fill='%239CA3AF'/%3E%3Ccircle cx='15' cy='9.8' r='.5' fill='%239CA3AF'/%3E%3Cpath d='M8.5 14a4.5 4.5 0 0 0 7 0'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 40rpx 40rpx;
+}
+
+/* 发图入口（相册图标）：功能链路一直在（onPickImage），仅恢复底栏按钮 */
+.ct-imgbtn {
+  flex-shrink: 0;
+  width: 48rpx;
+  height: 48rpx;
+  margin-left: 16rpx;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Ccircle cx='8.6' cy='10' r='1.6'/%3E%3Cpath d='M21 15.5l-4.8-4.8-6.2 6.3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 40rpx 40rpx;
+}
+
+.ct-input {
+  flex: 1;
+  min-width: 0;
+  height: 72rpx;
+  box-sizing: border-box;
+  padding: 0 27rpx;
+  border-radius: 999px;
+  background: var(--bg2);
+  font-size: 27rpx;
+  color: var(--tx);
+}
+
+.ct-input-ph {
+  color: var(--tx3);
+  font-size: 26rpx;
+}
+
+.ct-send {
+  flex-shrink: 0;
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 24rpx;
+  border-radius: 999px;
+  background: var(--grn, #1FA45B);
+  color: #FFFFFF;
+  font-size: 26rpx;
+}
+
+/* 图片消息入口（原型 chat 视图 🖼️）：发送中置灰防连点 */
+.ct-img-btn {
+  flex-shrink: 0;
+  width: 69rpx;
+  height: 69rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.ct-img-off {
+  opacity: 0.35;
+}
+
+/* 发送按钮：草稿为空时置灰，点击仍走 onSend 给出「说点什么吧」提示 */
+.ct-send {
+  flex-shrink: 0;
+  min-width: 108rpx;
+  height: 64rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--grn);
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.ct-send-off {
+  background: var(--bg2);
+  color: var(--tx3);
+}

@@ -1,0 +1,15 @@
+<view class="iu">
+  <view class="iu-grid">
+    <view wx:for="{{list}}" wx:key="*this" class="iu-cell">
+      <image class="iu-img" src="{{item}}" mode="aspectFit" data-index="{{index}}" bindtap="onPreview" />
+      <view wx:if="{{!disabled}}" class="iu-del" data-index="{{index}}" catchtap="onRemove">×</view>
+      <view wx:if="{{index === 0}}" class="iu-cover">封面</view>
+    </view>
+
+    <view wx:if="{{!disabled && list.length < max}}" class="iu-cell iu-add" bindtap="onAdd">
+      <view class="iu-plus">+</view>
+      <view class="iu-count">{{list.length}}/{{max}}</view>
+    </view>
+  </view>
+  <view wx:if="{{tip}}" class="iu-tip">{{tip}}</view>
+</view>

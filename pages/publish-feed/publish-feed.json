@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "发动态 · 小区新鲜事",
+  "usingComponents": {
+    "media-uploader": "/components/media-uploader/media-uploader"
+  }
+}

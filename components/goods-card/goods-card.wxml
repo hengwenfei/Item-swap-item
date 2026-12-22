@@ -1,0 +1,34 @@
+<view class="gc" catchtap="onTap">
+  <view class="gc-cover">
+    <image wx:if="{{item.images && item.images.length}}" class="gc-img" src="{{item.images[0]}}" mode="aspectFill" />
+    <view wx:else class="gc-ph">{{item.cover_text}}</view>
+    <view wx:if="{{item.pause_flag}}" class="gc-pause">已暂停曝光</view>
+  </view>
+
+  <view class="gc-body">
+    <view class="gc-line">
+      <view class="gc-title">{{item.title}}</view>
+      <status-tag wx:if="{{showStatus && item.status_text}}" type="{{item.status_tag}}" text="{{item.status_text}}" />
+    </view>
+
+    <view class="gc-tags">
+      <text wx:if="{{item.category}}" class="gc-tag">{{item.category}}</text>
+      <text wx:if="{{item.condition}}" class="gc-tag">{{item.condition}}</text>
+      <text class="gc-tag gc-tag-{{item.type === 'exchange' ? 'pri' : 'info'}}">{{item.type_text}}</text>
+    </view>
+
+    <view wx:if="{{item.type === 'exchange'}}" class="gc-ex">想换 {{item.exchange_for}}</view>
+    <view wx:else class="gc-price"><text class="gc-unit">￥</text>{{item.price}}</view>
+
+    <view wx:if="{{showMeta}}" class="gc-foot">
+      <view class="gc-meta">
+        <text wx:if="{{item.distance_text}}" class="gc-m">{{item.distance_text}}</text>
+        <text wx:if="{{item.time_text}}" class="gc-m">{{item.time_text}}</text>
+        <text wx:if="{{item.nickName}}" class="gc-m">{{item.nickName}}</text>
+      </view>
+      <view wx:if="{{showFavorite}}" class="gc-fav {{item.is_favorite ? 'gc-fav-on' : ''}}" catchtap="onFavorite">
+        {{item.is_favorite ? '已收藏' : '收藏'}}
+      </view>
+    </view>
+  </view>
+</view>

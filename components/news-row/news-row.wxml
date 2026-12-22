@@ -1,0 +1,22 @@
+<view class="nr-row {{first ? '' : 'nr-line'}}" catchtap="onTap">
+  <view class="nr-main">
+    <view class="nr-title">{{item.title}}</view>
+    <!-- 街道只出标题 + 来源日期；物业多一行摘要；其余分类走默认结构 -->
+    <view wx:if="{{layout === 'normal'}}" class="nr-desc">{{item.summary}}</view>
+    <view wx:elif="{{layout === 'property'}}" class="nr-desc nr-desc-one">{{item.summary}}</view>
+    <view class="nr-meta">
+      <text wx:if="{{layout === 'normal'}}" class="nr-cat">{{item.cat}}</text>
+      <text class="nr-src">{{item.source || '地图采集'}} · {{item.time_text || '每日更新'}}</text>
+    </view>
+  </view>
+  <!-- 右侧：缩略图 + 商家营业状态（仅商家且当前已过营业时间时提示「已休息」） -->
+  <view class="nr-side">
+    <view wx:if="{{hasThumb}}" class="nr-thumb">
+      <image class="nr-img" src="{{thumb}}" mode="aspectFill" />
+      <view wx:if="{{isVideo}}" class="nr-play">▶</view>
+    </view>
+    <view wx:elif="{{isVideo}}" class="nr-box nr-box-video">▶</view>
+    <view wx:else class="nr-box" style="background: {{bg}}">{{ic}}</view>
+    <text wx:if="{{closed}}" class="nr-status">已休息</text>
+  </view>
+</view>

@@ -1,0 +1,51 @@
+<view class="sfw">
+  <!-- 交易方式（模型 want_type 必填） -->
+  <view class="sfw-lab sfw-lab-first">交易方式</view>
+  <view class="sfw-modes">
+    <view
+      wx:for="{{modes}}"
+      wx:key="value"
+      class="sfw-mode {{mode === item.value ? 'sfw-mode-on' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="onMode">{{item.label}}</view>
+  </view>
+
+  <!-- 标题 -->
+  <view class="sfw-lab">标题</view>
+  <input class="sfw-inp" value="{{title}}" maxlength="{{titleMax}}"
+    placeholder="如「求一台婴儿餐椅」" placeholder-class="sfw-ph" bindinput="onTitle" />
+
+  <!-- 物品分类 -->
+  <view class="sfw-lab">物品分类</view>
+  <picker class="sfw-inp sfw-picker" range="{{swapCats}}" bindchange="onCat">
+    <view class="sfw-picker-txt {{swapCat ? '' : 'sfw-ph'}}">{{swapCat || '请选择物品分类'}}</view>
+  </picker>
+
+  <!-- 需求描述 -->
+  <view class="sfw-lab">需求描述</view>
+  <textarea class="sfw-inp sfw-area" value="{{desc}}" maxlength="{{descMax}}"
+    placeholder="想要什么、成色要求…" placeholder-class="sfw-ph" bindinput="onDesc" />
+
+  <!-- 置换：可交换物品；求购：预算上限 -->
+  <block wx:if="{{mode === 'exchange'}}">
+    <view class="sfw-lab">我可拿什么交换</view>
+    <input class="sfw-inp" value="{{offer}}" maxlength="50"
+      placeholder="也可填「不置换，当面购买」" placeholder-class="sfw-ph" bindinput="onOffer" />
+  </block>
+  <block wx:else>
+    <view class="sfw-lab">预算上限</view>
+    <input class="sfw-inp" type="digit" value="{{maxPrice}}"
+      placeholder="预算上限（元）" placeholder-class="sfw-ph" bindinput="onMaxPrice" />
+  </block>
+
+  <!-- 参考图片 -->
+  <view class="sfw-lab">参考图片</view>
+  <image-uploader value="{{images}}" max="{{imageMax}}" tip="" bind:change="onImages" />
+
+  <!-- 可见范围 -->
+  <view class="sfw-lab">可见范围</view>
+  <view class="sfw-modes">
+    <view class="sfw-mode {{radius === 1 ? 'sfw-mode-on' : ''}}" data-r="1" bindtap="onRadius">仅本小区</view>
+    <view class="sfw-mode {{radius === 3 ? 'sfw-mode-on' : ''}}" data-r="3" bindtap="onRadius">本小区 + 周边3公里</view>
+  </view>
+</view>

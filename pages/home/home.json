@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "柚安觅",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "home-banner": "/components/home-banner/home-banner",
+    "home-news-sec": "/components/home-news-sec/home-news-sec",
+    "home-feed-sec": "/components/home-feed-sec/home-feed-sec",
+    "empty-state": "/components/empty-state/empty-state",
+    "guide-layer": "/components/guide-layer/guide-layer",
+    "comm-sheet": "/components/comm-sheet/comm-sheet"
+  }
+}

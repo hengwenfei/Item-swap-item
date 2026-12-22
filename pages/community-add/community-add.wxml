@@ -1,0 +1,51 @@
+<!-- 添加小区：已加入 N/3 提示条 + 搜索/定位 + 待加入列表（服务端分页）+ 已加入列表 -->
+<view class="page ca">
+
+  <view class="ca-guide">你已加入 {{mine.length}}/{{max}} 个小区。添加后可一键切换。</view>
+
+  <!-- 已加入（吸顶）：浏览候选小区时保持可见 -->
+  <block wx:if="{{mineList.length}}">
+    <view class="ca-mine">
+      <view class="ca-sec">已加入（{{mine.length}}/{{max}}）</view>
+      <view class="card ca-list">
+        <view class="ca-item {{idx ? 'ca-line' : ''}}" wx:for="{{mineList}}" wx:key="id" wx:for-index="idx">
+          <view class="ca-info">
+            <view class="ca-name">{{item.name}}<text class="ca-cur" wx:if="{{idx === 0}}">当前</text></view>
+            <view class="ca-meta"><text wx:if="{{item.households}}">{{item.households}}户</text></view>
+          </view>
+          <view class="ca-remove" data-id="{{item.id}}" bindtap="onRemove">移除</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="ca-search">
+    <text class="ca-search-ic"></text>
+    <input class="ca-search-inp" value="{{comm.kw}}" placeholder="搜索小区名 / 拼音 / 编号" bindinput="onKw" confirm-type="search" />
+    <text class="ca-search-x" wx:if="{{comm.kw}}" bindtap="onClearKw">✕</text>
+    <text class="ca-search-act" wx:if="{{comm.mode !== 'loc'}}" bindtap="onLocate">{{comm.locating ? '定位中' : '定位'}}</text>
+    <text class="ca-search-act ca-search-act-on" wx:else bindtap="onExitLoc">附近</text>
+  </view>
+
+  <view class="ca-loc-tip" wx:if="{{comm.mode === 'loc'}}">
+    已按距离排序，仅展示附近 {{locRadius}}km 内的小区
+    <text class="ca-loc-x" bindtap="onExitLoc">看全部</text>
+  </view>
+
+  <!-- 待加入：已加入的项不剔除，改打「已加入」标禁用点击（分页下剔除会让每页条数忽多忽少） -->
+  <view class="card ca-list" wx:if="{{comm.list.length}}">
+    <view class="ca-item {{idx ? 'ca-line' : ''}}" wx:for="{{comm.list}}" wx:key="id" wx:for-index="idx">
+      <view class="ca-info">
+        <view class="ca-name">{{item.name}}</view>
+        <!-- distance 仅定位模式下有值（非定位是空串），空时整段隐藏，避免渲染出前导「 · 」 -->
+        <view class="ca-meta"><text wx:if="{{item.distance}}">{{item.distance}} · </text>{{item.households}}户 · {{item.district}}</view>
+      </view>
+      <view class="ca-join ca-join-off" wx:if="{{joined[item.id]}}">已加入</view>
+      <view class="ca-join" wx:else data-id="{{item.id}}" bindtap="onAdd">＋ 加入</view>
+    </view>
+    <view class="ca-more" wx:if="{{comm.loading}}">加载中…</view>
+    <view class="ca-more" wx:elif="{{!comm.hasMore}}">共 {{comm.total}} 个小区，已全部加载</view>
+  </view>
+  <view class="ca-empty" wx:if="{{!comm.list.length && !comm.loading}}">没有匹配的小区，换个关键词或试试定位</view>
+
+</view>

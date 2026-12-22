@@ -1,0 +1,12 @@
+{
+  "name": "coin",
+  "version": "1.0.0",
+  "description": "柚安觅·闲置置换 —— 柚币统一记账（reward / exchange / log / rank）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.1"
+  },
+  "overrides": {
+    "sax": "1.8.1"
+  }
+}

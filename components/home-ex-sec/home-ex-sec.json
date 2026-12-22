@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "gift-card": "/components/gift-card/gift-card"
+  }
+}

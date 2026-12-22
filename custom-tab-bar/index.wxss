@@ -1,0 +1,106 @@
+/* custom-tab-bar（原型 .tabbar / .tabitem / .tabpub / .badge-dot，px→rpx ×1.923）
+   组件作用域用字面量：自定义属性不穿透，同 styles/common.wxss 约定 */
+.tabbar {
+  display: flex;
+  align-items: stretch;
+  height: 115rpx;
+  /* 全面屏 home 指示条区域由页面内容让位，tab 栏自身撑出安全区（content-box） */
+  padding-bottom: calc(4rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 1rpx solid #E8EAED;
+}
+
+.tabitem {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  color: #9CA3AF;
+  font-size: 22rpx;
+}
+
+.tabitem.on {
+  color: #116E44;
+}
+
+.tabicon {
+  width: 44rpx;
+  height: 44rpx;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 44rpx 44rpx;
+}
+
+.tabicon-home { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMyIgaGVpZ2h0PSIyMyIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5QTk4OTAiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik00IDEwLjQgMTIgNGw4IDYuNFYxOWExLjIgMS4yIDAgMCAxLTEuMiAxLjJoLTMuNnYtNS42SDguOHY1LjZINS4yQTEuMiAxLjIgMCAwIDEgNCAxOXoiLz48L3N2Zz4="); }
+.tabitem.on .tabicon-home { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMyIgaGVpZ2h0PSIyMyIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTZFNDQiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik00IDEwLjQgMTIgNGw4IDYuNFYxOWExLjIgMS4yIDAgMCAxLTEuMiAxLjJoLTMuNnYtNS42SDguOHY1LjZINS4yQTEuMiAxLjIgMCAwIDEgNCAxOXoiLz48L3N2Zz4="); }
+
+.tabicon-neighbor { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMyIgaGVpZ2h0PSIyMyIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5QTk4OTAiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjguNiIgY3k9IjguNCIgcj0iMy4xIi8+PHBhdGggZD0iTTIuOCAyMGE1LjggNS44IDAgMCAxIDExLjYgMCIvPjxwYXRoIGQ9Ik0xNS42IDUuNmEyLjkgMi45IDAgMCAxIDAgNS42Ii8+PHBhdGggZD0iTTE3IDEyLjRhNC45IDQuOSAwIDAgMSA0LjIgNC45Ii8+PC9zdmc+"); }
+.tabitem.on .tabicon-neighbor { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMyIgaGVpZ2h0PSIyMyIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTZFNDQiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjguNiIgY3k9IjguNCIgcj0iMy4xIi8+PHBhdGggZD0iTTIuOCAyMGE1LjggNS44IDAgMCAxIDExLjYgMCIvPjxwYXRoIGQ9Ik0xNS42IDUuNmEyLjkgMi45IDAgMCAxIDAgNS42Ii8+PHBhdGggZD0iTTE3IDEyLjRhNC45IDQuOSAwIDAgMSA0LjIgNC45Ii8+PC9zdmc+"); }
+
+.tabicon-messages { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMyIgaGVpZ2h0PSIyMyIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5QTk4OTAiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxMS42YTguNCA4LjQgMCAwIDEtOC42IDguNCA5IDkgMCAwIDEtMy44LS45TDMuNCAyMWwxLjgtNWE4LjQgOC40IDAgMSAxIDE1LjgtNC40eiIvPjwvc3ZnPg=="); }
+.tabitem.on .tabicon-messages { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMyIgaGVpZ2h0PSIyMyIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTZFNDQiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxMS42YTguNCA4LjQgMCAwIDEtOC42IDguNCA5IDkgMCAwIDEtMy44LS45TDMuNCAyMWwxLjgtNWE4LjQgOC40IDAgMSAxIDE1LjgtNC40eiIvPjwvc3ZnPg=="); }
+
+.tabicon-profile { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMyIgaGVpZ2h0PSIyMyIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5QTk4OTAiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iOC4yIiByPSIzLjciLz48cGF0aCBkPSJNNC42IDIwLjJhNy40IDcuNCAwIDAgMSAxNC44IDAiLz48L3N2Zz4="); }
+.tabitem.on .tabicon-profile { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMyIgaGVpZ2h0PSIyMyIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTZFNDQiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iOC4yIiByPSIzLjciLz48cGF0aCBkPSJNNC42IDIwLjJhNy40IDcuNCAwIDAgMSAxNC44IDAiLz48L3N2Zz4="); }
+
+.tabtext {
+  font-size: 20rpx;
+  letter-spacing: 0.3px;
+}
+
+/* 中央凸起发起按钮：54px 圆形品牌绿底 + 白描边投影，上凸 22px */
+.tabitem-pub {
+  color: #1A1A1A;
+}
+
+.tabpub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 104rpx;
+  height: 104rpx;
+  margin-top: -42rpx;
+  border-radius: 50%;
+  background: #1FA45B;
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 27rpx rgba(31, 164, 91, 0.45), 0 0 0 10rpx #FFFFFF;
+}
+
+.tabpub-plus {
+  width: 48rpx;
+  height: 48rpx;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 48rpx 48rpx;
+}
+
+.tabpub-text {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+/* 消息未读角标（原型 .badge-dot，红底白字） */
+.badge-dot {
+  position: absolute;
+  top: 12rpx;
+  right: 42rpx;
+  z-index: 2;
+  min-width: 31rpx;
+  height: 31rpx;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+  border-radius: 15rpx;
+  background: #D9534F;
+  color: #FFFFFF;
+  font-size: 20rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

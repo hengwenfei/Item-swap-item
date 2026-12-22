@@ -1,0 +1,1 @@
+<view wx:if="{{text}}" class="st st-{{cls}} st-{{size}}">{{text}}</view>

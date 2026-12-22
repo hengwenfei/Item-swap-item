@@ -1,0 +1,71 @@
+@import "../../styles/common.wxss";
+
+.lg-host {
+  padding-top: 160rpx;
+}
+
+.lg-hd {
+  padding: 64rpx 40rpx 40rpx;
+  text-align: center;
+  background: #ffffff;
+}
+
+.lg-logo {
+  width: 120rpx;
+  height: 120rpx;
+  line-height: 120rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, #1FA45B, #1FA45B);
+  color: #ffffff;
+  font-size: 52rpx;
+  font-weight: 600;
+}
+
+.lg-title {
+  font-size: 36rpx;
+  color: #1A1A1A;
+  font-weight: 600;
+}
+
+.lg-sub {
+  font-size: 24rpx;
+  color: #6B7280;
+  margin-top: 12rpx;
+}
+
+.lg-form {
+  margin-top: 20rpx;
+  background: #ffffff;
+}
+
+.lg-code {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+  padding: 0 24rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  border-radius: 30rpx;
+  background: #EAF6EF;
+  color: #1FA45B;
+  font-size: 24rpx;
+}
+
+.lg-code-off {
+  background: #F3F4F6;
+  color: #9CA3AF;
+}
+
+.lg-check {
+  background: #ffffff;
+  padding-top: 8rpx;
+  padding-bottom: 8rpx;
+}
+
+.lg-note {
+  text-align: center;
+  font-size: 22rpx;
+  color: #6B7280;
+  padding: 32rpx 48rpx;
+  line-height: 34rpx;
+}

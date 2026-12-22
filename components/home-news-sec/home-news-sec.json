@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "news-row": "/components/news-row/news-row"
+  }
+}

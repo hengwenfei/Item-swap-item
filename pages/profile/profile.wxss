@@ -1,0 +1,483 @@
+/**
+ * 我的（原型 profile 2059-2117，px → rpx ×1.923）
+ * 色板：品牌绿 #1FA45B / 深绿 #116E44 / 浅绿 #EAF6EF / 文本 #1A1A1A /
+ *       弱文本 #6B7280 / 弱化 #9CA3AF / 线 #E8EAED / 软底 #F3F4F6
+ */
+@import "../../styles/common.wxss";
+
+/* 覆盖 common.wxss 的 .page：tab 页需让出自定义 tabBar（115rpx）+ 安全区 */
+.page {
+  padding-bottom: calc(139rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 浅绿头卡 ---------- */
+.pf-head {
+  background: #EAF6EF;
+  padding: 27rpx 38rpx 38rpx;
+  border-radius: 0 0 58rpx 58rpx;
+}
+
+.pf-head-row {
+  display: flex;
+  align-items: center;
+  gap: 27rpx;
+}
+
+.pf-head-main {
+  display: flex;
+  align-items: center;
+  gap: 27rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.pf-avatar {
+  width: 123rpx;
+  height: 123rpx;
+  line-height: 123rpx;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 54rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #1FA45B;
+  flex-shrink: 0;
+}
+
+/* 自定义头像：与首字占位同尺寸，圆形裁切 */
+.pf-avatar-img {
+  width: 123rpx;
+  height: 123rpx;
+  border-radius: 50%;
+  background: #F3F4F6;
+  flex-shrink: 0;
+}
+
+.pf-head-info {
+  min-width: 0;
+}
+
+.pf-name-row {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.pf-name {
+  font-size: 37rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.pf-role {
+  margin-right: 0;
+}
+
+.pf-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #116E44;
+}
+
+/* 头卡右侧：编辑资料 / 分享（原型右侧两行小链接结构） */
+.pf-head-links {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+}
+
+.pf-link {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+  padding: 2rpx 0;
+}
+
+.pf-link-arrow {
+  color: #9CA3AF;
+}
+
+/* 关注 / 粉丝数字加粗加深，与文案区分（参考图红框） */
+.pf-link-num {
+  margin: 0 6rpx;
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+  line-height: 1;
+}
+
+/* ---------- 认证卡 ---------- */
+.pf-verify-ok,
+.pf-verify-no {
+  display: flex;
+  align-items: center;
+  gap: 23rpx;
+  margin: 23rpx 31rpx 0;
+  padding: 23rpx 27rpx;
+}
+
+.pf-verify-ok {
+  /* 已认证：单行白卡「认证业主 ✓已认证 … 查看 ›」（参考图红框） */
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+}
+
+.pf-verify-no {
+  /* 设计稿：绿边 + 浅绿渐变 + 绿色投影；右侧「立即认证」绿底白字胶囊 */
+  border: 3rpx solid #BFE3CF;
+  background: linear-gradient(100deg, #EAF6EF, #FFFFFF);
+  box-shadow: 0 6rpx 23rpx rgba(31, 164, 91, 0.22);
+}
+
+.pf-verify-btn {
+  flex: none;
+  padding: 15rpx 27rpx;
+  border-radius: 16rpx;
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-size: 25rpx;
+  font-weight: 600;
+  box-shadow: 0 6rpx 19rpx rgba(31, 164, 91, 0.30);
+}
+
+/* 认证卡左侧：标题 + 绿色已认证标识 */
+.pf-verify-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.pf-verify-ok-txt {
+  margin-left: 0;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #1FA45B;
+}
+
+.pf-ico-g,
+.pf-ico-y {
+  width: 77rpx;
+  height: 77rpx;
+  border-radius: 23rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38rpx;
+  flex-shrink: 0;
+}
+
+.pf-ico-g {
+  background: #EAF6EF;
+}
+
+.pf-ico-y {
+  background: #EAF6EF;
+  border: 2rpx solid #BFE3CF;
+}
+
+.pf-verify-title {
+  font-size: 29rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+  margin-right: 12rpx;
+}
+
+.pf-verify-desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+  line-height: 1.55;
+}
+
+.pf-verify-more {
+  font-size: 24rpx;
+  color: #6B7280;
+  flex-shrink: 0;
+}
+
+/* ---------- 功能卡片（热心有礼 / 交易记录 / 分组菜单） ---------- */
+.pf-card,
+.pf-menu,
+.pf-verify-ok,
+.pf-verify-no,
+.pf-logout {
+  border-radius: 35rpx;
+}
+
+.pf-card {
+  margin: 23rpx 31rpx 0;
+  padding: 0;
+}
+
+.pf-card-h {
+  padding: 19rpx 31rpx 4rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+/* 柚币与统计三宫格 */
+.pf-stats {
+  display: flex;
+  gap: 15rpx;
+  padding: 0 31rpx 23rpx;
+}
+
+.pf-stat {
+  flex: 1;
+  min-width: 0;
+  padding: 19rpx 4rpx;
+  text-align: center;
+}
+
+.pf-stat-ico {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 50%;
+  background: #EAF6EF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* 三宫格图标：线框 SVG，圆形浅色底（参考图红框） */
+.pf-stat-img {
+  display: block;
+  width: 40rpx;
+  height: 40rpx;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* 柚币（橙描边圆 + 柚芽） */
+.pf-ic-coin {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23D19A0F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 11c.2-2.6 1.7-4 3.9-4.3.3 2.4-1.1 4.3-3.9 4.3z'/%3E%3Cpath d='M12 11.5 10.3 13'/%3E%3C/svg%3E");
+}
+
+/* 热心榜（柱状图 + 星） */
+.pf-ic-rank {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231FA45B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h16'/%3E%3Cpath d='M5.5 20v-6M12 20V8M18.5 20v-9'/%3E%3Cpath d='M12 2.6l.9 1.9 2.1.3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2.1-.3z'/%3E%3C/svg%3E");
+}
+
+/* 兑换好物（礼盒） */
+.pf-ic-gift {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231FA45B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10.5' width='16' height='9.5' rx='1'/%3E%3Cpath d='M4 7.5h16v3H4z'/%3E%3Cpath d='M12 7.5V20'/%3E%3Cpath d='M12 7.5c-1.2-3-5.6-3.4-5.6-1.3S12 7.5 12 7.5c1.2-3 5.6-3.4 5.6-1.3S12 7.5 12 7.5z'/%3E%3C/svg%3E");
+}
+
+.pf-ico-coin {
+  background: #FEF6DF;
+}
+
+.pf-stat-label {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 标签里的说明文字用常规字重，数字加粗放大 */
+.pf-stat-k {
+  font-weight: 400;
+  color: #4B5563;
+}
+
+.pf-stat-n {
+  margin: 0 5rpx;
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.pf-label-coin {
+  color: #1A1A1A;
+}
+
+.pf-label-coin .pf-stat-k {
+  color: #6B7280;
+}
+
+/* 柚币数量用暖金色，和金币图标呼应 */
+.pf-label-coin .pf-stat-n {
+  color: #D19A0F;
+}
+
+/* 订单三格 */
+.pf-orders {
+  display: flex;
+  gap: 15rpx;
+  padding: 0 31rpx 23rpx;
+}
+
+.pf-order {
+  flex: 1;
+  min-width: 0;
+  padding: 19rpx 4rpx;
+  text-align: center;
+}
+
+.pf-order-ico {
+  width: 69rpx;
+  height: 69rpx;
+  border-radius: 23rpx;
+  background: #EAF6EF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35rpx;
+  line-height: 1;
+}
+
+.pf-order-name {
+  margin-top: 12rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.pf-order-count {
+  margin-top: 4rpx;
+  font-size: 23rpx;
+  color: #6B7280;
+}
+
+/* 分组菜单：单行文本 + 右侧箭头（原型 14px 18px 行内边距） */
+.pf-menu {
+  margin: 23rpx 31rpx 0;
+  padding: 4rpx 0;
+}
+
+.pf-row {
+  display: flex;
+  align-items: center;
+  padding: 27rpx 35rpx;
+}
+
+.pf-row + .pf-row {
+  border-top: 2rpx solid #E8EAED;
+}
+
+.pf-row-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 29rpx;
+  color: #1A1A1A;
+}
+
+.pf-row-extra {
+  margin-right: 12rpx;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+/* 待处理申请：红色小标提示，替代原「N 条」灰字 */
+.pf-row-badge {
+  margin-right: 12rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  background: #FDECEC;
+  color: #E5484D;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.pf-row-arrow {
+  color: #9CA3AF;
+  font-size: 30rpx;
+  line-height: 1;
+}
+
+/* 交易记录行：左侧圆形图标 + 名称 + 右侧条数 */
+.pf-row-ico {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #F3F4F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-right: 21rpx;
+}
+
+/* 行内图标：线框 SVG，绿色（闲置）/ 灰色（暂未开放） */
+.pf-row-img {
+  display: block;
+  width: 38rpx;
+  height: 38rpx;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* 置换（双向箭头） */
+.pf-ic-swap {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231FA45B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.8 7.2A7 7 0 0 0 5.4 9.8M6.2 16.8A7 7 0 0 0 18.6 14.2'/%3E%3Cpath d='M18.2 4.6l-.4 2.6-2.6-.4M5.8 19.4l.4-2.6 2.6.4'/%3E%3C/svg%3E");
+}
+
+/* 找搭子（双人，灰色） */
+.pf-ic-dazi {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7.9' cy='7.7' r='2.7'/%3E%3Cpath d='M3.2 19.4a4.7 4.7 0 0 1 9.4 0'/%3E%3Ccircle cx='16.7' cy='9.2' r='2.4'/%3E%3Cpath d='M13.2 19.6a3.7 3.7 0 0 1 7.4 0'/%3E%3C/svg%3E");
+}
+
+.pf-row-ico-g {
+  background: #EAF6EF;
+}
+
+.pf-row-label-strong {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.pf-row-label-off {
+  color: #9CA3AF;
+}
+
+.pf-row-arrow-off {
+  color: #D1D5DB;
+}
+
+/* ---------- 调试面板 cell（保持原有紧凑样式） ---------- */
+.card .cell {
+  padding: 24rpx 0;
+}
+
+.card .cell:last-child {
+  border-bottom: none;
+}
+
+.badge {
+  min-width: 32rpx;
+  height: 32rpx;
+  border-radius: 16rpx;
+  background: #D9534F;
+  color: #FFFFFF;
+  font-size: 20rpx;
+  text-align: center;
+  line-height: 32rpx;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+  display: inline-block;
+}
+
+/* ---------- 退出登录 / 版本 ---------- */
+.pf-logout {
+  margin: 23rpx 31rpx 0;
+  padding: 23rpx;
+}
+
+.pf-ver {
+  text-align: center;
+  font-size: 20rpx;
+  color: #9CA3AF;
+  padding: 24rpx 0 48rpx;
+}

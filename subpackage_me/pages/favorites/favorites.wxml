@@ -1,0 +1,63 @@
+<view class="page">
+  <view class="page-pad">
+
+    <view class="segment mb-16">
+      <view
+        class="segment-item {{postType === item.value ? 'segment-item-active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="text"
+        data-type="{{item.value}}"
+        bindtap="onTab">{{item.text}}</view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading}}">加载中…</view>
+
+    <block wx:elif="{{list.length > 0}}">
+      <view class="fav-list">
+        <view class="card fav-card {{item.hidden ? 'fav-card-hidden' : ''}}" wx:for="{{list}}" wx:key="id" data-item="{{item}}" bindtap="onCardTap">
+          <!-- 管理：隐藏 / 删除 圆钮，catchtap 阻断卡片跳转；已隐藏时睁眼=点击恢复 -->
+          <view class="fav-ops">
+            <view class="fav-op" data-item="{{item}}" catchtap="onHide" aria-label="{{item.hidden ? '取消隐藏' : '隐藏收藏'}}">
+              <view class="fav-op-ic {{item.hidden ? 'fav-op-ic-eye-on' : 'fav-op-ic-eye-off'}}"></view>
+            </view>
+            <view class="fav-op" data-item="{{item}}" catchtap="onDelete" aria-label="取消收藏">
+              <view class="fav-op-ic fav-op-ic-trash"></view>
+            </view>
+          </view>
+
+          <view class="fav-head">
+            <text class="fav-title ellipsis">{{item.title}}</text>
+            <view class="fav-fav" data-item="{{item}}" catchtap="onFavorite">
+              <text class="fav-star">★</text>
+              <text class="fav-time">{{item.time_text}}</text>
+            </view>
+          </view>
+          <view class="fav-meta">
+            <text class="tag">{{item.type_text}}</text>
+            <text class="fav-desc ellipsis" wx:if="{{item.desc}}">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="fav-count">已展示全部 {{list.length}} 条收藏</view>
+      <view class="loading-more" wx:if="{{loadingMore}}">加载中…</view>
+      <view class="loading-more" wx:elif="{{!hasMore}}">没有更多了</view>
+    </block>
+
+    <block wx:else>
+      <empty-state
+        sticker="/assets/stickers/sticker-05.png"
+        text="还没有收藏"
+        sub="看到心仪的物件，点心形图标即可收藏"
+        btn-text="去逛逛"
+        bind:action="goIndex" />
+    </block>
+
+  </view>
+
+  <!-- 右下角发布：直接进入新版「卖 / 租 / 送」单页发布 -->
+  <view class="fav-fab" bindtap="goPublish">
+    <text class="fav-fab-plus">＋</text>
+    <text class="fav-fab-text">发布</text>
+  </view>
+</view>

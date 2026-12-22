@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "交易记录",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 100,
+  "usingComponents": {
+    "status-tag": "../../../components/status-tag/status-tag",
+    "empty-state": "../../../components/empty-state/empty-state",
+    "flow-bar": "../../../components/flow-bar/flow-bar"
+  }
+}

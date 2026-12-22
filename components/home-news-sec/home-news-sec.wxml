@@ -1,0 +1,50 @@
+<view class="hn-sec">
+  <!-- 分类标签：轻简文字 Tab（原型 homeNewsSec L1522-1530） -->
+  <view class="hn-chips-wrap">
+    <scroll-view class="hn-chips" scroll-x enhanced show-scrollbar="{{false}}">
+      <view
+        wx:for="{{cats}}"
+        wx:key="*this"
+        class="hn-chip {{active === item ? 'on' : ''}}"
+        data-cat="{{item}}"
+        catchtap="onChip"
+      >{{item}}</view>
+    </scroll-view>
+  </view>
+
+  <!-- 商家：一店一卡（左店名 + 右缩略图 + 营业状态） -->
+  <block wx:if="{{active === '商家'}}">
+    <view wx:if="{{mRows.length}}" class="hn-merchant-list">
+      <view class="hn-mcard" wx:for="{{mRows}}" wx:key="id" data-id="{{item.id}}" catchtap="onRow">
+        <view class="hn-mmain">
+          <view class="hn-mtitle">{{item.title}}</view>
+          <view class="hn-mmeta">商家发布 · {{item.time_text || '每日更新'}}</view>
+        </view>
+        <view class="hn-mside">
+          <view class="hn-mthumb" style="background: {{item.bg}}">
+            <image wx:if="{{item.thumb}}" class="hn-mimg" src="{{item.thumb}}" mode="aspectFit" />
+            <text wx:else class="hn-memoji">{{item.ic}}</text>
+          </view>
+          <text class="hn-mstatus {{item.open_cls}}">{{item.open_text}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="hn-empty-card">本小区暂无该分类资讯</view>
+  </block>
+
+  <!-- 物业 / 街道：同一白卡内分行 -->
+  <block wx:else>
+    <view wx:if="{{rows.length}}" class="hn-card">
+      <news-row
+        wx:for="{{rows}}"
+        wx:key="id"
+        item="{{item}}"
+        first="{{index === 0}}"
+        bind:tap="onRow"
+      />
+    </view>
+    <view wx:else class="hn-empty-card">本小区暂无该分类资讯</view>
+  </block>
+
+  <view wx:if="{{total}}" class="hn-foot">已展示全部 {{total}} 条 · 内容持续更新</view>
+</view>

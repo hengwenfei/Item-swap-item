@@ -1,0 +1,134 @@
+<!-- 首页（P3 主 Tab ①）：顶栏 / 轮播 / 管理台条 / sticky 三段（原型 home()） -->
+<view class="page">
+
+  <!-- 顶栏：小区切换 · 行内搜索（原型 topBar L1067-1075） -->
+  <view class="topbar">
+    <view class="tb-comm" bindtap="onComm">📍{{commName || '选择小区'}}<text class="tb-caret">▾</text></view>
+    <!-- 全局搜索：界面保留，搜索逻辑由 config.FEATURE.GLOBAL_SEARCH 控制（第一阶段关闭） -->
+    <view class="tb-search">
+      <text class="tb-ico"></text>
+      <input class="tb-input" value="{{homeKw}}" confirm-type="search"
+        placeholder="搜索动态 / 商家 / 资讯 / 闲置 / 找搭子…" placeholder-class="tb-ph"
+        bindinput="onHomeInput" bindconfirm="onHomeConfirm" />
+      <text wx:if="{{homeKw}}" class="tb-clear" catchtap="onHomeClear">✕</text>
+    </view>
+  </view>
+
+  <!-- 行内搜索结果（原型 homeSearchRender L1440-1445） -->
+  <view wx:if="{{searchShow}}" class="home-results">
+    <view class="hr-sum">
+      {{searching ? '搜索 “' + homeKw + '”…' : '搜索 “' + homeKw + '” · 共 ' + searchTotal + ' 条'}}
+    </view>
+    <block wx:for="{{searchGroups}}" wx:key="type" wx:for-item="g">
+      <view class="hr-group">{{g.type}} · {{g.count}}</view>
+      <view class="hr-card" wx:for="{{g.rows}}" wx:key="key"
+        data-kind="{{item.kind}}" data-id="{{item.id}}" bindtap="onSearchRow">
+        <view class="hr-t">{{item.title}}</view>
+        <view wx:if="{{item.sub}}" class="hr-s">{{item.sub}}</view>
+      </view>
+    </block>
+    <view wx:if="{{searchSearched && !searching && !searchTotal}}" class="hr-empty">
+      没有找到与「{{homeKw}}」相关的内容
+    </view>
+  </view>
+
+  <block wx:else>
+
+  <!-- 轮播位 -->
+  <home-banner banners="{{banners}}" bind:tap="onBanner" />
+
+  <!-- 平台管理台入口（仅 property_admin / super_admin 可见） -->
+  <view class="mgmt" wx:if="{{isAdmin}}" bindtap="goManage">
+    <text class="mgmt-ico">🛡️</text>
+    <view class="mgmt-txt">
+      <view class="mgmt-t">平台管理台 · 内容审核</view>
+      <view class="mgmt-d">待审核内容 · 你可执行审核 / 置顶 / 删除</view>
+    </view>
+    <text class="mgmt-arrow">›</text>
+  </view>
+
+  <!-- 三段切换条（吸顶）：文字 Tab + 选中绿短横线 -->
+  <view class="segbar">
+    <view
+      wx:for="{{segs}}"
+      wx:key="key"
+      class="segitem {{seg === item.key ? 'on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onSeg"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 段一：社区资讯 -->
+  <home-news-sec
+    wx:if="{{seg === 'news'}}"
+    active="{{newsCat}}"
+    rows="{{newsRows}}"
+    total="{{newsTotal}}"
+    bind:catchip="onNewsCat"
+    bind:itemtap="goNewsDetail"
+  />
+
+  <!-- 段三：社区活动（大图卡 + 标题 + 官方举办 + 日期） -->
+  <view wx:elif="{{seg === 'act'}}" class="act-sec">
+    <view
+      wx:for="{{actRows}}"
+      wx:key="id"
+      class="ev-card"
+      data-id="{{item.id}}"
+      bindtap="goActDetail"
+    >
+      <view class="ev-cover" style="background: {{item.bg}}">
+        <image wx:if="{{item.cover}}" class="ev-img" src="{{item.cover}}" mode="aspectFill" lazy-load />
+        <text wx:else class="ev-emoji">{{item.emoji}}</text>
+      </view>
+      <view class="ev-body">
+        <view class="ev-title">{{item.title}}</view>
+        <view class="ev-meta">
+          <text class="ev-tag">柚安觅官方举办</text>
+          <text class="ev-date">{{item.date_text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <empty-state
+      wx:if="{{actLoaded && !actRows.length}}"
+      sticker="/assets/stickers/sticker-04.png"
+      text="本小区暂无社区活动"
+      sub="活动由柚安觅官方举办，敬请期待"
+    />
+    <view wx:elif="{{actRows.length}}" class="act-foot">已展示全部 {{actRows.length}} 场活动 · 内容持续更新</view>
+  </view>
+
+  <!-- 段二：小区新鲜事 -->
+  <home-feed-sec
+    wx:else
+    active="{{feedCat}}"
+    feeds="{{feeds}}"
+    cats="{{feedCats}}"
+    bind:catchip="onFeedCat"
+    bind:itemtap="goFeedDetail"
+  />
+
+  <!-- 动态分页状态（上滑触底自动加载下一页） -->
+  <view wx:if="{{seg === 'feed' && feeds.length}}" class="feed-more">
+    {{feedLoading ? '正在加载…' : (feedHasMore ? '上滑加载更多' : '已展示全部 ' + feeds.length + ' 条动态')}}
+  </view>
+
+  </block>
+
+  <view class="page-safe"></view>
+</view>
+
+<!-- 新手引导浮层（guide=1 进入触发） -->
+<guide-layer visible="{{guideOn}}" bind:finish="onGuideFinish" />
+
+<!-- 切换小区半屏弹层（原型 openCommSheet） -->
+<comm-sheet
+  show="{{commSheetShow}}"
+  list="{{commSheetList}}"
+  max="{{commMax}}"
+  bind:close="onCommClose"
+  bind:select="onCommSelect"
+  bind:add="onCommAdd"
+/>
+

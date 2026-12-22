@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "发布求物",
+  "usingComponents": {
+    "safety-banner": "../../components/safety-banner/safety-banner",
+    "image-uploader": "../../components/image-uploader/image-uploader"
+  }
+}

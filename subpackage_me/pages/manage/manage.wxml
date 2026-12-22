@@ -1,0 +1,70 @@
+<!-- 内容管理台：小区视野内已上架内容 —— 置顶 / 下架 / 删除（admin） -->
+<view class="page">
+
+  <block wx:if="{{!isAdmin && !force}}">
+    <view class="safety-bar mg-bar">仅物业管理员可进入内容管理台</view>
+    <view class="page-pad">
+      <view class="btn btn-plain btn-block mg-force" bindtap="onForce">以管理员身份继续（模拟模式自测）</view>
+      <view class="mg-tip">开发自测时可临时以管理员身份查看队列，正式环境仅物业管理员账号可执行管理动作。</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="safety-bar mg-bar">
+      {{isSuper ? '你可审核全平台内容，并执行置顶 / 下架 / 删除。' : '你负责本小区的内容维护，可执行置顶 / 下架（删除仅平台管理员可操作）。'}}
+    </view>
+
+    <view class="mg-top">
+      <view class="segment">
+        <view class="segment-item {{kind === 'goods' ? 'segment-item-active' : ''}}" data-kind="goods" bindtap="onKind">闲置帖</view>
+        <view class="segment-item {{kind === 'want' ? 'segment-item-active' : ''}}" data-kind="want" bindtap="onKind">求物帖</view>
+      </view>
+      <view class="row-between mg-count-row">
+        <view class="mg-sec-title">在架内容（{{total}}）</view>
+        <view class="mg-audit" bindtap="goAudit">去审核待复核内容 ›</view>
+      </view>
+    </view>
+
+    <view class="page-pad mg-list">
+
+      <view wx:if="{{loading}}" class="mg-state">加载中…</view>
+
+      <block wx:else>
+        <view class="card mg-card" wx:for="{{list}}" wx:key="id">
+
+          <view class="mg-head">
+            <text class="mg-emoji">{{kind === 'goods' ? '📦' : '🎯'}}</text>
+            <view class="mg-main">
+              <view class="mg-title ellipsis-2">
+                <text wx:if="{{item.is_top}}" class="mg-toptag">📌 置顶</text>
+                <text>{{item.title}}</text>
+              </view>
+              <view class="mg-meta">{{item.nickName}} · {{item.time_text}} · {{item.type_text || item.category}}</view>
+            </view>
+            <status-tag type="{{item.status_tag}}" text="{{item.status_text}}" size="sm" />
+          </view>
+
+          <view class="mg-tags" wx:if="{{item.category || item.summary}}">
+            <text class="tag" wx:if="{{item.category}}">{{item.category}}</text>
+            <text class="mg-sum ellipsis" wx:if="{{item.summary}}">{{item.summary}}</text>
+          </view>
+
+          <view class="mg-ops">
+            <view class="mg-btn mg-btn-main" data-index="{{index}}" bindtap="onTop">{{item.is_top ? '取消置顶' : '置顶'}}</view>
+            <view class="mg-btn mg-btn-line2" data-index="{{index}}" bindtap="onOffline">下架</view>
+            <view wx:if="{{isSuper}}" class="mg-btn mg-btn-danger" data-index="{{index}}" bindtap="onRemove">删除</view>
+          </view>
+
+        </view>
+
+        <view wx:if="{{loadingMore}}" class="loading-more">加载中…</view>
+        <view wx:elif="{{list.length && !hasMore}}" class="loading-more">没有更多了</view>
+        <view wx:elif="{{list.length && hasMore}}" class="loading-more">上拉加载更多</view>
+
+        <empty-state wx:if="{{!list.length}}" icon="管" text="当前视野内暂无在架内容" />
+      </block>
+
+    </view>
+  </block>
+
+</view>

@@ -1,0 +1,8 @@
+<view class="es">
+  <image wx:if="{{sticker}}" class="es-sticker" src="{{sticker}}" mode="aspectFit" />
+  <view wx:else class="es-icon">{{icon}}</view>
+  <view class="es-text">{{text}}</view>
+  <view wx:if="{{sub}}" class="es-sub">{{sub}}</view>
+  <slot></slot>
+  <view wx:if="{{btnText}}" class="es-btn" bindtap="onAction">{{btnText}}</view>
+</view>

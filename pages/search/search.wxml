@@ -1,0 +1,68 @@
+<!-- 全局搜索（原型 globalSearch / searchResultsHTML）：按类型分组，组内白卡「标题 + 副文」 -->
+<view class="page">
+
+  <!-- 搜索栏：白底灰描边胶囊（与首页顶栏同款） -->
+  <view class="sbar">
+    <view class="sbox">
+      <text class="sico"></text>
+      <input
+        class="sinput"
+        value="{{kw}}"
+        focus="{{focus}}"
+        placeholder="搜索动态 / 商家 / 资讯 / 闲置 / 找搭子…"
+        placeholder-class="sph"
+        confirm-type="search"
+        bindinput="onInput"
+        bindconfirm="onConfirm"
+      />
+      <text wx:if="{{kw}}" class="sclear" bindtap="onClearKw">✕</text>
+    </view>
+    <text class="scancel" bindtap="onCancel">取消</text>
+  </view>
+
+  <!-- 未搜索：历史 / 提示 -->
+  <block wx:if="{{!searched}}">
+    <view class="shistory" wx:if="{{history.length}}">
+      <view class="sh-head">
+        <text>搜索历史</text>
+        <text class="sh-clear" bindtap="onClearHistory">清空</text>
+      </view>
+      <view class="sh-chips">
+        <text
+          wx:for="{{history}}"
+          wx:key="*this"
+          class="sh-chip"
+          data-kw="{{item}}"
+          bindtap="onHistoryTap"
+        >{{item}}</text>
+      </view>
+    </view>
+    <view class="stip" wx:else>输入关键词，搜索动态 / 商家 / 社区资讯 / 闲置 / 找搭子</view>
+  </block>
+
+  <!-- 搜索结果：按类型分组 -->
+  <block wx:else>
+    <view class="s-count">搜索 “{{kw}}” · 共 {{total}} 条</view>
+
+    <block wx:if="{{groups.length}}">
+      <view wx:for="{{groups}}" wx:key="type" class="gsec">
+        <view class="gsec-h">{{item.type}} · {{item.count}}</view>
+        <view
+          wx:for="{{item.rows}}"
+          wx:for-item="row"
+          wx:key="key"
+          class="gcard"
+          data-id="{{row.id}}"
+          data-kind="{{row.kind}}"
+          bindtap="onRowTap"
+        >
+          <view class="gcard-t">{{row.title}}</view>
+          <view wx:if="{{row.sub}}" class="gcard-s">{{row.sub}}</view>
+        </view>
+      </view>
+    </block>
+    <view wx:elif="{{loading}}" class="stip">正在搜索…</view>
+    <view wx:else class="stip">没有找到与「{{kw}}」相关的内容</view>
+  </block>
+
+</view>

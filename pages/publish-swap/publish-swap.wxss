@@ -1,0 +1,45 @@
+/**
+ * 发闲置单页：表单分区 + 固定底栏
+ * 原型 publishSwap L2554-2589（px → rpx ×1.923），品牌绿实心白字。
+ */
+
+.ps {
+  min-height: 100vh;
+  background: #FFFFFF;
+  padding: 0 0 220rpx;
+}
+
+.ps-body {
+  padding: 0 35rpx;
+}
+
+/* 固定底栏：全宽绿实心按钮 + 安全区避让 */
+.ps-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 19rpx 35rpx calc(23rpx + constant(safe-area-inset-bottom));
+  padding: 19rpx 35rpx calc(23rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 2rpx solid #E8EAED;
+}
+
+.ps-submit {
+  width: 100%;
+  height: auto;
+  padding: 25rpx 0;
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.4;
+  border-radius: 23rpx;
+  border: none;
+  box-shadow: 0 6rpx 20rpx rgba(31, 164, 91, 0.30);
+}
+
+.ps-submit::after {
+  border: none;
+}

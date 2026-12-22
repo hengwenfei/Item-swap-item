@@ -1,0 +1,9 @@
+/**
+ * 热心邻居榜页样式（榜单本体在 home-hot-sec 组件内）
+ */
+@import "../../../styles/common.wxss";
+
+.page {
+  background: #FFFFFF;
+  padding-bottom: 30rpx;
+}

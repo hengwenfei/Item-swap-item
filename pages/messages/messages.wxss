@@ -1,0 +1,258 @@
+@import "../../styles/common.wxss";
+
+/* ================= 消息中心（原型 index.html messages 1984-2026） ================= */
+
+/* 覆盖 common.wxss 的 .page：tab 页需让出自定义 tabBar（115rpx）+ 安全区 */
+.page {
+  padding-bottom: calc(139rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 顶部标题区 ---------- */
+.ms-head {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: var(--bg);
+  margin: 0 -24rpx 20rpx;
+  padding: 15rpx 31rpx 23rpx;
+  border-bottom: 2rpx solid var(--line);
+}
+
+.ms-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4rpx;
+}
+
+.ms-title {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  color: var(--tx);
+}
+
+.ms-readall {
+  margin-left: auto;
+  font-size: var(--fs-note);
+  font-weight: 600;
+  color: #116E44;
+  padding: 6rpx 2rpx;
+}
+
+.ms-stat {
+  font-size: var(--fs-note);
+  color: var(--tx2);
+}
+
+/* 搜索胶囊 */
+.ms-search {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  background: var(--bg);
+  border: 2rpx solid var(--line);
+  border-radius: 999px;
+  padding: 0 23rpx;
+  margin-top: 15rpx;
+  margin-bottom: 19rpx;
+  height: 78rpx;
+  box-sizing: border-box;
+}
+
+.ms-search-ico {
+  width: 30rpx;
+  height: 30rpx;
+  flex-shrink: 0;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5Q0EzQUYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48Y2lyY2xlIGN4PSIxMSIgY3k9IjExIiByPSI3Ii8+PHBhdGggZD0ibTIwIDIwLTMuNS0zLjUiLz48L3N2Zz4=") no-repeat center / 30rpx 30rpx;
+}
+
+.ms-input {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-aux);
+  color: var(--tx);
+  height: 40rpx;
+  line-height: 40rpx;
+}
+
+.ms-ph {
+  color: var(--tx3);
+}
+
+.ms-search-clear {
+  font-size: var(--fs-aux);
+  color: var(--tx3);
+  padding: 0 4rpx;
+  flex-shrink: 0;
+}
+
+/* 分类 chips：横滑区 */
+.ms-chips {
+  white-space: nowrap;
+  margin-bottom: 15rpx;
+}
+
+.ms-chip-row {
+  display: inline-flex;
+  gap: 15rpx;
+}
+
+.ms-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: var(--fs-aux);
+  padding: 12rpx 27rpx;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* 全部 / 仅未读 */
+.ms-filters {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  padding-bottom: 2rpx;
+}
+
+/* ---------- 会话列表（原型 row：整行白卡） ---------- */
+.ms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.ms-item {
+  display: flex;
+  align-items: center;
+  gap: 23rpx;
+  padding: 23rpx 27rpx;
+  background: var(--bg);
+  border: 2rpx solid var(--line);
+  border-radius: 35rpx;
+  box-sizing: border-box;
+}
+
+.ms-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ms-avatar {
+  width: 85rpx;
+  height: 85rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35rpx;
+  font-weight: 700;
+  color: var(--tx);
+  background: var(--blk-y);
+  border: 2rpx solid var(--line);
+}
+
+.ms-badge {
+  position: absolute;
+  top: -6rpx;
+  right: -6rpx;
+  min-width: 31rpx;
+  height: 31rpx;
+  border-radius: 16rpx;
+  background: var(--red);
+  color: #FFFFFF;
+  font-size: var(--fs-mini);
+  font-weight: 700;
+  text-align: center;
+  line-height: 31rpx;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+}
+
+.ms-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ms-line1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ms-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  min-width: 0;
+}
+
+.ms-name {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: var(--tx);
+  max-width: 380rpx;
+}
+
+.ms-name-unread {
+  font-weight: 800;
+}
+
+.ms-flag {
+  font-size: var(--fs-tag);
+  flex-shrink: 0;
+}
+
+.ms-time {
+  font-size: 22rpx;
+  color: var(--tx3);
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+.ms-line2 {
+  margin-top: 8rpx;
+  min-width: 0;
+}
+
+.ms-last {
+  font-size: var(--fs-aux);
+  color: var(--tx2);
+  display: block;
+}
+
+.ms-last-blocked {
+  color: var(--tx3);
+}
+
+.ms-last-unread {
+  color: var(--tx);
+}
+
+/* 分类标签（原型 .tag-n：灰底圆角） */
+.ms-cat {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  color: var(--tx2);
+  background: var(--bg2);
+  border-radius: 15rpx;
+  padding: 6rpx 17rpx;
+  line-height: 1.4;
+}
+
+.ms-menu {
+  flex-shrink: 0;
+  color: var(--tx3);
+  font-size: 33rpx;
+  padding: 0 2rpx 0 4rpx;
+  line-height: 1;
+}
+
+/* 空态：原型仅居中灰字 */
+.ms-empty {
+  text-align: center;
+  color: var(--tx3);
+  font-size: 25rpx;
+  padding: 58rpx 0;
+}

@@ -1,0 +1,24 @@
+<view class="page page-pad">
+
+  <!-- 品牌卡（原型 about L2377-2391）：柚子 logo + 手写 you & me + 绿色口号（SVG 走 CSS 背景） -->
+  <view class="card ab-hero">
+    <view class="ab-logo"></view>
+    <view class="ab-name">柚安觅 <text class="ab-en">you & me</text></view>
+    <view class="ab-slogan">住同小区，上柚安觅</view>
+  </view>
+
+  <!-- 品牌介绍 -->
+  <view class="card">
+    <view class="ab-sec">品牌介绍</view>
+    <view class="ab-text" wx:if="{{auditMode}}">柚安觅（you & me）是一个面向城市社区的生活服务小程序。我们主张「远亲不如近邻」：小区新鲜事让资讯不再错过，闲置置换让旧物继续被需要，求物互助让邻里更有温度，周边信息让生活更方便。平台坚持低碳公益，每一次交换、每一次互助，都会化作一枚柚币，回馈给认真生活的你。</view>
+    <view class="ab-text" wx:else>柚安觅（you & me）是一个面向城市社区的生活服务小程序。我们主张「远亲不如近邻」：小区新鲜事让资讯不再错过，闲置置换让旧物继续被需要，找搭子让独处变陪伴，周边信息让生活更方便。平台坚持低碳公益，每一天的登录都会攒下一枚柚币，兑换社区好物，回馈认真生活的你。</view>
+    <view class="ab-tags">
+      <text class="tag tag-primary">温暖温馨</text>
+      <text class="tag ab-tag-y">低碳公益</text>
+      <text class="tag tag-warn">邻里亲切</text>
+    </view>
+  </view>
+
+  <view class="ab-ver">版本 {{version}} · 用户协议 · 隐私政策</view>
+
+</view>

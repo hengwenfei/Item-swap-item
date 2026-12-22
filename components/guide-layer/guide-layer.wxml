@@ -1,0 +1,20 @@
+<!-- 新手引导浮层：mask + 底部教练卡（N/3 + 跳过 + 下一步/开始体验） -->
+<block wx:if="{{visible}}">
+  <view class="gl-mask" bindtap="onNext"></view>
+  <view class="gl-box">
+    <view class="gl-main">
+      <view class="gl-ic">{{items[step].ic}}</view>
+      <view class="gl-body">
+        <view class="gl-title">{{items[step].t}}</view>
+        <view class="gl-desc">{{items[step].d}}</view>
+      </view>
+    </view>
+    <view class="gl-foot">
+      <view class="gl-count">{{step + 1}}/{{items.length}}</view>
+      <view class="gl-ops">
+        <view class="gl-btn gl-btn-skip" bindtap="onSkip">跳过</view>
+        <view class="gl-btn gl-btn-next" bindtap="onNext">{{step === items.length - 1 ? '开始体验' : '下一步'}}</view>
+      </view>
+    </view>
+  </view>
+</block>

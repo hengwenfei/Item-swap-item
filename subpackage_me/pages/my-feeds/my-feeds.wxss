@@ -1,0 +1,31 @@
+@import "../../../styles/common.wxss";
+
+/* 汇总行 */
+.mf-sum {
+  padding: 20rpx 31rpx 4rpx;
+  font-size: 23rpx;
+  color: #9CA3AF;
+}
+
+/* 双列瀑布：列宽与首页动态段一致（calc(50% - 12rpx) / gap 23rpx） */
+.mf-cols {
+  display: flex;
+  gap: 23rpx;
+  align-items: flex-start;
+  padding: 8rpx 31rpx 0;
+}
+
+.mf-col {
+  display: flex;
+  flex-direction: column;
+  gap: 23rpx;
+  width: calc(50% - 12rpx);
+}
+
+.mf-foot {
+  padding: 24rpx 0 8rpx;
+  text-align: center;
+  font-size: 23rpx;
+  color: #9CA3AF;
+}
+

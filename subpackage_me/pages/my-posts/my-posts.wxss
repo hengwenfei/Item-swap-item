@@ -1,0 +1,45 @@
+@import "../../../styles/common.wxss";
+
+/* 卡片容器：goods-card / want-card 自带白底圆角与 #E8EAED 描边，
+   页面只承载驳回提示与生命周期操作条，不再叠加第二层边框。 */
+.post-item {
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.mp-sum {
+  margin: -4rpx 0 18rpx;
+  font-size: 23rpx;
+  color: #9CA3AF;
+}
+
+.post-item-ops {
+  margin-bottom: 23rpx;
+}
+
+/* 驳回原因提示 */
+.reject-tip {
+  margin: 0 24rpx;
+  padding: 14rpx 20rpx;
+  background: #fdecec;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  line-height: 32rpx;
+  color: #D9534F;
+}
+
+/* 操作条：右对齐、可换行 */
+.post-ops {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  border-top: 2rpx solid #F3F4F6;
+  padding: 4rpx 24rpx 24rpx;
+}
+
+.op {
+  margin-left: 16rpx;
+  margin-top: 20rpx;
+  flex-shrink: 0;
+}

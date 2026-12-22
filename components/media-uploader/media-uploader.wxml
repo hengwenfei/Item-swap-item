@@ -1,0 +1,27 @@
+<view class="mu">
+  <view class="mu-grid">
+    <view wx:for="{{list}}" wx:key="url" class="mu-cell">
+      <image
+        wx:if="{{item.poster || item.type !== 'video'}}"
+        class="mu-img"
+        src="{{item.poster || item.url}}"
+        mode="aspectFill"
+        data-index="{{index}}"
+        bindtap="onPreview"
+      />
+      <view wx:else class="mu-video" data-index="{{index}}" bindtap="onPreview">
+        <text class="mu-video-ic">🎬</text>
+      </view>
+
+      <view wx:if="{{item.type === 'video'}}" class="mu-badge">▶ 视频</view>
+      <view wx:if="{{index === 0}}" class="mu-cover">封面</view>
+      <view wx:if="{{!disabled}}" class="mu-del" data-index="{{index}}" catchtap="onRemove">×</view>
+    </view>
+
+    <view wx:if="{{!disabled && list.length < max}}" class="mu-cell mu-add" bindtap="onAdd">
+      <view class="mu-plus">+</view>
+      <view class="mu-count">{{list.length}}/{{max}}</view>
+    </view>
+  </view>
+  <view wx:if="{{tip}}" class="mu-tip">{{tip}}</view>
+</view>

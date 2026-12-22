@@ -1,0 +1,12 @@
+{
+  "name": "invite",
+  "version": "1.0.0",
+  "description": "柚安觅·闲置置换 —— 邀请裂变（专属码 / 分享归因 / 邀请注册结算）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.1"
+  },
+  "overrides": {
+    "sax": "1.8.1"
+  }
+}

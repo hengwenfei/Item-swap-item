@@ -1,0 +1,82 @@
+<!-- 邻居主页：紧凑三行信息卡 + TA 的动态（横排/全部）+ TA 的交易 -->
+<view class="page">
+  <block wx:if="{{u}}">
+
+    <view class="uh-card">
+      <view class="uh-top">
+        <image wx:if="{{u.avatar}}" class="uh-av" src="{{u.avatar}}" />
+        <view wx:else class="uh-av uh-av-t"><text>{{nickShort}}</text></view>
+
+        <view class="uh-id">
+          <view class="uh-name-row">
+            <text class="uh-name">{{u.nickName}}</text>
+            <text wx:if="{{authLabel}}" class="tag {{authCls}} uh-auth">{{authLabel}}</text>
+          </view>
+        </view>
+
+        <view wx:if="{{!isSelf}}" class="uh-btns">
+          <view class="uh-btn-f {{followed ? 'on' : ''}}" bindtap="onFollow">{{followed ? '✓' : '＋'}}</view>
+          <view class="uh-btn-g" bindtap="onGreet">💬</view>
+        </view>
+      </view>
+
+      <view class="uh-meta">📍 {{commName || '本小区'}} · 动态 {{feedCount}} · 柚币 {{coins}}</view>
+
+      <view class="uh-tags" wx:if="{{tags.length}}">
+        <text class="tag tag-primary uh-tag" wx:for="{{tags}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- TA 的动态 -->
+    <view class="uh-sec-head">
+      <text class="uh-sec">TA 的动态</text>
+      <text wx:if="{{feeds.length}}" class="uh-sec-more" bindtap="toggleAll">{{showAll ? '收起' : '全部 ' + feeds.length + ' 条 ›'}}</text>
+    </view>
+
+    <block wx:if="{{feeds.length}}">
+      <!-- 横排方块（默认前 3 条） -->
+      <scroll-view wx:if="{{!showAll}}" class="uh-hscroll" scroll-x="{{true}}" enable-flex="{{true}}" show-scrollbar="{{false}}">
+        <view class="uh-hitem" wx:for="{{feedCol}}" wx:key="id" data-id="{{item.id}}" bindtap="onFeedTap">
+          <view class="uh-thumb" style="background: {{item.bg}}">
+            <image wx:if="{{item.cover}}" class="uh-thumb-img" src="{{item.cover}}" mode="aspectFill" />
+            <text wx:else class="uh-thumb-ph">{{item.emoji}}</text>
+          </view>
+          <view class="uh-hitem-t">{{item.title}}</view>
+        </view>
+      </scroll-view>
+
+      <!-- 全部：双列网格 -->
+      <view wx:else class="uh-grid">
+        <view class="uh-gitem" wx:for="{{feeds}}" wx:key="id" data-id="{{item.id}}" bindtap="onFeedTap">
+          <view class="uh-thumb uh-thumb-tall" style="background: {{item.bg}}">
+            <image wx:if="{{item.cover}}" class="uh-thumb-img" src="{{item.cover}}" mode="aspectFill" />
+            <text wx:else class="uh-thumb-ph">{{item.emoji}}</text>
+          </view>
+          <view class="uh-gitem-t">{{item.title}}</view>
+          <view class="uh-gitem-m">❤️ {{item.likeText}} · {{item.time_text}}</view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="uh-empty">TA 最近很安静，先去打个招呼吧 👋</view>
+
+    <!-- TA 的交易 -->
+    <view class="uh-sec uh-sec-trade">TA 的交易</view>
+    <view wx:if="{{goods.length}}" class="uh-trades">
+      <view class="uh-trade" wx:for="{{goods}}" wx:key="id" data-id="{{item.id}}" bindtap="onGoodsTap">
+        <view class="uh-trade-img" style="background: {{item.bg}}">
+          <image wx:if="{{item.cover}}" class="uh-trade-cover" src="{{item.cover}}" mode="aspectFill" />
+          <text wx:else class="uh-trade-ph">{{item.coverText}}</text>
+          <view class="uh-trade-mode {{item.modeCls}}">{{item.mode}}</view>
+        </view>
+        <view class="uh-trade-body">
+          <view class="uh-trade-t">{{item.title}}</view>
+          <view class="uh-trade-p">{{item.priceText}}</view>
+          <view class="uh-trade-m">{{item.time_text}} · {{commName || '本小区'}}</view>
+        </view>
+        <text class="uh-trade-arrow">›</text>
+      </view>
+    </view>
+    <view wx:else class="uh-empty">TA 暂时没有在挂的闲置～</view>
+
+  </block>
+</view>

@@ -1,0 +1,12 @@
+{
+  "name": "admin",
+  "version": "1.0.0",
+  "description": "柚安觅·闲置置换 —— 管理后台（配置 / 管控 / 用户列表 / 首个管理员播种）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.1"
+  },
+  "overrides": {
+    "sax": "1.8.1"
+  }
+}

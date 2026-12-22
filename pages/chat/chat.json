@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "协商",
+  "disableScroll": true,
+  "usingComponents": {
+    "status-tag": "../../components/status-tag/status-tag",
+    "empty-state": "../../components/empty-state/empty-state",
+    "safety-banner": "../../components/safety-banner/safety-banner"
+  }
+}

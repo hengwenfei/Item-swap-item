@@ -1,0 +1,394 @@
+@import "../../styles/common.wxss";
+
+/* 注册页：对齐原型 register 视图（白底 + 品牌绿主按钮） */
+.reg {
+  padding: 0 46rpx 58rpx;
+  box-sizing: border-box;
+}
+
+/* step2 完成按钮改固定悬浮后，正文末尾要留出按钮高度的空档，
+   否则「共 N 个小区」与实名提示会被按钮盖住 */
+.reg-fixed-btn {
+  padding-bottom: 250rpx;
+}
+
+/* ---- 进度条 ---- */
+.reg-bar {
+  display: flex;
+  gap: 12rpx;
+  padding: 15rpx 0 0;
+}
+
+.reg-bar-seg {
+  flex: 1;
+  height: 8rpx;
+  border-radius: 8rpx;
+  background: #E8EAED;
+}
+
+.reg-bar-on {
+  background: #1FA45B;
+}
+
+/* ---- step0 ---- */
+.reg-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 50rpx 0 46rpx;
+}
+
+/* 登录页品牌形象：小柚子「开怀大笑」表情（assets/stickers/logo-laugh.png） */
+.reg-logo {
+  width: 200rpx;
+  height: 200rpx;
+}
+
+.reg-title {
+  text-align: center;
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.reg-slogan {
+  text-align: center;
+  font-size: 25rpx;
+  color: #6B7280;
+  margin: 19rpx 0 58rpx;
+}
+
+/* 三个注册按钮都带 .btn 基类，而基类锁死了 height:80rpx / line-height:80rpx /
+   border:2rpx，box-sizing:border-box 下与这里的 padding:25rpx 0 相冲：
+   内容区只剩 26rpx 却套 80rpx 行高，文字溢出按钮盒与上下元素粘连。
+   统一解除这三项，改由 padding 撑高（原型 index.html register 按钮同结构）。 */
+.reg-btn-wx,
+.reg-btn-p,
+.reg-btn-g {
+  height: auto;
+  line-height: 1.4;
+  border: none;
+}
+
+.reg-btn-wx {
+  width: 100%;
+  /* button 自带 margin-left/right:auto 与 padding-left/right:14px，不清掉会比原型宽出一圈 */
+  margin: 58rpx 0 0;
+  padding: 25rpx 0;
+  border-radius: 23rpx;
+  /* 原型「微信一键登录」：点缀黄底 + 深色字 */
+  background: #F9CF4B;
+  color: #3D2600;
+  font-size: 31rpx;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 6rpx 20rpx rgba(249, 207, 75, 0.40);
+}
+
+/* 手机号快捷登录：品牌绿实心按钮，替换原微信登录黄色按钮 */
+.reg-btn-phone {
+  background: #1FA45B;
+  color: #FFFFFF;
+  box-shadow: 0 6rpx 20rpx rgba(31, 164, 91, 0.30);
+}
+
+.reg-login-tip {
+  margin-top: 19rpx;
+  text-align: center;
+  font-size: 23rpx;
+  color: #9CA3AF;
+}
+
+/* 原生 input 只有垂直 padding、没有显式高度时，文字盒会塌陷被上下裁切（只显示中间一条）。
+   改由 height/line-height 等值撑高、padding 只留水平。
+   描边对齐原型 .inp（需求文档/index.html 的 border:1px solid var(--line)）：
+   没有它，手机号框与邀请码框同为 #F3F4F6 灰底会糊成一整块、分割不明显。 */
+.reg-inp {
+  width: 100%;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0 27rpx;
+  border: 2rpx solid #E8EAED;
+  border-radius: 27rpx;
+  background: #F3F4F6;
+  font-size: 27rpx;
+  color: #1A1A1A;
+  box-sizing: border-box;
+}
+
+.reg-guide {
+  margin-top: 27rpx;
+  padding: 21rpx 27rpx;
+  border-radius: 27rpx;
+  background: #EAF6EF;
+  font-size: 24rpx;
+  line-height: 1.65;
+  color: #6B7280;
+}
+
+.reg-link {
+  color: #116E44;
+}
+
+/* 协议勾选行（审核合规）：勾选框默认不选中，用户主动点选后才可登录 */
+.reg-agree {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 27rpx;
+}
+
+.reg-agree-box {
+  flex-shrink: 0;
+  width: 34rpx;
+  height: 34rpx;
+  line-height: 34rpx;
+  margin-right: 12rpx;
+  border: 2rpx solid #9CA3AF;
+  border-radius: 8rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #FFFFFF;
+}
+
+.reg-agree-box-on {
+  background: #116E44;
+  border-color: #116E44;
+}
+
+.reg-agree-txt {
+  flex: 1;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #6B7280;
+}
+
+.reg-btn-p {
+  width: 100%;
+  margin-top: 31rpx;
+  padding: 25rpx 0;
+  border-radius: 23rpx;
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-size: 31rpx;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 6rpx 20rpx rgba(31, 164, 91, 0.30);
+}
+
+/* step2 完成按钮常驻底部：小区列表分页越加载越长，跟随文档流会被一路顶出
+   屏幕，用户选完小区反而找不到进主界面的入口。改固定悬浮 + 安全区避让
+   （iPhone 底部横条），左右 46rpx 与 .reg 的水平内边距对齐 */
+.reg-btn-g {
+  position: fixed;
+  left: 46rpx;
+  right: 46rpx;
+  bottom: calc(34rpx + constant(safe-area-inset-bottom));
+  bottom: calc(34rpx + env(safe-area-inset-bottom));
+  width: auto;
+  margin-top: 0;
+  padding: 25rpx 0;
+  border-radius: 23rpx;
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-size: 31rpx;
+  font-weight: 700;
+  text-align: center;
+  z-index: 20;
+  box-shadow: 0 8rpx 24rpx rgba(31, 164, 91, 0.35);
+}
+
+.reg-btn-off {
+  opacity: 0.6;
+}
+
+/* ---- step1 ---- */
+.reg-h {
+  margin: 50rpx 0 12rpx;
+  font-size: 37rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.reg-h-sub {
+  font-size: 25rpx;
+  color: #6B7280;
+  margin-bottom: 42rpx;
+}
+
+.reg-code-row {
+  position: relative;
+  display: flex;
+  gap: 19rpx;
+}
+
+/* 透明 input 覆盖在 6 个格子上承载输入 */
+.reg-code-inp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 2;
+}
+
+.reg-code-cell {
+  flex: 1;
+  height: 96rpx;
+  border-radius: 27rpx;
+  background: #F3F4F6;
+  border: 2rpx solid #E8EAED;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 37rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  box-sizing: border-box;
+}
+
+.reg-code-fill {
+  border-color: #1FA45B;
+  background: #EAF6EF;
+}
+
+.reg-resend {
+  text-align: center;
+  font-size: 25rpx;
+  color: #116E44;
+  margin-top: 31rpx;
+}
+
+.reg-resend-off {
+  color: #9CA3AF;
+}
+
+/* ---- step2 ---- */
+.reg-search {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  padding: 4rpx 31rpx;
+  margin-bottom: 23rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 31rpx;
+}
+
+.reg-search-ic {
+  width: 28rpx;
+  height: 28rpx;
+  flex: none;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5Q0EzQUYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48Y2lyY2xlIGN4PSIxMSIgY3k9IjExIiByPSI3Ii8+PHBhdGggZD0ibTIwIDIwLTMuNS0zLjUiLz48L3N2Zz4=") no-repeat center / 28rpx 28rpx;
+}
+
+.reg-search-inp {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0;
+  font-size: 27rpx;
+}
+
+.reg-search-x {
+  flex: none;
+  padding: 0 8rpx;
+  font-size: 25rpx;
+  color: #9CA3AF;
+}
+
+.reg-search-act {
+  flex: none;
+  padding: 8rpx 21rpx;
+  border-radius: 25rpx;
+  background: #EAF6EF;
+  font-size: 24rpx;
+  color: #116E44;
+}
+
+.reg-search-act-on {
+  background: #1FA45B;
+  /* 品牌绿实心按钮统一配白字 */
+  color: #FFFFFF;
+}
+
+.reg-loc-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15rpx 27rpx;
+  margin-bottom: 23rpx;
+  border-radius: 21rpx;
+  background: #EAF6EF;
+  font-size: 23rpx;
+  color: #6B7280;
+}
+
+.reg-loc-x {
+  flex: none;
+  margin-left: 15rpx;
+  color: #116E44;
+}
+
+.reg-comm-more {
+  text-align: center;
+  font-size: 23rpx;
+  color: #9CA3AF;
+  padding: 23rpx 0;
+}
+
+.reg-comm-list {
+  overflow: hidden;
+}
+
+.reg-comm-item {
+  display: flex;
+  align-items: center;
+  gap: 19rpx;
+  padding: 27rpx 31rpx;
+}
+
+.reg-comm-line {
+  border-top: 2rpx solid #E8EAED;
+}
+
+.reg-comm-check {
+  width: 38rpx;
+  height: 38rpx;
+  border-radius: 12rpx;
+  border: 3rpx solid #E8EAED;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 25rpx;
+  flex: none;
+}
+
+.reg-comm-check-on {
+  border-color: #1FA45B;
+  background: #1FA45B;
+}
+
+.reg-comm-info {
+  flex: 1;
+}
+
+.reg-comm-name {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.reg-comm-meta {
+  font-size: 24rpx;
+  color: #6B7280;
+  margin-top: 4rpx;
+}
+
+.reg-comm-empty {
+  text-align: center;
+  font-size: 25rpx;
+  color: #9CA3AF;
+  padding: 50rpx 0;
+}

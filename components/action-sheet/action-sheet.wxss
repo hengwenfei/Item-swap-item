@@ -1,0 +1,162 @@
+/* 半屏弹层：组件作用域内使用字面量色值（自定义属性不穿透） */
+:host {
+  display: block;
+}
+
+.as-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 60;
+}
+
+.as-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 61;
+  background: #FFFFFF;
+  border-radius: 54rpx 54rpx 0 0;
+  /* 底部预留自定义 tabBar 高度：Skyline 下 getTabBar 隐藏可能失效，
+     tabBar 盖住的只是这段空白，菜单项（尤其最后一项删除）始终可见可点 */
+  padding: 38rpx 38rpx calc(170rpx + env(safe-area-inset-bottom));
+  max-height: 82vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  animation: as-up 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+@keyframes as-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+/* ---------- menu ---------- */
+.as-menu-head {
+  font-size: 31rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+  margin-bottom: 23rpx;
+}
+
+/* 菜单项列表：超出面板高度时可滑动（scroll-view），保证最后一项可达 */
+.as-menu-list {
+  max-height: 56vh;
+}
+
+.as-menu-item {
+  padding: 25rpx 27rpx;
+  border-radius: 27rpx;
+  background: #F3F4F6;
+  margin-bottom: 19rpx;
+  font-size: 27rpx;
+  color: #1A1A1A;
+}
+
+.as-menu-item:last-child {
+  margin-bottom: 0;
+}
+
+.as-danger {
+  color: #D9534F;
+}
+
+/* ---------- confirm ---------- */
+.as-confirm {
+  padding: 8rpx 0 0;
+  text-align: center;
+}
+
+.as-confirm-title {
+  font-size: 33rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.as-confirm-desc {
+  margin-top: 15rpx;
+  font-size: 25rpx;
+  line-height: 1.6;
+  color: #6B7280;
+}
+
+.as-confirm-btns {
+  display: flex;
+  gap: 19rpx;
+  margin-top: 35rpx;
+}
+
+/* ---------- share ---------- */
+.as-share-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 27rpx;
+}
+
+.as-share-title {
+  font-size: 35rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.as-share-close {
+  font-size: 33rpx;
+  color: #9CA3AF;
+  padding: 6rpx 10rpx;
+}
+
+.as-share-card {
+  border: 2rpx solid #E8EAED;
+  border-radius: 31rpx;
+  padding: 27rpx;
+  margin-bottom: 27rpx;
+}
+
+.as-share-t {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.as-share-s {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: #6B7280;
+}
+
+.as-share-btns {
+  display: flex;
+  gap: 19rpx;
+}
+
+/* ---------- 按钮 ---------- */
+.as-btn {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  border-radius: 42rpx;
+  text-align: center;
+  font-size: 27rpx;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+.as-btn-primary {
+  background: #1FA45B;
+  color: #FFFFFF;
+  box-shadow: 0 6rpx 20rpx rgba(31, 164, 91, 0.3);
+}
+
+.as-btn-line {
+  background: #FFFFFF;
+  color: #116E44;
+  border: 2rpx solid #1FA45B;
+}

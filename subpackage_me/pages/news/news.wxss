@@ -1,0 +1,146 @@
+/**
+ * 社区资讯列表页样式（原型 news L1734-1743 / newsListHTML L851-857，px → rpx ×1.923）
+ * 分类为轻简文字（无胶囊底纹），列表白卡行式（左文右 64px 图），空态白卡。
+ */
+@import "../../../styles/common.wxss";
+
+.nwl-chips {
+  white-space: nowrap;
+  padding: 23rpx 31rpx 10rpx;
+  box-sizing: border-box;
+}
+
+.nwl-chip {
+  display: inline-block;
+  margin-right: 46rpx;
+  padding: 8rpx 0;
+  font-size: 27rpx;
+  color: #6B7280;
+  white-space: nowrap;
+}
+
+.nwl-chip.on {
+  color: #1A1A1A;
+  font-weight: 800;
+}
+
+.nwl-card {
+  margin: 0 31rpx;
+  padding: 0 27rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 35rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.02);
+}
+
+/* 商家：一店一卡（原型 merchantRow L788-802：左文右 46px 图 + 状态） */
+.nwl-mcards {
+  padding: 0 31rpx;
+}
+
+.nwl-mcard {
+  display: flex;
+  align-items: flex-start;
+  gap: 23rpx;
+  margin-bottom: 19rpx;
+  padding: 25rpx 27rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 36rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.02);
+}
+
+.nwl-mmain {
+  flex: 1;
+  min-width: 0;
+}
+
+.nwl-mtitle {
+  font-size: 31rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+  line-height: 1.4;
+}
+
+.nwl-mmeta {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.nwl-mside {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.nwl-mthumb {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35rpx;
+}
+
+.nwl-mimg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 营业状态三态（原型 merchantRow L801）：营业中绿 / 已休息暖灰 / 以门店为准浅灰 */
+.nwl-mstatus {
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #9A9890;
+}
+
+.nwl-mstatus.open {
+  color: #1FA45B;
+}
+
+.nwl-mstatus.na {
+  color: #9CA3AF;
+}
+
+.nwl-empty {
+  margin: 0 31rpx;
+  padding: 50rpx 27rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 35rpx;
+  text-align: center;
+}
+
+.nwl-empty-txt {
+  font-size: 27rpx;
+  color: #9CA3AF;
+}
+
+.nwl-empty-act {
+  margin-top: 14rpx;
+  font-size: 27rpx;
+  color: #116E44;
+  font-weight: 600;
+}
+
+.nwl-fixcard {
+  margin: 23rpx 31rpx 39rpx;
+  padding: 23rpx;
+  text-align: center;
+  background: #FFFFFF;
+  border: 3rpx dashed #E8EAED;
+  border-radius: 27rpx;
+  font-size: 25rpx;
+  color: #6B7280;
+}
+
+.nwl-fixlink {
+  font-weight: 700;
+  color: #116E44;
+}

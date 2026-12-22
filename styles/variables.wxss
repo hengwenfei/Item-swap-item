@@ -1,0 +1,82 @@
+/**
+ * 柚安觅 U & ME 设计 token（唯一事实源）
+ *
+ * 来源：需求文档/index1.html 的 :root 与块色表 C，即高保真原型 V3 的用色与字号规范。
+ * 落地约束（dev-plan-v2 §0 决策 D3 / 风险 R4）：
+ *   1. 本文件只放「值」，不放选择器规则；页面与组件通过 var(--x) 取用。
+ *   2. styles/common.wxss 出于组件 styleIsolation 的兼容性考虑仍写字面量，
+ *      两处色值必须一致，改动请同步（由 scripts/check-theme.js 扫描旧色板残留）。
+ *   3. 原型的 px 按 390px 设计宽换算为 rpx：×750/390 ≈ ×1.923。
+ *
+ * ⚠️ v1.7.1 绿色换肤：主色 --yel 已映射为品牌绿 #1FA45B（变量名保留以兼容旧页面），
+ *    黄底深字的规则不再适用；绿色实心背景统一配 #FFFFFF 前景，
+ *    浅绿底 --yel-l 配 --yel-d 深绿字。旧黄色仅保留在 --accent 作为点缀。
+ */
+page {
+  /* ---- 主色：品牌绿（沿用 --yel 变量名兼容旧页面） ---- */
+  --yel: #1FA45B;      /* 实心背景 / 选中描边 / 强调图标 */
+  --yel-l: #EAF6EF;    /* 浅底：选中标签、引导条、高亮块 */
+  --yel-d: #116E44;    /* 深字：浅绿底之上的文字、链接、次级强调 */
+
+  /* ---- 辅色：橘（求物 / 警示） ---- */
+  --org: #E8836F;
+  --org-l: #F8ECEC;
+  --org-d: #D9534F;
+
+  /* ---- 辅色：叶绿（闲置 / 成功） ---- */
+  --grn: #1FA45B;
+  --grn-l: #EAF6EF;
+  --grn-d: #116E44;
+
+  /* ---- 语义色 ---- */
+  --red: #D9534F;      /* 危险、报错、未读角标 */
+  --red-l: #FDECEA;    /* 危险浅底（原型 .tag-r） */
+  --accent: #F9CF4B;   /* 点缀黄：勋章、少量高亮，不做主色 */
+  --accent-l: #FEF3D2;
+
+  /* ---- 中性色 ---- */
+  --bg: #FFFFFF;       /* 页面底色（原型 .screen） */
+  --bg2: #F3F4F6;      /* 次级底：输入框、软卡片、默认标签 */
+  --line: #E8EAED;     /* 分隔线与卡片描边 */
+  --tx: #1A1A1A;       /* 主文字 */
+  --tx2: #6B7280;      /* 次级文字 */
+  --tx3: #9CA3AF;      /* 弱化文字、占位符、未选中 tab */
+
+  /* ---- 块色（原型 C 表，用于头像底、图标底、榜单卡片等大面积铺色） ---- */
+  --blk-y: #EAF6EF;
+  --blk-o: #F8ECEC;
+  --blk-g: #EAF6EF;
+  --blk-b: #EAF3FA;
+  --blk-p: #FBEAF0;
+  --blk-u: #EFECF9;
+  --blk-n: #F3F4F6;
+
+  /* ---- 字号梯度：对齐盒马 App（PingFang SC），px → rpx ---- */
+  --fs-h1: 40rpx;      /* 21px 大标题 */
+  --fs-title: 35rpx;   /* 18px 页面标题 */
+  --fs-sec: 33rpx;     /* 17px 模块标题 */
+  --fs-body: 29rpx;    /* 15px 正文 */
+  --fs-sub: 27rpx;     /* 14px 副文 */
+  --fs-aux: 25rpx;     /* 13px 辅助 */
+  --fs-note: 23rpx;    /* 12px 说明 */
+  --fs-tag: 21rpx;     /* 11px 标签 */
+  --fs-mini: 19rpx;    /* 10px 极小 */
+
+  /* ---- 旧变量名别名：保留给迁移期尚未改写的页面，取值一律映射到新色板 ---- */
+  --primary: #1FA45B;
+  --primary-dark: #116E44;
+  --primary-light: #EAF6EF;
+  --danger: #D9534F;
+  --warn: #E8836F;
+  --info: #1FA45B;
+  --text-main: #1A1A1A;
+  --text-sub: #6B7280;
+  --text-weak: #9CA3AF;
+  --border: #E8EAED;
+  --card: #FFFFFF;
+
+  background: var(--bg);
+  color: var(--tx);
+  font-size: var(--fs-body);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+}

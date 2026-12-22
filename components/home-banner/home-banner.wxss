@@ -1,0 +1,169 @@
+/* 首页轮播卡：组件作用域字面量色值（原型 banner L1013-1036，px→rpx ×1.923） */
+.hb-wrap {
+  margin: 23rpx 31rpx 0;
+}
+
+/* 原型 aspect-ratio 686/240：卡片宽 686rpx 对应高 240rpx */
+.hb-swiper {
+  height: 240rpx;
+}
+
+.hb-card {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 29rpx;
+  background: #EAF6EF;
+  border-radius: 27rpx;
+  display: flex;
+  align-items: center;
+  gap: 27rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 平面装饰圆点（原型 deco：绿 / 黄 α 派生） */
+.hb-deco {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hb-deco-a {
+  left: -62rpx;
+  top: -73rpx;
+  width: 223rpx;
+  height: 223rpx;
+  background: rgba(31, 164, 91, 0.10);
+}
+
+.hb-deco-b {
+  left: 223rpx;
+  bottom: -38rpx;
+  width: 115rpx;
+  height: 115rpx;
+  background: rgba(249, 207, 75, 0.35);
+}
+
+.hb-left {
+  flex: 1;
+  min-width: 0;
+  max-width: 63%;
+  position: relative;
+  z-index: 2;
+}
+
+.hb-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.hb-sub {
+  font-size: 22rpx;
+  color: #4B5563;
+  margin-top: 6rpx;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 右侧 emoji 块（原型 74×74 白底圆角） */
+.hb-right {
+  flex: none;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  margin-left: auto;
+}
+
+/* 传了图的 banner：右侧显示首张图缩略图，与 .hb-ico 同尺寸 */
+.hb-img {
+  width: 142rpx;
+  height: 142rpx;
+  border-radius: 42rpx;
+  background: #FFFFFF;
+}
+
+/* 设计规范：右侧贴纸高度约 82%，透明底直接铺在浅绿卡片上 */
+.hb-sticker {
+  width: 160rpx;
+  height: 160rpx;
+}
+
+.hb-ico {
+  width: 142rpx;
+  height: 142rpx;
+  border-radius: 42rpx;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 71rpx;
+}
+
+/* 视频缩略块（原型 96×74：深底 + 播放钮 + 时长角标） */
+.hb-video {
+  width: 185rpx;
+  height: 142rpx;
+  border-radius: 35rpx;
+  overflow: hidden;
+  position: relative;
+  background: #1A1A1A;
+}
+
+.hb-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27rpx;
+  color: #116E44;
+}
+
+.hb-dur {
+  position: absolute;
+  right: 12rpx;
+  bottom: 12rpx;
+  background: rgba(0, 0, 0, 0.55);
+  color: #FFFFFF;
+  font-size: 20rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+/* 自绘指示点：当前档加宽（原型 L498-499） */
+.hb-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10rpx;
+  margin-top: 15rpx;
+}
+
+.hb-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 6rpx;
+  background: #E3E3E3;
+}
+
+.hb-dot.on {
+  width: 31rpx;
+  background: #1FA45B;
+}

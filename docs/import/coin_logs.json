@@ -1,0 +1,8 @@
+{"user_id":"U1001","delta":30,"reason":"邀请成功","type":"reward","rule":"invite_success","ref_id":"invite_U2006","balance_after":30,"create_time":1792243356732,"update_time":1792243356732,"_id":"CL1001"}
+{"user_id":"U1001","delta":30,"reason":"邀请成功","type":"reward","rule":"invite_success","ref_id":"invite_U2005","balance_after":60,"create_time":1792502556732,"update_time":1792502556732,"_id":"CL1002"}
+{"user_id":"U1001","delta":15,"reason":"积极响应成功","type":"reward","rule":"respond_success","ref_id":"R1002","balance_after":75,"create_time":1792534956732,"update_time":1792534956732,"_id":"CL1003"}
+{"user_id":"U1001","delta":15,"reason":"积极响应成功","type":"reward","rule":"respond_success","ref_id":"R1001","balance_after":90,"create_time":1792700556732,"update_time":1792700556732,"_id":"CL1004"}
+{"user_id":"U8001","delta":20,"reason":"连续7天活跃激励","type":"reward","rule":"active7","ref_id":"active7_2026-10-13","balance_after":20,"create_time":1791897756733,"update_time":1791897756733,"_id":"CL1005"}
+{"user_id":"U8001","delta":20,"reason":"连续7天活跃激励","type":"reward","rule":"active7","ref_id":"active7_2026-10-20","balance_after":40,"create_time":1792502556733,"update_time":1792502556733,"_id":"CL1006"}
+{"user_id":"U8002","delta":30,"reason":"邀请成功","type":"reward","rule":"invite_success","ref_id":"invite_U8098","balance_after":30,"create_time":1792156956733,"update_time":1792156956733,"_id":"CL1007"}
+{"user_id":"U8002","delta":2,"reason":"每日登录","type":"reward","rule":"daily_login","ref_id":"daily_login_2026-10-24","balance_after":32,"create_time":1792848156733,"update_time":1792848156733,"_id":"CL1008"}

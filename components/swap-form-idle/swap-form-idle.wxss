@@ -1,0 +1,188 @@
+/* 发布闲置表单：组件作用域字面量色值（原型 publishSwap L2553-2591 分区 + .inp/.chip） */
+
+.sfi {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 分区标题：12px 灰字 + 字距（原型 margin:20px 0 9px） */
+.sfi-lab {
+  margin: 35rpx 0 17rpx;
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
+  color: #9CA3AF;
+}
+
+.sfi-lab-first {
+  margin-top: 28rpx;
+}
+
+/* 必填星号（原型 #B24A44） */
+.sfi-req {
+  color: #D9534F;
+  font-size: 22rpx;
+  margin-left: 4rpx;
+}
+
+.sfi-modes {
+  display: flex;
+  gap: 19rpx;
+}
+
+/* 交易方式卡：原型三卡同构，选中浅绿底 + 绿描边 + 深绿字 */
+.sfi-mode {
+  flex: 1;
+  text-align: center;
+  padding: 27rpx 0;
+  border-radius: 27rpx;
+  background: #FFFFFF;
+  border: 3rpx solid #E8EAED;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  box-sizing: border-box;
+}
+
+.sfi-mode-on {
+  background: #EAF6EF;
+  border-color: #1FA45B;
+  color: #116E44;
+}
+
+/* 同 .reg-inp：wx-input 自带默认高度，垂直 padding + border-box 会裁切文字，
+   改 height/line-height 撑高、padding 只留水平。 */
+.sfi-inp {
+  box-sizing: border-box;
+  width: 100%;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0 27rpx;
+  background: #F3F4F6;
+  border: 2rpx solid #E8EAED;
+  border-radius: 27rpx;
+  font-size: 27rpx;
+  color: #1A1A1A;
+}
+
+.sfi-area {
+  height: 150rpx;
+  min-height: 150rpx;
+  line-height: 42rpx;
+  padding: 19rpx 27rpx;
+}
+
+/* 价格输入：输入框 + 「元」后缀 */
+.sfi-pricebox {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  height: 84rpx;
+  padding: 0 27rpx;
+  box-sizing: border-box;
+  background: #F3F4F6;
+  border: 2rpx solid #E8EAED;
+  border-radius: 27rpx;
+}
+
+/* 模式核心字段（原型 swCore）：柚黄描边 + 浅黄底 */
+.sfi-y {
+  border: 3rpx solid #F9CF4B;
+  background: #FEF3D2;
+}
+
+/* 必填校验红框（原型 #D9534F），放在最后保证覆盖黄/灰描边 */
+.sfi-bad {
+  border-color: #D9534F;
+}
+
+/* 卖：议价说明两枚胶囊 */
+.sfi-negs {
+  display: flex;
+  gap: 17rpx;
+  border: 2rpx solid transparent;
+  border-radius: 27rpx;
+  box-sizing: border-box;
+}
+
+.sfi-negs.sfi-bad .sfi-neg {
+  border-color: #D9534F;
+}
+
+.sfi-neg {
+  flex: 1;
+  text-align: center;
+  padding: 19rpx 0;
+  border-radius: 999rpx;
+  background: #F3F4F6;
+  border: 2rpx solid #E8EAED;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #6B7280;
+  box-sizing: border-box;
+}
+
+/* 可协商选中：浅绿底 + 绿描边 */
+.sfi-neg-g {
+  background: #EAF6EF;
+  border-color: #BFE3CF;
+  color: #116E44;
+}
+
+/* 一口价选中：浅黄底 + 柚黄描边 */
+.sfi-neg-y {
+  background: #FEF3D2;
+  border-color: #F9CF4B;
+  color: #1A1A1A;
+}
+
+/* 租：价格 + 计价单位一行两列 */
+.sfi-row2 {
+  display: flex;
+  gap: 17rpx;
+}
+
+.sfi-row2 .sfi-pricebox {
+  flex: 1;
+  min-width: 0;
+}
+
+.sfi-unit-picker {
+  flex: 1;
+  min-width: 0;
+}
+
+.sfi-priceinp {
+  flex: 1;
+  min-width: 0;
+  height: 84rpx;
+  line-height: 84rpx;
+  font-size: 27rpx;
+  color: #1A1A1A;
+}
+
+.sfi-unit {
+  flex: none;
+  font-size: 25rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.sfi-group {
+  display: flex;
+  flex-direction: column;
+  gap: 17rpx;
+}
+
+.sfi-picker {
+  flex: 1;
+}
+
+.sfi-picker-txt {
+  font-size: 27rpx;
+  color: #1A1A1A;
+  line-height: 84rpx;
+}
+
+.sfi-ph {
+  color: #9CA3AF;
+}

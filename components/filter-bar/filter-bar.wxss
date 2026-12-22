@@ -1,0 +1,35 @@
+/* 筛选条：bar 层级高于遮罩，保证展开时仍可点击 bar 收起 */
+/* 色值对齐 styles/variables.wxss：选中态用深绿字 #116E44 + 浅绿底 #EAF6EF + 品牌绿描边 #1FA45B */
+.fb { position:relative; z-index:30; background:#fff; }
+
+.fb-bar { position:relative; z-index:2; display:flex; align-items:center; height:80rpx;
+  border-bottom:2rpx solid #E8EAED; }
+.fb-item { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; height:100%; }
+.fb-label { font-size:24rpx; color:#6B7280; max-width:130rpx; overflow:hidden;
+  white-space:nowrap; text-overflow:ellipsis; }
+.fb-arrow { font-size:18rpx; color:#9CA3AF; margin-left:6rpx; }
+.fb-item-on .fb-label { color:#116E44; }
+.fb-item-on .fb-arrow { color:#116E44; }
+.fb-item-open .fb-label { color:#1A1A1A; font-weight:600; }
+.fb-item-open .fb-arrow { color:#1A1A1A; transform:rotate(180deg); }
+
+.fb-wrap { position:absolute; top:100%; left:0; right:0; z-index:1; }
+.fb-panel { position:relative; z-index:2; background:#fff; padding:24rpx;
+  border-bottom-left-radius:20rpx; border-bottom-right-radius:20rpx;
+  box-shadow:0 12rpx 24rpx rgba(0,0,0,.06); }
+.fb-mask { position:fixed; left:0; top:0; right:0; bottom:0; z-index:1; background:rgba(0,0,0,.35); }
+
+.fb-chips { display:flex; flex-wrap:wrap; }
+.fb-chip { font-size:24rpx; color:#6B7280; background:#F3F4F6; border-radius:28rpx;
+  padding:12rpx 26rpx; margin:0 16rpx 16rpx 0; border:2rpx solid transparent; }
+.fb-chip-on { color:#116E44; background:#EAF6EF; border-color:#1FA45B; }
+
+.fb-list { }
+.fb-row { display:flex; align-items:center; justify-content:space-between; height:84rpx;
+  font-size:26rpx; color:#1A1A1A; border-bottom:2rpx solid #E8EAED; }
+.fb-row:last-child { border-bottom:none; }
+.fb-row-on { color:#116E44; }
+.fb-check { color:#116E44; font-size:26rpx; }
+
+.fb-reset { margin-top:16rpx; height:72rpx; line-height:72rpx; text-align:center;
+  font-size:26rpx; color:#6B7280; background:#F3F4F6; border-radius:36rpx; }

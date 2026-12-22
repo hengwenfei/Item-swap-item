@@ -1,0 +1,30 @@
+<!-- 启动页 splash：整屏背景图（后台可配）+ 品牌区 + 可选活动位（configs.splash_activity） -->
+<view class="splash {{ (cfgReady && !bg) || bgLoaded ? '' : 'splash-wait'}}" bindtap="onEnter">
+  <!-- 整屏背景图：后台 configs.splash_bg 非空时铺满全屏，品牌区与活动条全部隐藏（文案由运营图自带） -->
+  <image wx:if="{{bg}}" class="splash-bg" src="{{bg}}" mode="aspectFill" bindload="onBgLoad" binderror="onBgError" />
+  <!-- 配置未确定/背景图未加载完成时保持白底：避免闪黄底品牌页（背景图加载失败才回退品牌页） -->
+  <block wx:elif="{{cfgReady}}">
+    <!-- 有活动时上移到品牌区上方；无活动时保持原来的满屏品牌 -->
+    <view class="splash-act" wx:if="{{act.show}}">
+      <image wx:if="{{act.image}}" class="splash-act-img" src="{{act.image}}" mode="aspectFill" />
+      <view wx:else class="splash-act-ic">{{act.icon}}</view>
+      <view class="splash-act-main">
+        <view class="splash-act-title">{{act.title}}</view>
+        <view class="splash-act-sub" wx:if="{{act.sub}}">{{act.sub}}</view>
+      </view>
+    </view>
+
+    <view class="splash-brand {{act.show ? 'splash-brand-sm' : ''}}">
+      <view class="splash-logo">🍊</view>
+      <view class="splash-name">柚安觅</view>
+      <view class="splash-pinyin">you &amp; me</view>
+      <view class="splash-slogan">{{slogan}}</view>
+      <view class="splash-sub">{{subSlogan}}</view>
+    </view>
+
+    <view class="splash-foot">
+      <view class="splash-tags">{{tags}}</view>
+      <view class="splash-btn" catchtap="onEnter">立即进入 ›</view>
+    </view>
+  </block>
+</view>

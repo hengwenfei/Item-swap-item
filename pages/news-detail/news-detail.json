@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "资讯详情",
+  "usingComponents": {
+    "cmt-sheet": "/components/cmt-sheet/cmt-sheet"
+  }
+}

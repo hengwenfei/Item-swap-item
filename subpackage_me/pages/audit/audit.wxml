@@ -1,0 +1,269 @@
+<!-- 人工审核队列：非管理员引导态 / 管理员七队列（闲置·求物·互评·举报·实名·周边·动态） -->
+<view class="page">
+
+  <block wx:if="{{!isAdmin && !force}}">
+    <view class="safety-bar">仅物业管理员可进入正式审核流程</view>
+    <view class="page-pad">
+      <view class="btn btn-plain btn-block au-force" bindtap="onForce">以管理员身份继续（模拟模式自测）</view>
+      <view class="au-tip">开发自测时可临时以管理员身份查看队列，正式环境仅物业管理员账号可执行审核动作。</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="au-top">
+      <view class="segment au-seg">
+        <view class="segment-item {{kind === 'goods' ? 'segment-item-active' : ''}}" data-kind="goods" bindtap="onKind">闲置</view>
+        <view class="segment-item {{kind === 'want' ? 'segment-item-active' : ''}}" data-kind="want" bindtap="onKind">求物</view>
+        <view class="segment-item {{kind === 'evaluate' ? 'segment-item-active' : ''}}" data-kind="evaluate" bindtap="onKind">互评</view>
+        <view class="segment-item {{kind === 'report' ? 'segment-item-active' : ''}}" data-kind="report" bindtap="onKind">举报</view>
+        <view class="segment-item {{kind === 'verify' ? 'segment-item-active' : ''}}" data-kind="verify" bindtap="onKind">实名</view>
+        <view class="segment-item {{kind === 'nearby' ? 'segment-item-active' : ''}}" data-kind="nearby" bindtap="onKind">周边</view>
+        <view class="segment-item {{kind === 'feed' ? 'segment-item-active' : ''}}" data-kind="feed" bindtap="onKind">动态</view>
+      </view>
+      <view class="au-count" wx:if="{{kind === 'report'}}">共 {{total}} 条 · 待处理优先</view>
+      <view class="au-count" wx:elif="{{kind === 'verify'}}">待实名审核 {{total}} 条</view>
+      <view class="au-count" wx:elif="{{kind === 'nearby'}}">待核实投稿 {{total}} 条{{nearText}}</view>
+      <view class="au-count" wx:elif="{{kind === 'feed'}}">待复核动态 {{total}} 条</view>
+      <view class="au-count" wx:else>待复核 {{total}} 条</view>
+    </view>
+
+    <view class="page-pad au-list">
+
+      <view wx:if="{{loading}}" class="au-state">加载中…</view>
+
+      <block wx:else>
+
+        <!-- 闲置帖 / 求物帖：标题 + 摘要 + 缩略图 + 通过 / 驳回 -->
+        <block wx:if="{{kind === 'goods' || kind === 'want'}}">
+          <view class="card au-card" wx:for="{{list}}" wx:key="id">
+
+            <view class="row-between">
+              <view class="au-title flex1 ellipsis-2">{{item.title}}</view>
+              <status-tag type="{{item.audit_tag}}" text="{{item.audit_text}}" size="sm" />
+            </view>
+
+            <view class="au-tags">
+              <text class="tag" wx:if="{{item.category}}">{{item.category}}</text>
+              <text class="tag tag-info" wx:if="{{item.type_text}}">{{item.type_text}}</text>
+            </view>
+
+            <view class="au-sum" wx:if="{{item.summary}}">{{item.summary}}</view>
+
+            <view class="au-desc ellipsis-2" wx:if="{{item.description}}">{{item.description}}</view>
+
+            <view class="au-imgs">
+              <block wx:if="{{item.has_img}}">
+                <image
+                  wx:for="{{item.thumbs}}"
+                  wx:for-item="img"
+                  wx:key="*this"
+                  class="au-img"
+                  src="{{img}}"
+                  mode="aspectFill"
+                />
+              </block>
+              <view wx:else class="au-ph">{{item.cover_text}}</view>
+            </view>
+
+            <view class="au-remark" wx:if="{{item.audit_remark}}">机器初审：{{item.audit_remark}}</view>
+
+            <view class="divider"></view>
+
+            <view class="row-between">
+              <view class="au-meta">{{item.nickName}} · {{item.time_text}}</view>
+              <view class="row">
+                <view class="btn btn-danger btn-sm" data-index="{{index}}" bindtap="onReject">驳回</view>
+                <view class="btn btn-primary btn-sm ml-12" data-index="{{index}}" bindtap="onPass">通过</view>
+              </view>
+            </view>
+
+          </view>
+        </block>
+
+        <!-- 互评：星级 + 内容 + 通过 / 驳回 -->
+        <block wx:elif="{{kind === 'evaluate'}}">
+          <view class="card au-card" wx:for="{{list}}" wx:key="id">
+
+            <view class="row-between">
+              <view class="au-star">{{item.star_text}}</view>
+              <status-tag type="tag-warn" text="待复核" size="sm" />
+            </view>
+
+            <view class="au-desc" wx:if="{{item.content}}">{{item.content}}</view>
+
+            <view class="au-tags" wx:if="{{item.tags && item.tags.length}}">
+              <text class="tag" wx:for="{{item.tags}}" wx:for-item="tg" wx:key="*this">{{tg}}</text>
+            </view>
+
+            <view class="divider"></view>
+
+            <view class="row-between">
+              <view class="au-meta">{{item.show_name}} · {{item.time_text}}</view>
+              <view class="row">
+                <view class="btn btn-danger btn-sm" data-index="{{index}}" bindtap="onReject">驳回</view>
+                <view class="btn btn-primary btn-sm ml-12" data-index="{{index}}" bindtap="onPass">通过</view>
+              </view>
+            </view>
+
+          </view>
+        </block>
+
+        <!-- 周边信息投稿：类型 + 名称 + 地址/时间/费用/电话 + 缩略图 + 通过 / 驳回（奖励读 near_info） -->
+        <block wx:elif="{{kind === 'nearby'}}">
+          <view class="card au-card" wx:for="{{list}}" wx:key="id">
+
+            <view class="row-between">
+              <view class="au-title flex1 ellipsis-2">{{item.title}}</view>
+              <status-tag type="tag-warn" text="{{item.status_text}}" size="sm" />
+            </view>
+
+            <view class="au-tags">
+              <text class="tag tag-info" wx:if="{{item.info_type}}">{{item.info_type}}</text>
+              <text class="tag" wx:if="{{item.cat}}">发布到「{{item.cat}}」栏</text>
+            </view>
+
+            <view class="au-line" wx:if="{{item.address}}"><text class="au-k">地址</text><text class="au-v">{{item.address}}</text></view>
+            <view class="au-line" wx:if="{{item.hours}}"><text class="au-k">时间</text><text class="au-v">{{item.hours}}</text></view>
+            <view class="au-line" wx:if="{{item.fee}}"><text class="au-k">费用</text><text class="au-v">{{item.fee}}</text></view>
+            <view class="au-line" wx:if="{{item.tel}}"><text class="au-k">电话</text><text class="au-v">{{item.tel}}</text></view>
+
+            <view class="au-sum ellipsis-2" wx:if="{{item.content}}">{{item.content}}</view>
+
+            <view class="au-imgs">
+              <block wx:if="{{item.has_img}}">
+                <image
+                  wx:for="{{item.thumbs}}"
+                  wx:for-item="img"
+                  wx:key="*this"
+                  class="au-img"
+                  src="{{img}}"
+                  mode="aspectFill"
+                />
+              </block>
+              <view wx:else class="au-ph">周</view>
+            </view>
+
+            <view class="divider"></view>
+
+            <view class="row-between">
+              <view class="au-meta">{{item.time_text}}</view>
+              <view class="row">
+                <view class="btn btn-danger btn-sm" data-index="{{index}}" bindtap="onReject">驳回</view>
+                <view class="btn btn-primary btn-sm ml-12" data-index="{{index}}" bindtap="onPass">通过</view>
+              </view>
+            </view>
+
+          </view>
+        </block>
+
+        <!-- 邻居动态：内容 + 分类 + 缩略图 + 通过 / 驳回（P9 起复核通过仅发布，不再发币） -->
+        <block wx:elif="{{kind === 'feed'}}">
+          <view class="card au-card" wx:for="{{list}}" wx:key="id">
+
+            <view class="row-between">
+              <view class="au-title flex1 ellipsis-2">{{item.content}}</view>
+              <status-tag type="tag-warn" text="{{item.status_text}}" size="sm" />
+            </view>
+
+            <view class="au-tags">
+              <text class="tag tag-info" wx:if="{{item.cat}}">{{item.cat}}</text>
+            </view>
+
+            <view class="au-imgs">
+              <block wx:if="{{item.has_img}}">
+                <image
+                  wx:for="{{item.thumbs}}"
+                  wx:for-item="img"
+                  wx:key="*this"
+                  class="au-img"
+                  src="{{img}}"
+                  mode="aspectFill"
+                />
+              </block>
+            </view>
+
+            <view class="divider"></view>
+
+            <view class="row-between">
+              <view class="au-meta">{{item.nickName}} · {{item.time_text}}</view>
+              <view class="row">
+                <view class="btn btn-danger btn-sm" data-index="{{index}}" bindtap="onReject">驳回</view>
+                <view class="btn btn-primary btn-sm ml-12" data-index="{{index}}" bindtap="onPass">通过</view>
+              </view>
+            </view>
+
+          </view>
+        </block>
+
+        <!-- 举报工单：对象 + 说明 + 处置（六档，P8 增核实有效） -->
+        <block wx:elif="{{kind === 'report'}}">
+          <view class="card au-card" wx:for="{{list}}" wx:key="id">
+
+            <view class="row-between">
+              <view class="au-title flex1 ellipsis-2">{{item.target_title || '被举报内容已删除'}}</view>
+              <status-tag type="{{item.status_tag}}" text="{{item.status_text}}" size="sm" />
+            </view>
+
+            <view class="au-tags">
+              <text class="tag">{{item.type}}</text>
+              <text class="tag tag-info" wx:if="{{item.target_type}}">{{item.target_type}}</text>
+            </view>
+
+            <view class="au-desc ellipsis-2" wx:if="{{item.description}}">{{item.description}}</view>
+
+            <view class="au-remark" wx:if="{{item.result_text}}">处置结果：{{item.result_text}}</view>
+
+            <view class="divider"></view>
+
+            <view class="row-between">
+              <view class="au-meta">{{item.time_text}}</view>
+              <view
+                wx:if="{{item.status !== 'handled'}}"
+                class="btn btn-primary btn-sm"
+                data-index="{{index}}"
+                bindtap="onHandle"
+              >处置</view>
+            </view>
+
+          </view>
+        </block>
+
+        <!-- 实名认证：姓名 + 证件号掩码 + 房号 + 通过 / 驳回（原文仅此队列可见，页面只显掩码） -->
+        <block wx:elif="{{kind === 'verify'}}">
+          <view class="card au-card" wx:for="{{list}}" wx:key="user_id">
+
+            <view class="row-between">
+              <view class="au-title flex1">{{item.nickName}}</view>
+              <status-tag type="{{item.verify_tag}}" text="{{item.verify_text}}" size="sm" />
+            </view>
+
+            <view class="au-line"><text class="au-k">真实姓名</text><text class="au-v">{{item.real_name || '—'}}</text></view>
+            <view class="au-line"><text class="au-k">身份证号</text><text class="au-v">{{item.id_card_mask || '—'}}</text></view>
+            <view class="au-line"><text class="au-k">楼栋房号</text><text class="au-v">{{item.building_room || '—'}}</text></view>
+            <view class="au-line"><text class="au-k">手机号</text><text class="au-v">{{item.phone_mask || '—'}}</text></view>
+            <view class="au-remark" wx:if="{{item.face_checked !== 1}}">⚠️ 未接入人脸核验插件，请人工核对证件信息（R9 一期兜底）</view>
+
+            <view class="divider"></view>
+
+            <view class="row-between">
+              <view class="au-meta">提交于 {{item.time_text}}</view>
+              <view class="row">
+                <view class="btn btn-danger btn-sm" data-index="{{index}}" bindtap="onReject">驳回</view>
+                <view class="btn btn-primary btn-sm ml-12" data-index="{{index}}" bindtap="onPass">通过</view>
+              </view>
+            </view>
+
+          </view>
+        </block>
+
+        <view wx:if="{{loadingMore}}" class="loading-more">加载中…</view>
+        <view wx:elif="{{list.length && !hasMore}}" class="loading-more">没有更多了</view>
+        <view wx:elif="{{list.length && hasMore}}" class="loading-more">上拉加载更多</view>
+
+        <empty-state wx:if="{{!list.length}}" icon="审" text="暂无待处理的内容" />
+      </block>
+
+    </view>
+  </block>
+
+</view>

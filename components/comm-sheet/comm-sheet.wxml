@@ -1,0 +1,26 @@
+<view wx:if="{{show}}" class="cs-mask" catchtap="onClose">
+  <view class="cs-sheet" catchtap="noop">
+    <view class="cs-head">
+      <text class="cs-title">切换小区</text>
+      <text class="cs-x" catchtap="onClose">✕</text>
+    </view>
+    <view class="cs-desc">已加入 {{list.length}}/{{max}} 个小区</view>
+
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="cs-item {{item.cur ? 'on' : ''}}"
+      data-id="{{item.id}}"
+      catchtap="onSelect"
+    >
+      <text class="cs-item-ico">{{item.cur ? '📍' : '🏘️'}}</text>
+      <view class="cs-body">
+        <view class="cs-name">{{item.name}}</view>
+      </view>
+      <text wx:if="{{item.cur}}" class="cs-tag">当前</text>
+    </view>
+
+    <view wx:if="{{list.length < max}}" class="cs-add" catchtap="onAdd">＋ 添加小区（还能加 {{max - list.length}} 个）</view>
+    <view wx:else class="cs-limit">已达上限，移除后可添加新小区</view>
+  </view>
+</view>

@@ -1,0 +1,18 @@
+<view class="wc-card {{done ? 'wc-done' : ''}}" catchtap="onTap">
+  <view class="wc-head">
+    <text class="wc-title">{{item.title}}</text>
+    <text class="wc-tag">{{item.status_text}}</text>
+  </view>
+
+  <view class="wc-desc">🙏 想要：{{item.description}}</view>
+  <view class="wc-desc">🎁 可交换：{{offer || '面议'}}</view>
+
+  <view class="wc-foot">
+    <view class="wc-av">
+      <image wx:if="{{item.avatar}}" class="wc-av-img" src="{{item.avatar}}" />
+      <text wx:else class="wc-av-ch">{{avatarText}}</text>
+    </view>
+    <text class="wc-user">{{item.nickName}} · {{item.time_text}}</text>
+    <text class="wc-cat">{{catSwap}}</text>
+  </view>
+</view>

@@ -1,0 +1,33 @@
+<view class="ic-card {{isTop ? 'ic-top' : ''}}" catchtap="onTap">
+  <view class="ic-cover">
+    <image wx:if="{{item.images && item.images.length}}" class="ic-img" src="{{item.images[0]}}" mode="aspectFill" />
+    <view wx:else class="ic-ph">{{coverText}}</view>
+
+    <!-- 交易模式圆标：整标 PNG（淡绿三阶圆底 + 深绿图标），原型 idleCard 30px 圆 -->
+    <image wx:if="{{modeCls === 'sale'}}" class="ic-mode-img" src="/assets/icons/badge-sale.png" />
+    <image wx:elif="{{modeCls === 'rent'}}" class="ic-mode-img" src="/assets/icons/badge-rent.png" />
+    <image wx:else class="ic-mode-img" src="/assets/icons/badge-give.png" />
+
+    <!-- 已完成/已售出：轻中性蒙版 + 印章（原型 soldMask） -->
+    <view wx:if="{{done}}" class="ic-sold">
+      <text class="ic-stamp ic-stamp-{{stampCls}}">{{doneText}}</text>
+    </view>
+  </view>
+
+  <view class="ic-body">
+    <view class="ic-title">{{item.title}}</view>
+
+    <view class="ic-price">
+      <text>{{priceText}}</text>
+      <text wx:if="{{done}}" class="ic-done-tag">{{doneText}}</text>
+    </view>
+
+    <view class="ic-foot">
+      <view class="ic-av">
+        <image wx:if="{{item.avatar}}" class="ic-av-img" src="{{item.avatar}}" />
+        <text wx:else class="ic-av-ch">{{avatarText}}</text>
+      </view>
+      <text class="ic-user">{{item.nickName}} · {{item.commName || '本小区'}}</text>
+    </view>
+  </view>
+</view>

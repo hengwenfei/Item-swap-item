@@ -1,0 +1,139 @@
+@import "../../../styles/common.wxss";
+
+.au-force {
+  margin-top: 40rpx;
+}
+
+.au-tip {
+  font-size: 22rpx;
+  color: #6B7280;
+  line-height: 34rpx;
+  margin-top: 24rpx;
+  text-align: center;
+}
+
+.au-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #ffffff;
+  padding: 16rpx 24rpx;
+}
+
+.au-count {
+  font-size: 22rpx;
+  color: #6B7280;
+  margin-top: 12rpx;
+  text-align: right;
+}
+
+.au-list {
+  padding-top: 20rpx;
+}
+
+.au-state {
+  text-align: center;
+  font-size: 24rpx;
+  color: #6B7280;
+  padding: 80rpx 0;
+}
+
+.au-card {
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+}
+
+.au-title {
+  font-size: 30rpx;
+  color: #1A1A1A;
+  font-weight: 600;
+  line-height: 42rpx;
+  margin-right: 12rpx;
+}
+
+.au-tags {
+  margin-top: 14rpx;
+}
+
+.au-tags .tag {
+  margin-right: 12rpx;
+}
+
+.au-sum {
+  font-size: 26rpx;
+  color: #116E44;
+  margin-top: 12rpx;
+}
+
+.au-desc {
+  font-size: 26rpx;
+  color: #6B7280;
+  line-height: 40rpx;
+  margin-top: 10rpx;
+}
+
+.au-imgs {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+.au-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  margin: 0 12rpx 12rpx 0;
+  background: #F3F4F6;
+}
+
+.au-ph {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  background: #F3F4F6;
+  color: #9CA3AF;
+  font-size: 40rpx;
+  line-height: 120rpx;
+  text-align: center;
+}
+
+.au-remark {
+  font-size: 22rpx;
+  color: #D9534F;
+  line-height: 32rpx;
+  margin-top: 8rpx;
+}
+
+.au-meta {
+  font-size: 22rpx;
+  color: #6B7280;
+}
+
+/* 五队列 segment：键多，压缩内边距保证单行放下 */
+.au-seg .segment-item {
+  padding-left: 10rpx;
+  padding-right: 10rpx;
+}
+
+.au-star {
+  color: #116E44;
+  font-size: 30rpx;
+  letter-spacing: 4rpx;
+}
+
+.au-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14rpx;
+  font-size: 26rpx;
+}
+
+.au-k {
+  color: #6B7280;
+}
+
+.au-v {
+  color: #1A1A1A;
+  font-weight: 600;
+}

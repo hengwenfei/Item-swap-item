@@ -1,0 +1,73 @@
+<view class="page page-pad" wx:if="{{logged}}">
+
+  <!-- 基础资料：原型 settings 单卡五行 -->
+  <view class="card st-card">
+    <view class="st-row" bindtap="onAvatar">
+      <text class="st-label">头像</text>
+      <view class="flex1 st-avatar-wrap">
+        <image wx:if="{{avatar && !avatarErr}}" class="st-avatar-img" src="{{avatar}}" mode="aspectFill" binderror="onAvatarErr" />
+        <view wx:else class="st-avatar">{{avatarText}}</view>
+      </view>
+      <text class="st-arrow">›</text>
+    </view>
+    <view class="st-row" bindtap="onNick">
+      <text class="st-label">昵称</text>
+      <text class="flex1 st-value">{{nickName}}</text>
+      <text class="st-arrow">›</text>
+    </view>
+    <picker range="{{genderRange}}" value="{{gender}}" bindchange="onGender">
+      <view class="st-row">
+        <text class="st-label">性别</text>
+        <text class="flex1 st-value">{{genderText}}</text>
+        <text class="st-arrow">›</text>
+      </view>
+    </picker>
+    <picker mode="date" value="{{birthday}}" end="2026-12-31" bindchange="onBirthday">
+      <view class="st-row">
+        <text class="st-label">生日</text>
+        <text class="flex1 st-value">{{birthday || '未填写'}}</text>
+        <text class="st-arrow">›</text>
+      </view>
+    </picker>
+    <view class="st-row st-row-last" bindtap="onSignature">
+      <text class="st-label">个性签名</text>
+      <text class="flex1 st-value">{{signature || '未填写'}}</text>
+      <text class="st-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 实名与身份 -->
+  <view class="card">
+    <view class="card-title">实名与身份</view>
+    <view class="st-role-row">
+      <text class="tag {{roleTag.cls}}" wx:if="{{roleTag.label}}">{{roleTag.label}}</text>
+      <text class="st-role-tip">实名信息仅用于社区信任体系</text>
+    </view>
+    <view class="st-guide">升级路径：基础用户 → 已认证业主（上传缴费单）→ 社区主理人 / 平台管理员（公司员工，后台授予）。</view>
+  </view>
+
+  <!-- 我的小区 -->
+  <view class="card st-card">
+    <view class="card-title">我的小区（{{commCount}}/{{commMax}}）</view>
+    <view class="st-comm" wx:for="{{comms}}" wx:key="id">
+      <text class="st-comm-ico">🏘️</text>
+      <text class="flex1 st-value">{{item.name}}</text>
+      <text class="tag tag-primary" wx:if="{{item.current}}">当前</text>
+    </view>
+    <view class="empty" wx:if="{{!comms.length}}">
+      <view class="empty-icon">🏘️</view>
+      <view class="empty-text">还没有加入小区，注册后可在首页切换</view>
+    </view>
+    <view class="btn btn-plain btn-block st-btn" bindtap="onAddComm">＋ 添加小区</view>
+  </view>
+
+  <!-- 用户协议（从「我的」支持分组移入个人信息页，保证合规入口可达） -->
+  <view class="card st-card">
+    <view class="st-row st-row-last" bindtap="onAgreement">
+      <text class="st-label">用户协议</text>
+      <text class="flex1 st-value"></text>
+      <text class="st-arrow">›</text>
+    </view>
+  </view>
+
+</view>

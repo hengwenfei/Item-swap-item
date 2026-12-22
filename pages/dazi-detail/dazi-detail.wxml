@@ -1,0 +1,72 @@
+<!-- 搭子详情：大图 + 标签行 + 标题 + 正文 + 发起人行 + 评论区 + 底部「咨询」（报名缓做不渲染） -->
+<view class="page">
+  <block wx:if="{{post}}">
+
+    <!-- 待审/驳回帖状态条（适配层已保证仅本人/管理员能进到这，诚实提示） -->
+    <view wx:if="{{post.status === 'pending'}}" class="dd-status">该帖正在等待人工复核，通过后对外展示</view>
+    <view wx:elif="{{post.status === 'rejected'}}" class="dd-status dd-status-r">该帖未通过审核，仅自己可见</view>
+
+    <view class="dd-card">
+      <image wx:if="{{post.images.length}}" class="dd-media" src="{{post.images[0]}}" mode="aspectFit" />
+      <view wx:else class="dd-media dd-m-emoji" style="background: {{icon.bg}}">
+        <text>{{icon.ic}}</text>
+      </view>
+      <view class="dd-pad">
+        <view class="dd-tags">
+          <text wx:if="{{post.top}}" class="dd-tag dd-tag-y">📌 置顶</text>
+          <text wx:if="{{post.official}}" class="dd-tag dd-tag-g">官方公益</text>
+          <text class="dd-tag dd-tag-n">{{post.cat}}</text>
+        </view>
+        <view class="dd-title">{{post.title}}</view>
+        <view class="dd-desc">{{post.description}}</view>
+        <view class="dd-views">👁 {{post.view_count || 0}} 次浏览</view>
+      </view>
+    </view>
+
+    <!-- 发起人行（原型 L917-918；成员区缓做，不留假数据） -->
+    <view class="dd-card dd-owner" bindtap="goAuthor">
+      <image wx:if="{{post.avatar}}" class="dd-o-av" src="{{post.avatar}}" />
+      <view wx:else class="dd-o-av dd-o-av-t"><text>{{post.nickName ? post.nickName[0] : '邻'}}</text></view>
+      <view class="dd-o-txt">发起人 <text class="dd-o-name">{{post.nickName}}</text>{{ownerVerified ? ' · 已认证业主' : ''}}</view>
+      <text class="dd-o-arrow">›</text>
+    </view>
+
+    <!-- 评论区（独立表 dazi_comments：列表 / 发表 / 删除自己的） -->
+    <view class="dd-ctitle">评论 {{commentTotal}}</view>
+    <view class="dd-composer">
+      <input class="dd-input" placeholder="说点什么…" placeholder-class="dd-ph"
+        value="{{draft}}" confirm-type="send" maxlength="200"
+        bindinput="onDraft" bindconfirm="onSend" />
+      <view class="dd-send" bindtap="onSend">发送</view>
+    </view>
+    <view class="dd-cwrap">
+      <view class="dd-citem" wx:for="{{comments}}" wx:key="id" data-uid="{{item.user_id}}" bindtap="goCommentUser">
+        <image wx:if="{{item.avatar}}" class="dd-c-av" src="{{item.avatar}}" />
+        <view wx:else class="dd-c-av dd-o-av-t"><text>{{item.nickName ? item.nickName[0] : '邻'}}</text></view>
+        <view class="dd-c-body">
+          <view class="dd-c-head">
+            <text class="dd-c-name">{{item.nickName}}</text>
+            <text wx:if="{{item.user_id === post.user_id}}" class="dd-c-badge">发起人</text>
+          </view>
+          <view class="dd-c-txt">{{item.content}}</view>
+        </view>
+        <view class="dd-c-side">
+          <view class="dd-c-time">{{item.time_text}}</view>
+          <text wx:if="{{item.isMine}}" class="dd-c-del" catchtap="onDelComment" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+      <view wx:if="{{!comments.length}}" class="dd-c-empty">还没有评论，来说两句吧～</view>
+    </view>
+
+    <view class="footer-bar dd-actions">
+      <view wx:if="{{!config.IM_DISABLED}}" class="dd-btn" bindtap="onConsult">💬 咨询</view>
+      <view class="dd-btn" bindtap="onReport">🚩 报错</view>
+      <view wx:if="{{isMine}}" class="dd-btn dd-btn-del" bindtap="onRemove">🗑 删除帖子</view>
+    </view>
+    <view class="footer-holder"></view>
+
+  </block>
+
+  <!-- 朋友圈单页模式：云接口被禁用，只给预览引导（微信底部自带「前往小程序」） -->
+  <view wx:elif="{{spMode}}" style="padding: 160rpx 60rpx; text-align: center; color: #9A9890; font-size: 28rpx; line-height: 1.8">朋友圈内仅支持预览，点击底部「前往小程序」查看完整内容</view>
+</view>

@@ -1,0 +1,139 @@
+/* 找搭子卡：组件作用域字面量色值（原型 topCard L1510-1522 / daziCard L1551-1562，柚安觅色板） */
+.dz-card {
+  display: flex;
+  gap: 24rpx;
+  padding: 24rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #E8EAED;
+  border-radius: 32rpx;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.03);
+}
+
+/* 置顶卡：浅绿底 + 主色边框（原型 topCard L1511） */
+.dz-card.dz-top {
+  background: #EAF6EF;
+  border: 3rpx solid #1FA45B;
+}
+
+/* 92×92 封面块（背景色由 DAZI_ICONS 按分类注入） */
+.dz-cover {
+  flex: none;
+  width: 184rpx;
+  height: 184rpx;
+  border-radius: 28rpx;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dz-img {
+  width: 100%;
+  height: 100%;
+}
+
+.dz-ph {
+  font-size: 74rpx;
+  font-weight: 700;
+}
+
+.dz-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dz-tags {
+  display: flex;
+  gap: 8rpx;
+  margin-bottom: 8rpx;
+}
+
+.dz-tag {
+  flex: none;
+  font-size: 21rpx;
+  font-weight: 600;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  line-height: 1.6;
+}
+
+/* tag-y 置顶（黄） / tag-g 官方（叶绿） / tag-n 分类（灰），对齐原型 L44-48 */
+.dz-tag-y { background: #EAF6EF; color: #116E44; }
+.dz-tag-g { background: #EAF6EF; color: #116E44; }
+.dz-tag-n { background: #F3F4F6; color: #6B7280; }
+
+/* 2 行截断标题 */
+.dz-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dz-meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.dz-time {
+  font-size: 23rpx;
+  color: #9CA3AF;
+}
+
+.dz-spacer {
+  flex: 1;
+  min-height: 12rpx;
+}
+
+.dz-foot {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 8rpx;
+}
+
+.dz-av {
+  flex: none;
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background: #EAF6EF;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dz-av-img {
+  width: 100%;
+  height: 100%;
+}
+
+.dz-av-ch {
+  font-size: 17rpx;
+  color: #1A1A1A;
+}
+
+.dz-user {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 23rpx;
+  color: #6B7280;
+}
+
+.dz-cmt {
+  margin-left: auto;
+  flex: none;
+  font-size: 23rpx;
+  color: #6B7280;
+}

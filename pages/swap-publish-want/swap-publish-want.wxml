@@ -1,0 +1,120 @@
+<!-- 发布 / 编辑求物帖：免责声明 + 审核提示 + 表单 + 底部提交栏 -->
+<view class="page">
+
+  <safety-banner type="warn" text="{{disclaimer}}" />
+  <view wx:if="{{needVerify}}" class="verify-banner">🪪 实名认证后即可发布，请前往「我的-实名认证」完成认证</view>
+  <view class="pb-notice">{{notice}}</view>
+
+  <view class="pb-form">
+
+    <view class="form-item">
+      <view class="form-label"><text class="form-required"></text>求物标题</view>
+      <input
+        class="form-input"
+        value="{{form.title}}"
+        data-key="title"
+        placeholder="例：求一辆儿童自行车"
+        maxlength="{{titleMax}}"
+        bindinput="onField"
+        bindblur="onBlur"
+      />
+      <view class="form-counter">{{titleLen}}/{{titleMax}}</view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label"><text class="form-required"></text>详细描述</view>
+      <textarea
+        class="form-textarea"
+        value="{{form.description}}"
+        data-key="description"
+        placeholder="尺寸规格、成色要求、期望交割时间、可面交的地点…"
+        maxlength="{{descMax}}"
+        bindinput="onField"
+        bindblur="onBlur"
+      />
+      <view class="form-counter">{{descLen}}/{{descMax}}</view>
+    </view>
+
+    <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategory">
+      <view class="form-item">
+        <view class="form-label"><text class="form-required"></text>物品分类</view>
+        <view class="form-picker">
+          <text wx:if="{{form.category}}">{{form.category}}</text>
+          <text wx:else class="form-placeholder">请选择分类</text>
+          <text class="pb-arrow">›</text>
+        </view>
+      </view>
+    </picker>
+
+    <view class="form-item">
+      <view class="form-label"><text class="form-required"></text>求物方式</view>
+      <view class="segment">
+        <view
+          class="segment-item {{form.want_type === item.value ? 'segment-item-active' : ''}}"
+          wx:for="{{typeOptions}}"
+          wx:key="value"
+          data-value="{{item.value}}"
+          bindtap="onType"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="form-item" wx:if="{{form.want_type === 'exchange'}}">
+      <view class="form-label"><text class="form-required"></text>我能提供的交换物</view>
+      <input
+        class="form-input"
+        value="{{form.offer_desc}}"
+        data-key="offer_desc"
+        placeholder="你手上有什么可以换"
+        maxlength="{{wantItemMax}}"
+        bindinput="onField"
+      />
+      <view class="form-tip">例：可换全新绘本 10 册、九成新滑板车</view>
+    </view>
+
+    <view class="form-item" wx:if="{{form.want_type === 'purchase'}}">
+      <view class="form-label"><text class="form-required"></text>可接受价格上限</view>
+      <view class="row">
+        <text class="pb-unit">￥</text>
+        <input
+          class="form-input flex1"
+          type="digit"
+          value="{{form.max_price}}"
+          data-key="max_price"
+          placeholder="0.00"
+          maxlength="10"
+          bindinput="onField"
+        />
+      </view>
+      <view class="form-tip">当面议价成交，平台不参与收款</view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">示意图片</view>
+      <image-uploader
+        value="{{images}}"
+        max="{{imageMax}}"
+        tip="最多 {{imageMax}} 张，可上传参考图帮助邻居理解你的需求"
+        bind:change="onImages"
+      />
+      <view class="form-tip">求物帖无实物图，列表封面会用标题首字占位</view>
+    </view>
+
+    <view class="form-item pb-last">
+      <view class="form-label">展示范围</view>
+      <view class="form-tip">发布后统一向 3 公里内的邻居展示（不再区分小区）</view>
+    </view>
+
+  </view>
+
+  <view class="footer-holder"></view>
+  <view class="footer-bar">
+    <view class="flex1">
+      <view class="pb-err" wx:if="{{errText}}">{{errText}}</view>
+      <view class="btn btn-primary btn-block btn-lg {{submitting ? 'btn-disabled' : ''}}" bindtap="onSubmit">
+        {{submitting ? '提交中…' : (isEdit ? '保存修改' : '提交发布')}}
+      </view>
+    </view>
+  </view>
+
+</view>

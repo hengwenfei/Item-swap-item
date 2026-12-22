@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "闲置详情",
+  "usingComponents": {
+    "status-tag": "../../components/status-tag/status-tag",
+    "empty-state": "../../components/empty-state/empty-state",
+    "safety-banner": "../../components/safety-banner/safety-banner",
+    "apply-sheet": "../../components/apply-sheet/apply-sheet",
+    "flow-bar": "../../components/flow-bar/flow-bar"
+  }
+}

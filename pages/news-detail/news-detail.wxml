@@ -1,0 +1,183 @@
+<!-- 资讯详情：自定义顶栏（返回 / 分类图标 / 标题 / 分享 / 更多）+ 内容 + 评论 + 固定评论栏 -->
+<view class="page nd-page">
+
+  <!-- fd-top：标题在最上边，右侧分享与更多（原型 merchantDetail L951-957） -->
+  <view class="nd-top" style="padding-top: {{navTop}}px; padding-right: {{navRight}}px; min-height: {{navHeight}}px">
+    <view class="nd-back" bindtap="onBack"><view class="nd-back-ico">‹</view></view>
+    <view wx:if="{{isMerchant}}" class="nd-top-ic" style="background: {{icon.bg}}">
+      <image wx:if="{{item.images.length}}" class="nd-top-ic-img" src="{{item.images[0]}}" mode="aspectFit" />
+      <text wx:else>{{icon.ic}}</text>
+    </view>
+    <view class="nd-top-t" style="color: #1A1A1A; font-size: 30rpx; font-weight: 700;">{{titleText || navTitle}}</view>
+    <view wx:if="{{isMerchant}}" class="nd-top-more" bindtap="onMore">⋯</view>
+    <button class="nd-top-btn nd-top-share" open-type="share">
+      <view class="nd-top-share-ico"></view>
+    </button>
+  </view>
+
+  <block wx:if="{{item}}">
+
+    <view wx:if="{{!isMerchant}}" class="nd-hero">
+      <!-- 多媒轮播：图片 / GIF 动图 / 视频，点击图片可预览全部图片 -->
+      <swiper wx:if="{{media.length > 1}}" class="nd-sw" indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#FFFFFF">
+        <swiper-item wx:for="{{media}}" wx:key="url">
+          <video
+            wx:if="{{item.type === 'video'}}"
+            class="nd-video"
+            src="{{item.url}}"
+            poster="{{item.poster}}"
+            controls
+            object-fit="cover"
+            show-center-play-btn
+          />
+          <image
+            wx:else
+            class="nd-img"
+            src="{{item.url}}"
+            mode="aspectFill"
+            data-src="{{item.url}}"
+            bindtap="onPreview"
+          />
+        </swiper-item>
+      </swiper>
+      <block wx:elif="{{media.length === 1}}">
+        <video
+          wx:if="{{media[0].type === 'video'}}"
+          class="nd-video"
+          src="{{media[0].url}}"
+          poster="{{media[0].poster}}"
+          controls
+          object-fit="cover"
+          show-center-play-btn
+        />
+        <image
+          wx:else
+          class="nd-img"
+          src="{{media[0].url}}"
+          mode="aspectFill"
+          data-src="{{media[0].url}}"
+          bindtap="onPreview"
+        />
+      </block>
+      <view wx:else class="nd-emoji" style="background: {{icon.bg}}">
+        <text>{{icon.ic}}</text>
+        <text class="nd-emoji-s">柚</text>
+      </view>
+      <text wx:if="{{item.alert}}" class="tag tag-danger nd-alert-tag">紧急</text>
+    </view>
+
+    <view class="nd-body">
+      <view class="nd-title">{{isMerchant ? shopName : item.title}}</view>
+      <view class="nd-meta">
+        <text class="tag tag-primary nd-cat">{{item.cat}}</text>
+        <text wx:if="{{closed}}" class="tag nd-closed">○ 已休息</text>
+        <text class="nd-meta-t">{{item.source || '📡 地图采集'}} · {{dateText}}</text>
+      </view>
+
+      <!-- 商家：营业时间 / 电话 / 地址（原型 merchantDetail L967-977） -->
+      <view wx:if="{{isMerchant}}" class="nd-block nd-rows">
+        <view class="nd-row">
+          <text class="nd-row-l">营业时间</text>
+          <text class="nd-row-v">{{item.hours || '以门店为准'}}</text>
+        </view>
+        <view class="nd-row" bindtap="onCall">
+          <text class="nd-row-l">电话</text>
+          <text class="nd-row-v {{item.tel ? 'nd-tel-num' : ''}}">{{item.tel || '暂未登记'}}</text>
+        </view>
+        <view class="nd-row nd-row-last">
+          <text class="nd-row-l">地址</text>
+          <text class="nd-row-v">{{item.address || '小区周边'}}</text>
+        </view>
+      </view>
+
+      <!-- 正文段落 -->
+      <view class="nd-content">
+        <view class="nd-para" wx:for="{{paras}}" wx:key="index">{{item}}</view>
+        <block wx:if="{{!isMerchant}}">
+          <view class="nd-src">{{item.source ? '本条信息由「' + item.source + '」发布，供本小区邻居参考。' : '以下信息由平台地图采集并经人工核实，如有变动欢迎提交报错。'}}</view>
+          <view class="nd-scope">{{isNear ? '📍 位置：' + (item.address || '小区周边') + '，点击下方按钮可一键导航。' : '📍 适用范围：' + (item.address || '本小区') + '。如需咨询可联系来源单位或物业前台。'}}</view>
+        </block>
+      </view>
+
+      <!-- 商家：店内推荐（无营销字段时不展示空块） -->
+      <view wx:if="{{isMerchant && (item.fee || item.hours)}}" class="nd-block nd-reco">
+        <view class="nd-reco-h">⚡ 限时折扣</view>
+        <view class="nd-reco-row">
+          <text class="nd-reco-l">到店优惠</text>
+          <text class="nd-reco-v">{{item.fee || '以门店公示为准'}}</text>
+        </view>
+        <view class="nd-reco-h">🍊 柚安觅专享</view>
+        <view class="nd-reco-t">出示本页到店即领，数量有限先到先得。</view>
+      </view>
+
+      <!-- 商家：实拍图三列（原型 merchantDetail L984-986） -->
+      <view wx:if="{{isMerchant && item.images.length}}" class="nd-photos">
+        <image
+          wx:for="{{item.images}}"
+          wx:for-item="img"
+          wx:key="*this"
+          class="nd-photo"
+          src="{{img}}"
+          mode="aspectFill"
+          data-src="{{img}}"
+          bindtap="onPreview"
+        />
+      </view>
+
+      <!-- 街道 / 物业：灰边框信息块 -->
+      <view wx:if="{{infoBlock}}" class="nd-block nd-info">
+        <view class="nd-info-row">📍 适用社区：{{item.address || '本小区'}}</view>
+        <view class="nd-info-row">{{infoSourceLabel}}：{{item.source || '—'}}</view>
+        <view class="nd-info-row">🕐 更新日期：{{dateText}}</view>
+      </view>
+
+      <view class="nd-map" wx:if="{{isNear}}" bindtap="onNav">
+        <text class="nd-map-ico">🗺️</text>
+        <view class="nd-map-tip">🧭 点击导航 · {{item.address || '小区周边'}}</view>
+      </view>
+
+      <!-- 评论列表 -->
+      <view class="nd-cmt-h">
+        <text class="nd-cmt-t">共 {{comments.length}} 条评论</text>
+        <text class="nd-cmt-s">最新</text>
+      </view>
+      <view class="nd-cmt-list">
+        <view class="nd-cmt" wx:for="{{comments}}" wx:key="id">
+          <view class="nd-cmt-av">
+            <image wx:if="{{item.avatar}}" class="nd-cmt-av-img" src="{{item.avatar}}" />
+            <text wx:else>{{item.nickName[0]}}</text>
+          </view>
+          <view class="nd-cmt-body">
+            <view class="nd-cmt-name">{{item.nickName}}</view>
+            <view class="nd-cmt-txt">{{item.content}}</view>
+            <view class="nd-cmt-cm">
+              <text>{{item.time_text}}</text>
+              <text class="nd-cmt-reply" data-name="{{item.nickName}}" bindtap="onReply">回复</text>
+            </view>
+          </view>
+        </view>
+        <view wx:if="{{!comments.length}}" class="nd-cmt-empty">还没有评论，来说两句吧～</view>
+      </view>
+    </view>
+
+    <!-- 固定评论栏：输入 -->
+    <view class="footer-bar nd-foot">
+      <view class="nd-bar-inp" bindtap="openCmt">
+        <view class="nd-bar-ico">✏️</view>
+        <text class="nd-bar-ph">说说你的看法…</text>
+      </view>
+    </view>
+    <view class="footer-holder"></view>
+
+  </block>
+
+  <!-- 朋友圈单页模式：云接口被禁用，只给预览引导（微信底部自带「前往小程序」） -->
+  <view wx:elif="{{spMode}}" style="padding: 160rpx 60rpx; text-align: center; color: #9A9890; font-size: 28rpx; line-height: 1.8">朋友圈内仅支持预览，点击底部「前往小程序」查看完整内容</view>
+
+  <cmt-sheet
+    show="{{cmtShow}}"
+    placeholder="{{cmtPlaceholder}}"
+    bind:close="closeCmt"
+    bind:send="onSendCmt"
+  />
+</view>

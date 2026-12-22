@@ -1,0 +1,27 @@
+/* 邀请码输入条：组件作用域用字面量（自定义属性不穿透，同 styles/common.wxss 约定）。
+   取值与注册页 .reg-inp / .reg-guide 同源（pages/register/register.wxss）。 */
+/* 同 .reg-inp：垂直 padding 会让原生 input 文字被裁切，改 height/line-height 撑高；
+   描边对齐原型 .inp，避免与上方手机号框灰底连成一片。 */
+.regbar-inp {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  margin-top: 27rpx;
+  padding: 0 27rpx;
+  border: 2rpx solid #E8EAED;
+  border-radius: 31rpx;
+  background: #F3F4F6;
+  font-size: 29rpx;
+  color: #1A1A1A;
+  box-sizing: border-box;
+}
+
+.regbar-hint {
+  margin-top: 15rpx;
+  padding: 19rpx 27rpx;
+  border-radius: 25rpx;
+  background: #EAF6EF;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #6B7280;
+}

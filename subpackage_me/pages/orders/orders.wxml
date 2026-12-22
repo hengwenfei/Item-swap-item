@@ -1,0 +1,223 @@
+<view class="page">
+
+  <!-- ================= 列表模式 ================= -->
+  <block wx:if="{{mode === 'list'}}">
+
+    <!-- 顶部大 Tab：社区闲置(active) / 找搭子(灰掉) —— 原型 orders -->
+    <view class="od-head">
+      <view class="od-switch">
+        <view class="od-sw-card od-sw-on">社区闲置</view>
+        <view class="od-sw-card od-sw-soon" bindtap="onDaziSoon">找搭子</view>
+      </view>
+
+      <!-- 搜索 + 发布/想要 小筛选（原型 orders L2286） -->
+      <view class="od-search-row">
+        <view class="od-search">
+          <text class="od-search-ico"></text>
+          <input
+            class="od-search-inp"
+            value="{{kw}}"
+            placeholder="搜索订单"
+            placeholder-class="od-ph"
+            confirm-type="search"
+            bindinput="onKwInput"
+            bindconfirm="onKwConfirm"
+          />
+          <text wx:if="{{kw}}" class="od-search-clear" bindtap="onClearKw">✕</text>
+        </view>
+        <view class="od-filter">
+          <view class="od-filter-item {{filter === '发布' ? 'on' : ''}}" data-f="发布" bindtap="onFilter">发布</view>
+          <view class="od-filter-item {{filter === '想要' ? 'on' : ''}}" data-f="想要" bindtap="onFilter">想要</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 统一订单列表（我发布的 + 我想要的混排） -->
+    <view class="od-list">
+      <view class="loading-more" wx:if="{{loading && list.length === 0}}">加载中…</view>
+
+      <block wx:elif="{{viewList.length > 0}}">
+        <view class="od-card" wx:for="{{viewList}}" wx:key="id" data-id="{{item.id}}" data-mine="{{item.is_mine}}" data-apply="{{item.is_apply}}" data-post="{{item.post_id}}" data-done="{{item.done}}" bindtap="onOpen">
+          <!-- 标题行：标题 + 身份标签 + (我发布的)编辑/下架圆按钮 -->
+          <view class="od-card-top">
+            <view class="od-card-title-wrap">
+              <text class="od-card-name ellipsis">{{item.title}}</text>
+              <text wx:if="{{item.identity}}" class="od-tag {{item.tag_tone === 'want' ? 'od-tag-want' : ''}}">{{item.identity}}</text>
+            </view>
+            <view wx:if="{{item.is_mine && !item.locked}}" class="od-mgmt">
+              <view class="od-mgmt-btn" catchtap="onMineEdit" data-id="{{item.id}}">
+                <view class="od-ic-edit"></view>
+              </view>
+              <!-- 在线=隐藏(闭眼)；已下架=重新上架(绿色向上箭头)，随时可再上架 -->
+              <view wx:if="{{!item.offline}}" class="od-mgmt-btn" catchtap="onMineHide" data-id="{{item.id}}">
+                <view class="od-ic-eye"></view>
+              </view>
+              <view wx:else class="od-mgmt-btn od-mgmt-btn-up" catchtap="onMineOnline" data-id="{{item.id}}">
+                <view class="od-ic-up"></view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 状态行：状态胶囊 + 副标题 -->
+          <view class="od-card-meta">
+            <text class="od-st {{item.done ? 'done' : ''}} {{item.offline ? 'off' : ''}}">{{item.status_text}}</text>
+            <text class="od-sub ellipsis">{{item.subline}}</text>
+          </view>
+
+          <!-- 操作按钮行（V96 原型：按钮常驻只切换可用/禁用——
+              卖家：查看 联系 婉拒 交付；买家：查看 联系 收货 评价） -->
+          <view class="od-actions">
+            <view class="od-btn od-btn-line2" data-id="{{item.id}}" data-mine="{{item.is_mine}}" data-apply="{{item.is_apply}}" data-post="{{item.post_id}}" data-done="{{item.done}}" catchtap="onOpen">查看</view>
+            <view class="od-btn od-btn-line" data-apply-id="{{item.apply_id}}" data-mine="{{item.is_mine}}" data-id="{{item.id}}" data-apply="{{item.is_apply}}" data-post="{{item.post_id}}" data-done="{{item.done}}" catchtap="onChatBtn">联系</view>
+            <!-- 卖家角色钮：婉拒 + 交付（仅待处理拍下可点） -->
+            <block wx:if="{{item.role_side === 'seller'}}">
+              <view class="od-btn {{item.can_decline ? 'od-btn-line2' : 'od-btn-gray'}}" data-id="{{item.apply_id}}" catchtap="onRejectApply">婉拒</view>
+              <view class="od-btn {{item.can_deliver ? 'od-btn-accent' : 'od-btn-gray'}}" data-id="{{item.apply_id}}" catchtap="onAgreeApply">交付</view>
+            </block>
+            <!-- 买家角色钮：收货（已交付可点） + 评价（已完成未评可点） -->
+            <block wx:elif="{{item.role_side === 'buyer'}}">
+              <view class="od-btn {{item.op === 'got' ? 'od-btn-accent' : 'od-btn-gray'}}" data-id="{{item.id}}" data-apply-id="{{item.apply_id}}" catchtap="onGotBtn">收货</view>
+              <view class="od-btn {{item.op === 'rate' ? 'od-btn-accent' : 'od-btn-gray'}}" data-id="{{item.id}}" catchtap="onRateBtn">评价</view>
+            </block>
+          </view>
+        </view>
+
+        <view class="loading-more" wx:if="{{loading}}">加载中…</view>
+        <view class="loading-more" wx:elif="{{!hasMore}}">没有更多了</view>
+      </block>
+
+      <block wx:elif="{{loaded}}">
+        <empty-state
+          wx:if="{{!kw && !filter}}"
+          sticker="/assets/stickers/sticker-01.png"
+          text="还没有成交记录"
+          sub="闲置转让第一单，就从这里开始"
+          btn-text="去逛逛"
+          bind:action="goIndex" />
+        <empty-state wx:else sticker="/assets/stickers/sticker-03.png" text="没有符合条件的订单" sub="换个关键词或筛选项试试" />
+      </block>
+    </view>
+  </block>
+
+  <!-- ================= 详情模式 ================= -->
+  <block wx:else>
+    <view class="page-pad">
+      <view class="loading-more" wx:if="{{!loaded}}">加载中…</view>
+
+      <block wx:elif="{{detail}}">
+        <view class="card">
+          <view class="row">
+            <image wx:if="{{detail.cover}}" class="rc-ph rc-ph-img" src="{{detail.cover}}" mode="aspectFill" />
+            <view wx:else class="rc-ph {{detail.post_type === 'want' ? 'rc-ph-want' : ''}}">{{detail.cover_text}}</view>
+            <view class="col flex1 ml-12">
+              <text class="rc-title ellipsis-2">{{detail.title}}</text>
+              <text class="t-weak fs-20 mt-8" wx:if="{{detail.type_text}}">{{detail.type_text}}</text>
+            </view>
+            <status-tag type="{{detail.status_tag}}" text="{{detail.status_text}}" />
+          </view>
+
+          <view class="divider"></view>
+
+          <view class="row-between">
+            <text class="t-sub fs-24">交易对方</text>
+            <text class="fs-24 rc-val">{{detail.peer_name}}</text>
+          </view>
+          <view class="row-between mt-12" wx:if="{{detail.deal_place}}">
+            <text class="t-sub fs-24">面交地点</text>
+            <text class="fs-24 rc-val rc-place">{{detail.deal_place}}</text>
+          </view>
+          <view class="row-between mt-12" wx:if="{{detail.remark}}">
+            <text class="t-sub fs-24">备注</text>
+            <text class="fs-24 rc-val rc-place">{{detail.remark}}</text>
+          </view>
+          <view class="row-between mt-12" wx:if="{{detail.time_text}}">
+            <text class="t-sub fs-24">时间</text>
+            <text class="fs-24 rc-val">{{detail.time_text}}</text>
+          </view>
+        </view>
+
+        <!-- 只读 5 步交易进度 -->
+        <flow-bar step="{{detail.flowStep}}" title="交易进度" />
+
+        <view class="card mt-24">
+          <view class="card-title">收货确认</view>
+          <view class="rc-step">
+            <view class="rc-step-dot {{detail.my_confirmed ? 'rc-step-on' : ''}}"></view>
+            <text class="fs-26 ml-12 {{detail.my_confirmed ? 't-primary' : 't-weak'}}">我{{detail.my_confirmed ? '已确认' : '待确认'}}</text>
+          </view>
+          <view class="rc-step">
+            <view class="rc-step-dot {{detail.peer_confirmed ? 'rc-step-on' : ''}}"></view>
+            <text class="fs-26 ml-12 {{detail.peer_confirmed ? 't-primary' : 't-weak'}}">{{detail.peer_name}}{{detail.peer_confirmed ? '已确认' : '待确认'}}</text>
+          </view>
+          <view class="rc-hint mt-12">卖家交付后，买家确认收货即交易完成。平台不参与实物交割，请务必当面验货。</view>
+        </view>
+
+        <view class="card">
+          <view class="card-title">交易互评</view>
+
+          <view class="rc-eval" wx:if="{{myEval}}">
+            <view class="row-between">
+              <text class="fs-26 bold">我的评价</text>
+              <view class="row">
+                <text class="rc-star-on">{{myEval.star_on}}</text>
+                <text class="rc-star-off">{{myEval.star_off}}</text>
+              </view>
+            </view>
+            <view class="row wrap mt-8" wx:if="{{myEval.tags.length > 0}}">
+              <text class="tag" wx:for="{{myEval.tags}}" wx:for-item="tg" wx:key="*this">{{tg}}</text>
+            </view>
+            <text class="rc-eval-content mt-12" wx:if="{{myEval.content}}">{{myEval.content}}</text>
+            <view class="row wrap mt-12" wx:if="{{myEval.images.length > 0}}">
+              <image class="rc-eval-img" wx:for="{{myEval.images}}" wx:for-item="im" wx:key="*this" src="{{im}}" mode="aspectFit" data-src="{{im}}" data-list="{{myEval.images}}" bindtap="onPreview" />
+            </view>
+            <text class="t-weak fs-20 mt-8 rc-eval-time" wx:if="{{myEval.time_text}}">{{myEval.time_text}}</text>
+          </view>
+          <view class="rc-eval-empty" wx:else>我还没有评价本次交易</view>
+
+          <view class="rc-eval" wx:if="{{peerEval}}">
+            <view class="row-between">
+              <text class="fs-26 bold">{{peerEval.show_name}}的评价</text>
+              <view class="row">
+                <text class="rc-star-on">{{peerEval.star_on}}</text>
+                <text class="rc-star-off">{{peerEval.star_off}}</text>
+              </view>
+            </view>
+            <view class="row wrap mt-8" wx:if="{{peerEval.tags.length > 0}}">
+              <text class="tag" wx:for="{{peerEval.tags}}" wx:for-item="tg" wx:key="*this">{{tg}}</text>
+            </view>
+            <text class="rc-eval-content mt-12" wx:if="{{peerEval.content}}">{{peerEval.content}}</text>
+            <view class="row wrap mt-12" wx:if="{{peerEval.images.length > 0}}">
+              <image class="rc-eval-img" wx:for="{{peerEval.images}}" wx:for-item="im" wx:key="*this" src="{{im}}" mode="aspectFit" data-src="{{im}}" data-list="{{peerEval.images}}" bindtap="onPreview" />
+            </view>
+            <text class="t-weak fs-20 mt-8 rc-eval-time" wx:if="{{peerEval.time_text}}">{{peerEval.time_text}}</text>
+          </view>
+          <view class="rc-eval-empty" wx:else>等待对方评价</view>
+        </view>
+
+        <view class="rc-detail-ops">
+          <view class="btn btn-primary btn-block" wx:if="{{detail.op === 'got'}}" data-id="{{detail.id}}" data-apply-id="{{detail.apply_id}}" bindtap="onConfirm">我已收货</view>
+          <view class="btn btn-primary btn-block" wx:elif="{{detail.op === 'rate'}}" data-id="{{detail.id}}" bindtap="onEvaluate">去评价</view>
+          <view class="btn btn-plain btn-block rc-btn-done" wx:elif="{{detail.op === 'rated'}}">✓ 已评价</view>
+          <view class="btn btn-plain btn-block rc-btn-done" wx:elif="{{detail.role === 'to' && detail.status === 'pending'}}">✓ 已交付，待买家收货</view>
+          <view class="btn btn-plain btn-block mt-16" wx:if="{{detail.apply_id}}" data-apply-id="{{detail.apply_id}}" bindtap="onChat">查看协商记录</view>
+        </view>
+      </block>
+
+      <block wx:else>
+        <empty-state icon="单" text="成交记录不存在或已删除" btn-text="返回" bind:action="goBack" />
+      </block>
+    </view>
+  </block>
+
+  <!-- 下架 / 重新上架 确认弹窗（底部弹层：标题 + 说明 + 取消/确定） -->
+  <view wx:if="{{sheet.show}}" class="od-mask" catchtap="onSheetCancel" catchtouchmove="noop"></view>
+  <view wx:if="{{sheet.show}}" class="od-sheet">
+    <view class="od-sheet-title">{{sheet.title}}</view>
+    <view class="od-sheet-desc">{{sheet.desc}}</view>
+    <view class="od-sheet-btns">
+      <view class="od-sheet-btn od-sheet-cancel" catchtap="onSheetCancel">取消</view>
+      <view class="od-sheet-btn od-sheet-ok" catchtap="onSheetOk">{{sheet.okText}}</view>
+    </view>
+  </view>
+
+</view>

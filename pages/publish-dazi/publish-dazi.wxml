@@ -1,0 +1,66 @@
+<!-- 发起找搭子：柚币提示 + 二期说明 + 标题 + 分类 chips + 描述 + 图片九宫格 + 条款 + 提交 -->
+<view class="page">
+
+  <view class="verify-banner" wx:if="{{needVerify}}">🪪 实名认证后即可发布，请前往「我的-实名认证」完成认证</view>
+
+  <view class="pd-body">
+    <view class="safety-bar pd-guide">🍊 发布找搭子图文帖，审核通过后展示给邻居。</view>
+    <view class="pd-note">一期为图文帖 + 评论交流；时间 / 人数上限 / 地点 / 费用等报名组局能力二期开放。</view>
+
+    <view class="pd-card">
+      <view class="form-item">
+        <view class="form-label"><text class="form-required"></text>标题</view>
+        <input
+          class="form-input"
+          value="{{title}}"
+          placeholder="例：周三晚羽毛球局 · 缺2人"
+          maxlength="{{titleMax}}"
+          bindinput="onTitle"
+        />
+        <view class="form-counter">{{titleLen}}/{{titleMax}}</view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label"><text class="form-required"></text>分类</view>
+        <view class="chip-group pd-cats">
+          <view
+            wx:for="{{cats}}"
+            wx:key="*this"
+            class="chip {{cat === item ? 'pd-chip-on' : ''}}"
+            data-cat="{{item}}"
+            bindtap="onCat"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label"><text class="form-required"></text>活动描述</view>
+        <textarea
+          class="form-textarea"
+          placeholder="强度、注意事项、适合谁…"
+          placeholder-class="form-placeholder"
+          maxlength="{{descMax}}"
+          value="{{description}}"
+          bindinput="onDesc"
+        ></textarea>
+        <view class="form-counter">{{descLen}}/{{descMax}}</view>
+      </view>
+
+      <view class="pd-uploader">
+        <image-uploader value="{{images}}" max="{{imgMax}}" bind:change="onImages" />
+      </view>
+    </view>
+
+    <view class="check-line pd-agree" bindtap="onAgree">
+      <view class="check-box {{agreed ? 'check-box-on' : ''}}"></view>
+      <view class="check-text">本人承诺活动真实合规，线下活动风险自行承担</view>
+    </view>
+
+    <button
+      class="btn btn-primary btn-block btn-lg pd-submit"
+      disabled="{{submitting}}"
+      bindtap="onSubmit"
+    >发起活动</button>
+  </view>
+
+</view>

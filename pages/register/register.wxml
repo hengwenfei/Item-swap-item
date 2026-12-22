@@ -1,0 +1,88 @@
+<!-- 注册页：2 步流（step0 手机号快捷登录 / step2 选小区） -->
+<!-- step2 底部完成按钮固定悬浮，容器补等量下内边距，避免列表末尾与提示被压住 -->
+<view class="page reg {{step === 2 ? 'reg-fixed-btn' : ''}}">
+
+  <!-- 进度条：仅选小区步骤展示（登录页保持纯净的登录界面） -->
+  <view class="reg-bar" wx:if="{{step === 2}}">
+    <view class="reg-bar-seg reg-bar-on"></view>
+    <view class="reg-bar-seg reg-bar-on"></view>
+  </view>
+
+  <!-- step0：手机号快捷登录（仅手机号授权，不发短信验证码） -->
+  <block wx:if="{{step === 0}}">
+    <view class="reg-logo-wrap">
+      <image class="reg-logo" src="/assets/stickers/logo-laugh.png" mode="aspectFit" />
+    </view>
+    <view class="reg-title">柚安觅</view>
+    <view class="reg-slogan">住同小区，上柚安觅</view>
+
+    <!-- 原生 button 的 open-type 触发手机号授权，一次授权直接登录，无需验证码 -->
+    <button class="btn reg-btn-wx reg-btn-phone" open-type="{{agree ? 'getPhoneNumber' : ''}}" bindtap="onBtnTap" bindgetphonenumber="onGetPhone" disabled="{{submitting}}">
+      {{submitting ? '登录中…' : '手机号快捷登录'}}
+    </button>
+    <view class="reg-login-tip">使用本机手机号快捷登录，无需验证码</view>
+
+    <view class="reg-guide">🔒 登录即同意《用户协议》与《隐私政策》，手机号仅用于身份核验。</view>
+
+    <!-- 审核合规：协议不默认勾选，须用户主动点选；两个协议拆成独立可点链接 -->
+    <view class="reg-agree">
+      <view class="reg-agree-box {{agree ? 'reg-agree-box-on' : ''}}" catchtap="onToggleAgree">{{agree ? '✓' : ''}}</view>
+      <view class="reg-agree-txt">
+        <text catchtap="onToggleAgree">我已阅读并同意</text><text class="reg-link" catchtap="goAgreement">《用户协议》</text><text catchtap="onToggleAgree">与</text><text class="reg-link" catchtap="goPrivacy">《隐私政策》</text>
+      </view>
+    </view>
+
+    <!-- 邀请码（选填）：扫码/点链接进入自动带入（V2-plan.2 邀请裂变） -->
+    <regbar value="{{inviteCode}}" bind:change="onInviteCode" />
+  </block>
+
+  <!-- step2：选择小区 -->
+  <block wx:if="{{step === 2}}">
+    <view class="reg-h">选择你的小区</view>
+    <view class="reg-h-sub">最多可加入 {{max}} 个小区，顶部随时切换</view>
+
+    <view class="reg-search">
+      <text class="reg-search-ic"></text>
+      <input class="reg-search-inp" value="{{comm.kw}}" placeholder="搜索小区名 / 拼音 / 编号" bindinput="onKw" confirm-type="search" />
+      <text class="reg-search-x" wx:if="{{comm.kw}}" bindtap="onClearKw">✕</text>
+      <text class="reg-search-act" wx:if="{{comm.mode !== 'loc'}}" bindtap="onLocate">{{comm.locating ? '定位中' : '定位'}}</text>
+      <text class="reg-search-act reg-search-act-on" wx:else bindtap="onExitLoc">附近</text>
+    </view>
+
+    <view class="reg-loc-tip" wx:if="{{comm.mode === 'loc'}}">
+      已按距离排序，仅展示附近 {{locRadius}}km 内的小区
+      <text class="reg-loc-x" bindtap="onExitLoc">看全部</text>
+    </view>
+
+    <view class="card reg-comm-list">
+      <view
+        class="reg-comm-item {{idx ? 'reg-comm-line' : ''}}"
+        wx:for="{{comm.list}}"
+        wx:key="id"
+        wx:for-index="idx"
+        data-id="{{item.id}}"
+        bindtap="onToggleComm"
+      >
+        <!-- 选中态查 checkedMap 而非 selected.indexOf()：WXML 表达式不支持方法调用 -->
+        <view class="reg-comm-check {{checkedMap[item.id] ? 'reg-comm-check-on' : ''}}">
+          {{checkedMap[item.id] ? '✓' : ''}}
+        </view>
+        <view class="reg-comm-info">
+          <view class="reg-comm-name">{{item.name}}</view>
+          <!-- distance 仅定位模式下有值（非定位是空串），空时整段隐藏，避免渲染出前导「 · 」 -->
+          <view class="reg-comm-meta"><text wx:if="{{item.distance}}">{{item.distance}} · </text>{{item.households}}户 · {{item.district}}</view>
+        </view>
+      </view>
+      <view class="reg-comm-more" wx:if="{{comm.loading}}">加载中…</view>
+      <view class="reg-comm-more" wx:elif="{{comm.list.length && !comm.hasMore}}">共 {{comm.total}} 个小区，已全部加载</view>
+      <view class="reg-comm-empty" wx:if="{{!comm.list.length && !comm.loading}}">没有匹配的小区，换个关键词或试试定位</view>
+    </view>
+
+    <view class="btn reg-btn-g {{submitting ? 'reg-btn-off' : ''}}" bindtap="onFinish">
+      开启邻里生活（已选 {{selected.length}}/{{max}}）
+    </view>
+
+    <view class="reg-guide reg-guide-end">先进社区逛逛，在“我的”页面可以选择“业主认证”哦</view>
+  </block>
+
+</view>

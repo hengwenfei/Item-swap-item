@@ -1,0 +1,18 @@
+<view wx:if="{{show}}" class="ps-mask" catchtap="onClose">
+  <view class="ps-sheet">
+    <view class="ps-head">
+      <text class="ps-close" catchtap="onClose">✕</text>
+    </view>
+    <view class="ps-grid">
+      <view
+        wx:for="{{items}}"
+        wx:key="key"
+        class="ps-item {{item.soon ? 'ps-item-soon' : ''}}"
+        data-key="{{item.key}}"
+        catchtap="onItem"
+      >
+        <text class="ps-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+</view>

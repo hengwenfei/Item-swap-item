@@ -1,0 +1,35 @@
+<!-- 柚安觅小助手 · 消息通知列表（只读，不提供输入框） -->
+<view class="nt">
+  <view class="nt-hero">
+    <view class="nt-hero-ic">🔔</view>
+    <view class="nt-hero-t">
+      <view class="nt-hero-title">柚安觅小助手</view>
+      <view class="nt-hero-sub">评论、收藏等通知都在这里，点开某条即可查看并回复</view>
+    </view>
+  </view>
+
+  <view wx:if="{{list.length}}" class="nt-list">
+    <view wx:for="{{list}}" wx:key="id" class="nt-row {{item.unread ? 'nt-row-unread' : ''}}"
+      data-id="{{item.id}}" bindtap="onOpen">
+      <view class="nt-ico">{{item.icon}}</view>
+      <view class="nt-body">
+        <view class="nt-text">{{item.content}}</view>
+        <view class="nt-meta">
+          <text>{{item.time_text}}</text>
+          <text class="nt-link">{{item.linkable ? '查看详情 ›' : '暂无关联内容'}}</text>
+        </view>
+      </view>
+      <view wx:if="{{item.unread}}" class="nt-dot"></view>
+    </view>
+
+    <view wx:if="{{loading}}" class="nt-tip">加载中…</view>
+    <view wx:elif="{{hasMore}}" class="nt-tip">上拉加载更早通知</view>
+    <view wx:else class="nt-tip">没有更早的通知了</view>
+  </view>
+
+  <view wx:elif="{{loaded}}" class="nt-empty">
+    <view class="nt-empty-ic">🔔</view>
+    <view class="nt-empty-t">暂时没有通知</view>
+    <view class="nt-empty-s">有人评论、收藏你的内容时，会在这里提醒你</view>
+  </view>
+</view>

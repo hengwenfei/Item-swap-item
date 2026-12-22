@@ -1,0 +1,59 @@
+<view class="page">
+  <view class="page-pad">
+
+    <view class="segment mb-16">
+      <view class="segment-item {{kind === 'goods' ? 'segment-item-active' : ''}}" data-kind="goods" bindtap="onKind">闲置</view>
+      <view class="segment-item {{kind === 'want' ? 'segment-item-active' : ''}}" data-kind="want" bindtap="onKind">求物</view>
+    </view>
+
+    <view class="chip-group mb-16">
+      <view
+        class="chip {{status === item.value ? 'chip-active' : ''}}"
+        wx:for="{{chips}}"
+        wx:key="text"
+        data-value="{{item.value}}"
+        bindtap="onStatus">{{item.text}}</view>
+    </view>
+
+    <view class="mp-sum" wx:if="{{!loading}}">共 {{total}} 条 · 按发布时间排序</view>
+
+    <view class="loading-more" wx:if="{{loading}}">加载中…</view>
+    <block wx:elif="{{list.length > 0}}">
+      <view class="post-item {{item.has_ops ? 'post-item-ops' : ''}}" wx:for="{{list}}" wx:key="id" wx:for-index="idx">
+
+        <goods-card
+          wx:if="{{kind === 'goods'}}"
+          item="{{item}}"
+          show-status="{{true}}"
+          show-favorite="{{false}}"
+          bind:tap="onCardTap" />
+        <want-card
+          wx:else
+          item="{{item}}"
+          show-status="{{true}}"
+          show-favorite="{{false}}"
+          bind:tap="onCardTap" />
+
+        <view class="reject-tip" wx:if="{{item.can_reason && item.reason_text}}">未通过：{{item.reason_text}}</view>
+
+        <view class="post-ops" wx:if="{{item.has_ops}}">
+          <view class="btn btn-sm btn-plain op" wx:if="{{item.can_withdraw}}" data-id="{{item.id}}" bindtap="onWithdraw">撤回</view>
+          <view class="btn btn-sm btn-danger op" wx:if="{{item.can_offline}}" data-id="{{item.id}}" bindtap="onOffline">下架</view>
+          <view class="btn btn-sm btn-plain op" wx:if="{{item.can_pause}}" data-id="{{item.id}}" bindtap="onPause">暂停接受申请</view>
+          <view class="btn btn-sm btn-plain op" wx:if="{{item.can_resume}}" data-id="{{item.id}}" bindtap="onResume">恢复接受申请</view>
+          <view class="btn btn-sm btn-primary op" wx:if="{{item.can_republish}}" data-id="{{item.id}}" bindtap="onRepublish">重新上架</view>
+          <view class="btn btn-sm btn-plain op" wx:if="{{item.can_reason}}" data-index="{{idx}}" bindtap="onReason">查看原因</view>
+          <view class="btn btn-sm btn-plain op" wx:if="{{item.can_reason}}" data-id="{{item.id}}" bindtap="onEdit">编辑重发</view>
+        </view>
+
+      </view>
+
+      <view class="loading-more" wx:if="{{loadingMore}}">加载中…</view>
+      <view class="loading-more" wx:elif="{{!hasMore}}">没有更多了</view>
+    </block>
+    <block wx:else>
+      <empty-state icon="发" text="{{emptyText}}" btn-text="{{emptyBtn}}" bind:action="onEmpty" />
+    </block>
+
+  </view>
+</view>

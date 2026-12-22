@@ -1,0 +1,168 @@
+<!-- 礼品详情：大图 + 名称/库存 + 柚币价 + 兑换说明 + 图片格（售罄遮罩）+ 兑换进度 + 邻居晒图 -->
+<view class="page gd-page">
+  <block wx:if="{{item}}">
+
+    <view class="gd-hero">
+      <image wx:if="{{item.cover}}" class="gd-img" src="{{item.cover}}" mode="aspectFill" />
+      <view wx:else class="gd-emoji"><text>{{emoji}}</text></view>
+    </view>
+
+    <view class="gd-body">
+      <view class="gd-name">{{item.name}}</view>
+      <view class="gd-sub">
+        <text class="gd-stock">{{sold ? '已兑完' : '剩余 ' + item.stock + ' 件'}}</text>
+        <text wx:if="{{sold}}" class="tag tag-danger gd-sold-tag">已售罄</text>
+        <text class="gd-dot">·</text>
+        <text class="gd-origin">柚安觅官方出品</text>
+        <view class="gd-brand">
+          <view class="gd-brand-av">🍊</view>
+          <text class="gd-brand-n">柚安觅小柚</text>
+        </view>
+      </view>
+
+      <!-- 兑换所需柚币 + 规格 / 描述 -->
+      <view class="gd-card">
+        <view class="gd-coin-row">
+          <view class="gd-coin-av">柚</view>
+          <view class="gd-coin-main">
+            <view class="gd-coin-l">兑换所需柚币</view>
+            <view class="gd-coin-v">🍊 {{item.coin}}<text class="gd-coin-s">免邮 · 确认后寄出</text></view>
+          </view>
+        </view>
+
+        <view class="gd-rows">
+          <view class="gd-row">
+            <text class="gd-row-l">名称</text>
+            <text class="gd-row-v">{{item.name}}</text>
+          </view>
+          <view wx:if="{{item.mat}}" class="gd-row">
+            <text class="gd-row-l">材质</text>
+            <text class="gd-row-v">{{item.mat}}</text>
+          </view>
+          <view wx:if="{{item.size}}" class="gd-row">
+            <text class="gd-row-l">尺寸</text>
+            <text class="gd-row-v">{{item.size}}</text>
+          </view>
+          <view class="gd-desc">
+            <view class="gd-desc-l">{{item.kind === 'coupon' ? '使用说明' : '物品描述'}}</view>
+            <view class="gd-desc-t">{{item.desc}}</view>
+            <view wx:if="{{item.kind === 'coupon'}}" class="gd-desc-t">有效期 {{item.valid_days || 30}} 天，到店出示券码核销，逾期作废不可折现。</view>
+            <view wx:else class="gd-desc-t">兑换后客服将在 24 小时内联系确认收货信息，定制礼品 3 个工作日内寄出。</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 图片格 + 售罄遮罩 -->
+      <view class="gd-photos">
+        <view wx:for="{{thumbs}}" wx:key="index" class="gd-photo" data-src="{{item.src}}" bindtap="onPreview">
+          <image wx:if="{{item.src}}" class="gd-photo-img" src="{{item.src}}" mode="aspectFill" />
+          <view wx:else class="gd-photo-ph"><text>{{item.ico}}</text></view>
+        </view>
+        <view wx:if="{{sold}}" class="gd-sold-mask">
+          <view class="gd-stamp">已售罄</view>
+        </view>
+      </view>
+
+      <!-- 兑换进度 -->
+      <view class="gd-flow">
+        <flow-bar step="{{step}}" title="兑换进度" labels="{{flowLabels}}" />
+      </view>
+
+      <!-- 兑换按钮 -->
+      <button
+        class="btn {{can ? 'btn-primary' : 'btn-plain'}} gd-ex-btn"
+        disabled="{{exchanging}}"
+        bindtap="onExchange"
+      >{{sold ? '已售罄 · 暂不可兑换' : (can ? (exchanging ? '兑换中…' : '确认兑换 · 🍊 ' + item.coin + ' 柚币') : '柚币不足，还差 ' + diff + ' 枚')}}</button>
+
+      <!-- 邻居晒图 -->
+      <view class="gd-cmt-h">
+        <text class="gd-cmt-t">邻居晒图 {{comments.length}}</text>
+        <text class="gd-cmt-s" bindtap="openCmt">我要晒图 ›</text>
+      </view>
+      <view class="gd-cmt-list">
+        <view wx:for="{{comments}}" wx:key="id" class="gd-cmt">
+          <view class="gd-cmt-av">
+            <image wx:if="{{item.avatar}}" class="gd-cmt-av-img" src="{{item.avatar}}" />
+            <text wx:else>{{item.nickName[0]}}</text>
+          </view>
+          <view class="gd-cmt-body">
+            <view class="gd-cmt-name">{{item.nickName}}</view>
+            <view class="gd-cmt-txt">{{item.content}}</view>
+            <view class="gd-cmt-cm">{{item.time_text}}</view>
+          </view>
+        </view>
+        <view wx:if="{{!comments.length}}" class="gd-cmt-empty">还没有邻居晒图，兑换后来说两句吧～</view>
+      </view>
+      <view class="footer-holder"></view>
+    </view>
+
+    <!-- 固定评论栏 + 客服入口 -->
+    <view class="footer-bar gd-foot">
+      <view class="gd-bar-inp" bindtap="openCmt">
+        <view class="gd-bar-ico">✏️</view>
+        <text class="gd-bar-ph">说点什么，或晒晒你的好物…</text>
+      </view>
+      <view class="gd-bar-act" bindtap="onService">
+        <text class="gd-bar-ic">🎧</text>
+        <text class="gd-bar-n">客服</text>
+      </view>
+    </view>
+
+  </block>
+
+  <!-- 兑换确认 -->
+  <view wx:if="{{confirmShow}}" class="gd-sheet-mask" catchtap="closeSheets">
+    <view class="gd-sheet" catchtap="noop">
+      <view class="gd-sheet-head">
+        <text class="gd-sheet-title">确认兑换</text>
+        <text class="gd-sheet-x" catchtap="closeSheets">✕</text>
+      </view>
+      <view class="gd-confirm-name">{{item.name}}</view>
+      <view class="gd-confirm-line"><text>消耗柚币</text><text class="gd-confirm-v">🍊 {{item.coin}}</text></view>
+      <view class="gd-confirm-line"><text>当前余额</text><text class="gd-confirm-v">{{coins}} 枚</text></view>
+      <view class="gd-confirm-tip">确认后将扣除柚币，客服会与你确认收货信息。</view>
+      <view class="gd-sheet-btns">
+        <view class="gd-sheet-btn gd-sheet-line" catchtap="closeSheets">再想想</view>
+        <view class="gd-sheet-btn gd-sheet-primary" catchtap="doExchange">{{exchanging ? '兑换中…' : '确认兑换'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 兑换成功 -->
+  <view wx:if="{{successShow}}" class="gd-sheet-mask" catchtap="closeSheets">
+    <view class="gd-sheet gd-sheet-center" catchtap="noop">
+      <view class="gd-suc-ico">🎉</view>
+      <view class="gd-suc-title">兑换成功</view>
+      <view class="gd-suc-desc">{{item.name}} 已锁定，消耗 {{item.coin}} 柚币<br />客服将与你确认收货信息，3 个工作日内寄出</view>
+      <view class="gd-sheet-btns">
+        <view class="gd-sheet-btn gd-sheet-primary" catchtap="onKefu">联系客服</view>
+      </view>
+      <view class="gd-suc-later" catchtap="closeSheets">稍后再说</view>
+    </view>
+  </view>
+
+  <!-- 企业微信客服 -->
+  <view wx:if="{{kefuShow}}" class="gd-sheet-mask" catchtap="closeSheets">
+    <view class="gd-sheet gd-sheet-center" catchtap="noop">
+      <view class="gd-kefu-title">添加企业微信 · 客服小柚</view>
+      <view class="gd-kefu-sub">兑换售后 / 收货信息确认</view>
+      <view class="gd-qr">
+        <view class="gd-qr-grid">
+          <view wx:for="{{qrCells}}" wx:key="index" class="gd-qr-cell {{item ? 'on' : ''}}"></view>
+        </view>
+      </view>
+      <view class="gd-kefu-tip">微信扫一扫，或点击下方直接进入客服会话</view>
+      <view class="gd-sheet-btns">
+        <view class="gd-sheet-btn gd-sheet-primary" catchtap="goService">进入企业微信聊天</view>
+      </view>
+    </view>
+  </view>
+
+  <cmt-sheet
+    show="{{cmtShow}}"
+    placeholder="说点什么，或晒晒你的好物…"
+    bind:close="closeCmt"
+    bind:send="onSendCmt"
+  />
+</view>

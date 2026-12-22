@@ -1,0 +1,47 @@
+<view wx:if="{{show}}" class="as-mask" catchtap="onClose">
+  <view class="as-panel" catchtap="noop">
+
+    <!-- 会话更多操作（菜单项多时可滑动，scroll-view 才能响应手势滚动） -->
+    <block wx:if="{{mode === 'menu'}}">
+      <view class="as-menu-head">{{title}}</view>
+      <scroll-view class="as-menu-list" scroll-y enhanced show-scrollbar="{{false}}">
+        <view
+          wx:for="{{items}}"
+          wx:key="key"
+          class="as-menu-item {{item.danger ? 'as-danger' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onSelect"
+        >{{item.label}}</view>
+      </scroll-view>
+    </block>
+
+    <!-- 二次确认 -->
+    <block wx:elif="{{mode === 'confirm'}}">
+      <view class="as-confirm">
+        <view class="as-confirm-title">{{title}}</view>
+        <view class="as-confirm-desc">{{desc}}</view>
+        <view class="as-confirm-btns">
+          <view class="as-btn as-btn-line" bindtap="onClose">{{cancelText}}</view>
+          <view class="as-btn as-btn-primary" bindtap="onConfirm">{{confirmText}}</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 转发分享 -->
+    <block wx:else>
+      <view class="as-share-head">
+        <view class="as-share-title">↗ 转发分享</view>
+        <text class="as-share-close" bindtap="onClose">✕</text>
+      </view>
+      <view class="as-share-card">
+        <view class="as-share-t">{{shareTitle || '这条帖子'}}</view>
+        <view class="as-share-s">📍{{location || '小区'}} · 来自邻居的分享</view>
+      </view>
+      <view class="as-share-btns">
+        <view class="as-btn as-btn-primary" data-channel="friend" bindtap="onShare">发送给朋友</view>
+        <view class="as-btn as-btn-line" data-channel="timeline" bindtap="onShare">朋友圈</view>
+      </view>
+    </block>
+
+  </view>
+</view>

@@ -1,0 +1,29 @@
+<view class="page">
+
+  <view class="mf-sum" wx:if="{{!loading && total > 0}}">共 {{total}} 条动态 · 按发布时间排序</view>
+
+  <view class="loading-more" wx:if="{{loading}}">加载中…</view>
+
+  <block wx:elif="{{list.length > 0}}">
+    <view class="mf-cols">
+      <view class="mf-col">
+        <feed-card wx:for="{{col1}}" wx:key="id" item="{{item}}" manage="{{true}}" bind:hide="onHide" bind:remove="onDelete" bind:tap="onCard" />
+      </view>
+      <view class="mf-col">
+        <feed-card wx:for="{{col2}}" wx:key="id" item="{{item}}" manage="{{true}}" bind:hide="onHide" bind:remove="onDelete" bind:tap="onCard" />
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loadingMore}}">加载中…</view>
+    <view class="mf-foot" wx:elif="{{!hasMore}}">已展示全部 {{total}} 条动态</view>
+  </block>
+
+  <empty-state
+    wx:else
+    icon="发"
+    text="还没有发布过动态"
+    sub="记录小区里的新鲜事，让邻居认识你"
+    btn-text="去发动态"
+    bind:action="onEmpty" />
+
+</view>

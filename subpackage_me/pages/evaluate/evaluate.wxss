@@ -1,0 +1,239 @@
+@import "../../../styles/common.wxss";
+
+.card {
+  border-radius: 35rpx;
+}
+
+/* ---------- 交易完成成功头（原型 ratePage） ---------- */
+.ev-done {
+  padding: 28rpx 0 0;
+  text-align: center;
+}
+
+.ev-ring {
+  width: 146rpx;
+  height: 146rpx;
+  border-radius: 50%;
+  margin: 0 auto;
+  background: #1FA45B;
+  box-shadow: 0 16rpx 38rpx rgba(31, 164, 91, 0.30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ev-ring-in {
+  width: 115rpx;
+  height: 115rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #116E44;
+  font-size: 54rpx;
+  font-weight: 800;
+  line-height: 115rpx;
+  text-align: center;
+}
+
+.ev-done-t {
+  margin-top: 26rpx;
+  font-size: 37rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.ev-done-s {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.ev-flow {
+  display: flex;
+  margin: 34rpx 0 0;
+  background: #EAF6EF;
+  border-radius: 30rpx;
+  padding: 28rpx 12rpx 22rpx;
+}
+
+.ev-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.ev-line {
+  position: absolute;
+  top: 19rpx;
+  left: -50%;
+  width: 100%;
+  height: 5rpx;
+  background: #1FA45B;
+}
+
+.ev-dot {
+  position: relative;
+  z-index: 1;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #1FA45B;
+  border: 4rpx solid #FFFFFF;
+  color: #FFFFFF;
+  font-size: 21rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ev-step-t {
+  margin-top: 12rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #116E44;
+  white-space: nowrap;
+}
+
+.ev-eco {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 24rpx 26rpx;
+  margin-top: 28rpx;
+}
+
+.ev-eco-ico {
+  font-size: 40rpx;
+  flex: none;
+}
+
+.ev-eco-t {
+  flex: 1;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #6B7280;
+}
+
+.ev-follow {
+  flex: none;
+  padding: 13rpx 25rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #116E44;
+  background: #EAF6EF;
+}
+
+.ev-follow-on {
+  color: #9CA3AF;
+  background: #F3F4F6;
+}
+
+.ev-continue {
+  flex: 1;
+  margin-right: 16rpx;
+  color: #6B7280;
+  border-color: #E8EAED;
+}
+
+/* 原型底栏 flex:1 / flex:2 */
+.ev-submit {
+  flex: 2;
+}
+
+/* ---------- 一句话评价卡（原型 ratePage 3327-3336） ---------- */
+.ev-eval {
+  margin-top: 22rpx;
+  padding: 26rpx;
+  text-align: left;
+}
+
+.ev-eval-t {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.ev-eval-ta {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 120rpx;
+  margin-top: 18rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  color: #1A1A1A;
+  background: #F7F5EF;
+  border-radius: 20rpx;
+}
+
+.ev-eval-chips {
+  margin-top: 22rpx;
+}
+
+.ev-eval-img-label {
+  margin-top: 26rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.ev-eval image-uploader {
+  display: block;
+  margin-top: 14rpx;
+}
+
+.ev-ph {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 14rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  background: linear-gradient(135deg, #F3F4F6, #E8EAED);
+  color: #9CA3AF;
+}
+
+.ev-ph-want {
+  background: linear-gradient(135deg, #F3F4F6, #E8EAED);
+  color: #9CA3AF;
+}
+
+.ev-title {
+  font-size: 28rpx;
+  color: #1A1A1A;
+  line-height: 40rpx;
+}
+
+.ev-meta {
+  font-size: 24rpx;
+  color: #6B7280;
+  line-height: 36rpx;
+}
+
+.ev-form {
+  background: #fff;
+  border-radius: 35rpx;
+  overflow: hidden;
+  margin-bottom: 23rpx;
+}
+
+.ev-last {
+  border-bottom: none;
+}
+
+.ev-check {
+  padding: 0;
+  background: transparent;
+}
+
+.ev-deny-hint {
+  font-size: 22rpx;
+  color: #6B7280;
+  line-height: 34rpx;
+  text-align: center;
+  margin-top: 16rpx;
+  padding: 0 40rpx;
+}

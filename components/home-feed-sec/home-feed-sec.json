@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "feed-card": "/components/feed-card/feed-card"
+  }
+}

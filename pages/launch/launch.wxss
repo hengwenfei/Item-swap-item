@@ -1,0 +1,156 @@
+/* 启动页 splash：对齐原型 splash 视图（浅绿底 C.y #EAF6EF + 深色字） */
+.splash {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: #EAF6EF;
+  overflow: hidden;
+}
+
+/* 等云端配置期间的占位：白底，等配置确定后再切浅绿品牌页或整屏背景图 */
+.splash-wait {
+  background: #FFFFFF;
+}
+
+/* 整屏背景图（configs.splash_bg）：绝对铺满，aspectFill 裁切；不配则维持浅绿品牌页 */
+.splash-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* 装饰叶片已按原型 splash 移除（原型仅浅绿底 + 居中品牌区） */
+
+/* 顶部活动条（后台 configs.splash_activity 注入；不配置则不展示，维持满屏品牌） */
+.splash-act {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  margin-bottom: 60rpx;
+  padding: 22rpx 32rpx;
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  max-width: 620rpx;
+}
+
+.splash-act-ic {
+  font-size: 56rpx;
+  line-height: 1;
+}
+
+/* 活动条配图（可选）：云存储 fileID 或 https URL，方图裁切 */
+.splash-act-img {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 16rpx;
+  flex: none;
+  background: #F3F4F6;
+}
+
+.splash-act-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.splash-act-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.splash-act-sub {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.splash-brand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 有活动时品牌区整体缩小，让活动信息有呼吸空间 */
+.splash-brand-sm .splash-logo {
+  font-size: 190rpx;
+}
+
+.splash-brand-sm .splash-name {
+  margin-top: 28rpx;
+  font-size: 52rpx;
+}
+
+.splash-brand-sm .splash-slogan {
+  margin-top: 46rpx;
+  font-size: 34rpx;
+}
+
+.splash-logo {
+  font-size: 246rpx;
+  line-height: 1;
+}
+
+.splash-name {
+  margin-top: 38rpx;
+  font-size: 60rpx;
+  font-weight: 800;
+  letter-spacing: 4rpx;
+  color: #1A1A1A;
+}
+
+.splash-pinyin {
+  margin-top: 15rpx;
+  font-size: 33rpx;
+  letter-spacing: 0;
+  color: #116E44;
+}
+
+.splash-slogan {
+  margin-top: 65rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  color: #1A1A1A;
+}
+
+.splash-sub {
+  margin-top: 19rpx;
+  font-size: 27rpx;
+  color: #116E44;
+}
+
+.splash-foot {
+  position: absolute;
+  bottom: 115rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 19rpx;
+}
+
+.splash-tags {
+  font-size: 25rpx;
+  color: #6B7280;
+}
+
+/* 浅绿底之上的进入按钮：品牌绿实心 + 白字（原型 .btn-p） */
+.splash-btn {
+  padding: 19rpx 50rpx;
+  border-radius: 23rpx;
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-size: 29rpx;
+  font-weight: 600;
+  box-shadow: 0 6rpx 20rpx rgba(31, 164, 91, 0.30);
+}

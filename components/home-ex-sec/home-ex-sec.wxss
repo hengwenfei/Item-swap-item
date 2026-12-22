@@ -1,0 +1,34 @@
+/* 首页柚币兑换段：组件作用域字面量色值（原型 homeExSec L735-745） */
+.hx-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 23rpx 31rpx 0;
+}
+
+.hx-sub {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.hx-num {
+  font-size: 27rpx;
+  font-weight: 800;
+  color: #116E44;
+}
+
+.hx-all {
+  font-size: 24rpx;
+  color: #116E44;
+}
+
+.hx-list {
+  margin-top: 19rpx;
+  white-space: nowrap;
+}
+
+.hx-track {
+  display: inline-flex;
+  gap: 23rpx;
+  padding: 0 31rpx;
+}

@@ -1,0 +1,87 @@
+<view class="page page-pad">
+
+  <!-- 状态卡（原型 verify L2144-2150：未认证柚黄底 / 已认证浅绿底，白色小方胶囊 + 800 大标题） -->
+  <view class="ov-status {{status === 'ok' ? 'ov-status-ok' : ''}}">
+    <view class="ov-status-chip {{status === 'rejected' ? 'warn' : ''}}">
+      {{status === 'ok' ? '已完成' : status === 'pending' ? '审核中' : status === 'rejected' ? '未通过' : '未认证 · 建议完成'}}
+    </view>
+    <view class="ov-status-title">{{status === 'ok' ? '你已是认证业主 ✓' : '业主认证，让邻里更可信'}}</view>
+    <view class="ov-status-desc" wx:if="{{status === 'ok'}}">信息仅用于社区信任体系，不对外展示，可随时申请注销。</view>
+    <view class="ov-status-desc" wx:elif="{{status === 'pending'}}">缴费单已提交，工作人员会在 1 个工作日内完成核对。</view>
+    <view class="ov-status-desc" wx:elif="{{status === 'rejected'}}">上次认证未通过：{{remark || '缴费单信息不清晰或无小区名称'}}。可重新上传凭证再次提交。</view>
+    <view class="ov-status-desc" wx:else>1 分钟完成，仅用于社区信任体系，不对外展示你的证件信息。</view>
+  </view>
+
+  <!-- 认证后你可以（原型 bonus L2136-2158：纵向 4 行，emoji + 标题 + 描述，行间分隔线） -->
+  <block wx:if="{{status !== 'ok'}}">
+    <view class="ov-sec">认证后你可以</view>
+    <view class="card ov-bonus">
+      <view class="ov-bonus-row">
+        <text class="ov-bonus-ic">🪪</text>
+        <view class="ov-bonus-body">
+          <view class="ov-bonus-t">升级为「认证业主」</view>
+          <view class="ov-bonus-d">发布闲置、求物、找搭子与小区动态</view>
+        </view>
+      </view>
+      <view class="ov-bonus-row">
+        <text class="ov-bonus-ic">🏅</text>
+        <view class="ov-bonus-body">
+          <view class="ov-bonus-t">进入热心邻居榜</view>
+          <view class="ov-bonus-d">看看自己在小区的热心排名</view>
+        </view>
+      </view>
+      <view class="ov-bonus-row">
+        <text class="ov-bonus-ic">🤝</text>
+        <view class="ov-bonus-body">
+          <view class="ov-bonus-t">邻居更信任你</view>
+          <view class="ov-bonus-d">动态与置换详情页展示「业主」标识</view>
+        </view>
+      </view>
+      <view class="ov-bonus-row">
+        <text class="ov-bonus-ic">🎁</text>
+        <view class="ov-bonus-body">
+          <view class="ov-bonus-t">可兑换柚币好物</view>
+          <view class="ov-bonus-d">每日登录攒柚币，兑换社区好物</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 填写认证信息（原型 L2160-2169：凭证类型 chip 多选 + 虚线上传框） -->
+    <view class="ov-sec">填写认证信息</view>
+    <view class="card ov-form">
+      <view class="ov-form-tip">上传小区凭证 <text class="ov-req">*必填</text> · 可多选，至少选 1 项</view>
+      <view class="ov-chips">
+        <view
+          wx:for="{{docOpts}}"
+          wx:key="*this"
+          class="ov-chip {{docTypes[item] ? 'on' : ''}}"
+          data-doc="{{item}}"
+          bindtap="onDocToggle"
+        >{{docTypes[item] ? '✓ ' : ''}}{{item}}</view>
+      </view>
+      <view class="ov-upload {{images.length ? 'done' : ''}}" bindtap="onUpload">
+        <text class="ov-upload-mark">{{images.length ? '✓' : '＋'}}</text>
+        <text>{{images.length ? '凭证已上传（点击可继续添加）' : '点击上传凭证照片'}}</text>
+      </view>
+      <!-- 已传凭证缩略图（可删除，业务上便于确认照片内容） -->
+      <view class="ov-thumbs" wx:if="{{images.length}}">
+        <view class="ov-thumb" wx:for="{{images}}" wx:key="*this">
+          <image class="ov-thumb-img" src="{{item}}" mode="aspectFill" />
+          <view class="ov-thumb-del" data-index="{{index}}" catchtap="onDelImage">✕</view>
+        </view>
+      </view>
+      <view wx:if="{{communityName}}" class="ov-comm">认证小区：{{communityName}}</view>
+    </view>
+
+    <view class="ov-guide">
+      <text class="ov-guide-ic">ⓘ</text>
+      <text>认证信息由平台加密存储，仅用于社区信任体系</text>
+    </view>
+
+    <view class="ov-submit {{submitting ? 'ov-submit-off' : ''}}" bindtap="onSubmit">
+      {{submitting ? '识别中…' : '提交认证'}}
+    </view>
+    <view class="ov-later" bindtap="goBack">稍后再说，先浏览 ›</view>
+  </block>
+
+</view>

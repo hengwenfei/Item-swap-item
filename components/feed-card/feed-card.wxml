@@ -1,0 +1,52 @@
+<!-- 小红书风动态卡：白卡 + 封面（图片/动图/视频首帧）/ 纯文字大字报 + 标题 2 行 + 作者·点赞 -->
+<view class="fc-card {{manage && item.hidden ? 'fc-hidden' : ''}}" catchtap="onTap">
+  <!-- 管理模式：隐藏 / 删除 圆钮（仅我的动态页），catchtap 阻断卡片跳转；
+       已隐藏时眼睛睁开展示，点击恢复显示 -->
+  <view wx:if="{{manage}}" class="fc-ops">
+    <view class="fc-op" catchtap="onHide" aria-label="{{item.hidden ? '取消隐藏' : '隐藏动态'}}">
+      <view class="fc-op-ic {{item.hidden ? 'fc-op-ic-eye-on' : 'fc-op-ic-eye-off'}}"></view>
+    </view>
+    <view class="fc-op" catchtap="onDelete" aria-label="删除动态">
+      <view class="fc-op-ic fc-op-ic-trash"></view>
+    </view>
+  </view>
+
+  <!-- 有媒体：原型固定 230px 高，aspectFill 铺满 -->
+  <view wx:if="{{hasMedia}}" class="fc-media">
+    <image
+      wx:if="{{cover}}"
+      class="fc-img"
+      src="{{cover}}"
+      mode="aspectFill"
+      lazy-load
+      bindload="onImgLoad"
+    />
+    <view wx:else class="fc-video-empty">🎬</view>
+    <view wx:if="{{isVideo}}" class="fc-play">▶</view>
+  </view>
+
+  <!-- 纯文字：大字报（分类色打底 + 大字居中 + 引号装饰） -->
+  <view wx:else class="fc-poster" style="background: linear-gradient(160deg, {{bg}} 0%, #FFFFFF 100%)">
+    <text class="fc-quote">“</text>
+    <view class="fc-poster-t {{posterCls}}">{{posterText}}</view>
+    <text class="fc-quote fc-quote-end">”</text>
+    <view class="fc-poster-cat">#{{item.cat}}</view>
+  </view>
+
+  <view class="fc-body">
+    <view class="fc-title">{{item.content}}</view>
+
+    <view class="fc-foot">
+      <view class="fc-av">
+        <image wx:if="{{item.avatar}}" class="fc-av-img" src="{{item.avatar}}" />
+        <text wx:else class="fc-av-ch">{{item.nickName[0]}}</text>
+      </view>
+      <text class="fc-name">{{item.nickName}}</text>
+      <text wx:if="{{roleLabel}}" class="fc-role {{roleCls}}">{{roleLabel}}</text>
+      <view class="fc-like {{item.liked ? 'on' : ''}}">
+        <text class="fc-like-ic">❤️</text>
+        <text class="fc-like-n">{{likeText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

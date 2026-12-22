@@ -1,0 +1,183 @@
+/**
+ * 柚币兑换好物样式（原型 exchange L2212-2227，px → rpx ×1.923）
+ * 双列礼品卡：图 / 名称 / 库存 / 🍊价格 / 兑换按钮 + 售罄遮罩
+ */
+@import "../../../styles/common.wxss";
+
+.card {
+  border-radius: 35rpx;
+}
+
+.ex-top {
+  display: flex;
+  align-items: center;
+  margin-right: 31rpx;
+}
+
+.ex-guide {
+  flex: 1;
+  margin: 23rpx 0 0 31rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.ex-mine {
+  flex-shrink: 0;
+  margin: 23rpx 0 0 19rpx;
+  font-size: 24rpx;
+  color: #116E44;
+  white-space: nowrap;
+}
+
+.ex-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 23rpx 31rpx 39rpx;
+}
+
+.ex-card {
+  display: flex;
+  flex-direction: column;
+  width: calc((100% - 23rpx) / 2);
+  margin: 0 0 23rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 35rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ex-ibox {
+  position: relative;
+  height: 230rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EAF6EF;
+  overflow: hidden;
+}
+
+.ex-kind {
+  position: absolute;
+  top: 15rpx;
+  left: 15rpx;
+  z-index: 3;
+  padding: 4rpx 12rpx;
+  background: rgba(17, 110, 68, 0.92);
+  color: #FFFFFF;
+  font-size: 20rpx;
+  border-radius: 99rpx;
+}
+
+.ex-img {
+  width: 100%;
+  height: 100%;
+}
+
+.ex-emoji {
+  font-size: 84rpx;
+}
+
+/* 售罄遮罩：暗色蒙层 + 白色印章字 */
+.ex-sold {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.ex-sold-stamp {
+  padding: 8rpx 22rpx;
+  border: 3rpx solid #FFFFFF;
+  border-radius: 999rpx;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.ex-pad {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 23rpx;
+}
+
+.ex-name {
+  display: -webkit-box;
+  min-height: 76rpx;
+  overflow: hidden;
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ex-desc {
+  display: -webkit-box;
+  min-height: 62rpx;
+  margin-top: 8rpx;
+  overflow: hidden;
+  font-size: 22rpx;
+  line-height: 1.4;
+  color: #6B7280;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ex-merchant {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #116E44;
+}
+
+.ex-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 15rpx;
+}
+
+.ex-coin {
+  font-size: 29rpx;
+  font-weight: 800;
+  color: #116E44;
+}
+
+.ex-stock {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+/* 与原型一致：整宽兑换按钮（绿实心白字），售罄置灰 */
+.ex-btn {
+  width: 100%;
+  height: 62rpx;
+  line-height: 62rpx;
+  margin-top: 19rpx;
+  border-radius: 999rpx;
+  text-align: center;
+  font-size: 25rpx;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+.ex-btn.on {
+  background: #1FA45B;
+  border: 2rpx solid #1FA45B;
+  color: #FFFFFF;
+}
+
+.ex-btn.sold {
+  background: #F3F4F6;
+  border: 2rpx solid #E8EAED;
+  color: #9CA3AF;
+}

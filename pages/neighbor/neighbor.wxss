@@ -1,0 +1,338 @@
+/**
+ * 邻里帮：板块块 / 搜索行 / 交易模式圆点 / 双列瀑布流
+ * 原型 neighbor() L1814-1824 + nbBlocks() L2696-2716 + nbSwap() L2717-2730。
+ * 品牌色：#1FA45B / #116E44 / #EAF6EF / #E8EAED / #F3F4F6；px → rpx ×1.923。
+ */
+
+.nb {
+  min-height: 100vh;
+  background: #FFFFFF;
+  /* 让出自定义 tabBar（115rpx）+ 安全区，末条内容不被压住 */
+  padding-bottom: calc(139rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------------- 头部 ---------------- */
+.nb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 40rpx 4rpx;
+}
+
+.nb-title {
+  font-size: 42rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.nb-loc {
+  font-size: 25rpx;
+  color: #6B7280;
+}
+
+/* 模块关闭提示 */
+.nb-closed {
+  margin: 24rpx 32rpx 0;
+  padding: 22rpx 28rpx;
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 25rpx;
+  line-height: 1.65;
+  border-radius: 28rpx;
+}
+
+/* ---------------- banner ---------------- */
+.nb-banner-wrap {
+  margin: 24rpx 32rpx 0;
+}
+
+/* ---------------- nbBlocks 吸顶块（板块块 + 搜索行） ---------------- */
+.nb-blocks {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  margin-top: 20rpx;
+  padding: 20rpx 32rpx 16rpx;
+  background: #FFFFFF;
+  border-bottom: 2rpx solid #E8EAED;
+}
+
+.nb-block-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.nb-block {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 24rpx 10rpx;
+  border-radius: 30rpx;
+  background: #FFFFFF;
+  border: 3rpx solid #E8EAED;
+  font-size: 31rpx;
+  font-weight: 600;
+  color: #6B7280;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* 选中：品牌绿实心 + 白字（原型 nbBlocks L2702） */
+.nb-block-on {
+  background: #1FA45B;
+  border-color: #1FA45B;
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+/* 找搭子未上线：入口常显但弱化 */
+.nb-block-soon {
+  color: #9CA3AF;
+}
+
+.nb-block-tag {
+  flex: none;
+  padding: 2rpx 8rpx;
+  border-radius: 8rpx;
+  background: #F3F4F6;
+  color: #9CA3AF;
+  font-size: 18rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------------- mgmtBar ---------------- */
+.nb-mgmt {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin: 24rpx 32rpx 0;
+  padding: 24rpx 28rpx;
+  background: #F8ECEC;
+  border-radius: 32rpx;
+}
+
+.nb-mgmt-ic {
+  font-size: 42rpx;
+}
+
+.nb-mgmt-txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.nb-mgmt-t {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.nb-mgmt-s {
+  margin-top: 4rpx;
+  font-size: 23rpx;
+  color: #6B7280;
+}
+
+.nb-mgmt-arrow {
+  font-size: 30rpx;
+  color: #6B7280;
+}
+
+/* ---------------- nbSwap 视图 ---------------- */
+.nb-swap {
+  padding: 0 32rpx;
+}
+
+/* 40px 高胶囊搜索行 + 交易模式圆点（位于吸顶块内） */
+.nb-searchrow {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.nb-search {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  height: 77rpx;
+  padding: 0 24rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 999rpx;
+  box-sizing: border-box;
+}
+
+/* 纯 CSS 放大镜图标 */
+.nb-search-ico {
+  position: relative;
+  flex: none;
+  width: 24rpx;
+  height: 24rpx;
+  border: 3rpx solid #9CA3AF;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.nb-search-ico::after {
+  content: '';
+  position: absolute;
+  right: -9rpx;
+  bottom: -2rpx;
+  width: 13rpx;
+  height: 3rpx;
+  border-radius: 2rpx;
+  background: #9CA3AF;
+  transform: rotate(45deg);
+}
+
+.nb-search-inp {
+  flex: 1;
+  min-width: 0;
+  height: 77rpx;
+  font-size: 26rpx;
+  color: #1A1A1A;
+}
+
+.nb-search-x {
+  flex: none;
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #E8EAED;
+  color: #FFFFFF;
+  font-size: 22rpx;
+}
+
+.nb-seg {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 288rpx;
+  height: 77rpx;
+  padding: 0 21rpx;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 999rpx;
+}
+
+.nb-seg-item {
+  width: 58rpx;
+  height: 58rpx;
+  line-height: 58rpx;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  white-space: nowrap;
+}
+
+/* 选中：品牌绿实心 + 白字 */
+.nb-seg-item.on {
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* 共 N 件（原型 nbSwap L2726） */
+.nb-count {
+  padding: 24rpx 0 12rpx;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+/* 筛选「送」：赠送仅限本小区业主 */
+.nb-count-hint {
+  color: #116E44;
+  font-weight: 600;
+}
+
+/* 双列瀑布流 */
+.nb-grid {
+  display: grid;
+  /* minmax(0,1fr)：图片按原始宽度参与 min-content 计算时会撑宽列，导致右侧卡片超出屏幕 */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24rpx;
+  align-items: start;
+}
+
+.nb-grid nb-idle-card,
+.nb-grid nb-want-card {
+  display: block;
+  min-width: 0;
+}
+
+/* ---------------- 分类 chips（找搭子视图沿用） ---------------- */
+.nb-chips {
+  display: block;
+  width: 100%;
+  height: 48rpx;
+  box-sizing: border-box;
+  margin-bottom: 18rpx;
+  white-space: nowrap;
+}
+
+.nb-chip {
+  display: inline-block;
+  vertical-align: top;
+  height: 48rpx;
+  line-height: 44rpx;
+  margin-right: 12rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  color: #6B7280;
+  font-size: 24rpx;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.nb-chip.on {
+  background: #EAF6EF;
+  border-color: #1FA45B;
+  color: #116E44;
+  font-weight: 600;
+}
+
+.nb-chip.g-on {
+  background: #EAF6EF;
+  border-color: #1FA45B;
+  color: #116E44;
+  font-weight: 600;
+}
+
+/* ---------------- 状态提示 ---------------- */
+.nb-tip {
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 26rpx;
+  color: #6B7280;
+}
+
+.nb-empty {
+  text-align: center;
+  padding: 60rpx 0;
+  font-size: 26rpx;
+  color: #9CA3AF;
+}
+
+/* ---------------- nbDazi 视图（本期不可达） ---------------- */
+.nb-dazi {
+  padding: 24rpx 32rpx 0;
+}
+
+.nb-dz-list nb-dazi-card {
+  display: block;
+  margin-bottom: 24rpx;
+}

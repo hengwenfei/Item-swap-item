@@ -1,0 +1,224 @@
+/**
+ * 实名认证样式（原型 verify L2128-2167，px → rpx ×1.923）
+ * 白底 + 18px 圆角卡片 + #E8EAED 描边；状态卡浅绿底、白色胶囊、标题 21px/800
+ */
+@import "../../../styles/common.wxss";
+
+.card {
+  border-radius: 35rpx;
+}
+
+/* ---------- 状态卡 ---------- */
+.vf-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 35rpx;
+  padding: 35rpx;
+  margin-bottom: 24rpx;
+  background: #EAF6EF;
+  border: none;
+}
+
+.vf-hero-tip {
+  display: inline-block;
+  font-size: 24rpx;
+  color: #116E44;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 4rpx 15rpx;
+  font-weight: 600;
+}
+
+.vf-hero-title {
+  margin-top: 19rpx;
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+  line-height: 1.35;
+}
+
+.vf-hero-desc {
+  margin-top: 15rpx;
+  font-size: 25rpx;
+  color: #116E44;
+  line-height: 1.7;
+}
+
+/* ---------- 认证后你可以 ---------- */
+.vf-sec-title {
+  font-size: 29rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+  padding: 31rpx 4rpx 15rpx;
+}
+
+.vf-bonus {
+  padding: 4rpx 31rpx;
+  margin-bottom: 0;
+}
+
+.vf-bonus-item {
+  display: flex;
+  gap: 23rpx;
+  padding: 25rpx 0;
+  border-bottom: 2rpx solid #E8EAED;
+}
+
+.vf-bonus-item:last-child {
+  border-bottom: none;
+}
+
+.vf-bonus-ico {
+  font-size: 40rpx;
+  flex-shrink: 0;
+  line-height: 1.1;
+}
+
+.vf-bonus-title {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.vf-bonus-desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+  line-height: 1.6;
+}
+
+/* ---------- 表单 ---------- */
+.vf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 23rpx;
+  padding: 31rpx;
+}
+
+.vf-doc-head {
+  font-size: 24rpx;
+  color: #6B7280;
+  line-height: 1.6;
+}
+
+.vf-req {
+  color: #D9534F;
+}
+
+.vf-docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.vf-doc {
+  padding: 15rpx 23rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #6B7280;
+  background: #F3F4F6;
+  border: 2rpx solid #E8EAED;
+}
+
+.vf-doc.on {
+  background: #EAF6EF;
+  color: #116E44;
+  border-color: #BFE3CF;
+}
+
+.vf-upload {
+  height: 169rpx;
+  border-radius: 27rpx;
+  border: 3rpx dashed #E8EAED;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  color: #9CA3AF;
+  font-size: 24rpx;
+  overflow: hidden;
+}
+
+.vf-upload.on {
+  border-color: #BFE3CF;
+  background: #EAF6EF;
+  color: #116E44;
+}
+
+.vf-upload-ico {
+  font-size: 42rpx;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.vf-upload-img {
+  width: 100%;
+  height: 100%;
+}
+
+.vf-input {
+  height: 85rpx;
+  padding: 0 27rpx;
+  border-radius: 15rpx;
+  background: #F3F4F6;
+  border: 2rpx solid #E8EAED;
+  font-size: 27rpx;
+  color: #1A1A1A;
+  box-sizing: border-box;
+}
+
+.vf-face {
+  display: flex;
+  align-items: center;
+  gap: 23rpx;
+  padding: 25rpx;
+  border-radius: 31rpx;
+  background: #EAF6EF;
+}
+
+.vf-face-ico {
+  font-size: 46rpx;
+  flex-shrink: 0;
+}
+
+.vf-face-title {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #116E44;
+}
+
+.vf-face-desc {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+/* ---------- 提示与提交 ---------- */
+.vf-guide {
+  margin-top: 23rpx;
+  background: #EAF6EF;
+  border: 2rpx solid #BFE3CF;
+  border-radius: 27rpx;
+  padding: 21rpx 27rpx;
+  font-size: 24rpx;
+  color: #116E44;
+  line-height: 1.65;
+}
+
+.vf-submit {
+  margin-top: 35rpx;
+  font-size: 31rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+}
+
+.vf-later {
+  text-align: center;
+  font-size: 25rpx;
+  color: #9CA3AF;
+  margin-top: 27rpx;
+  padding-bottom: 48rpx;
+}

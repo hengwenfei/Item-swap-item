@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "确认交易",
+  "usingComponents": {
+    "empty-state": "../../components/empty-state/empty-state"
+  }
+}

@@ -1,0 +1,42 @@
+.sb {
+  display: flex;
+  align-items: flex-start;
+  padding: 16rpx 24rpx;
+  font-size: 22rpx;
+  line-height: 34rpx;
+}
+
+.sb-icon {
+  width: 28rpx;
+  height: 28rpx;
+  line-height: 28rpx;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 20rpx;
+  margin-right: 12rpx;
+  margin-top: 3rpx;
+  flex-shrink: 0;
+}
+
+.sb-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.sb-close {
+  margin-left: 12rpx;
+  font-size: 30rpx;
+  line-height: 34rpx;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+/* 三色一律「浅底 + 同系深字」，图标圆点用同系深底反白，与 status-tag 的规则一致 */
+.sb-warn { background: #EAF6EF; color: #116E44; }
+.sb-warn .sb-icon { background: #116E44; color: #EAF6EF; }
+
+.sb-info { background: #EAF6EF; color: #116E44; }
+.sb-info .sb-icon { background: #116E44; color: #fff; }
+
+.sb-danger { background: #FDECEA; color: #D9534F; }
+.sb-danger .sb-icon { background: #D9534F; color: #fff; }

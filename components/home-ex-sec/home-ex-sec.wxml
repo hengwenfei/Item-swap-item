@@ -1,0 +1,18 @@
+<view>
+  <view class="hx-subrow">
+    <text class="hx-sub">当前柚币 <text class="hx-num">{{coins}}</text> · 兑换后客服联系你</text>
+    <text class="hx-all" catchtap="onAll">全部 ›</text>
+  </view>
+  <scroll-view class="hx-list" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="hx-track">
+      <gift-card
+        wx:for="{{gifts}}"
+        wx:key="id"
+        gift="{{item}}"
+        coins="{{coins}}"
+        bind:tap="onCard"
+        bind:exchange="onExchange"
+      />
+    </view>
+  </scroll-view>
+</view>

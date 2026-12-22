@@ -1,0 +1,58 @@
+<view class="fb">
+  <view class="fb-bar">
+    <view class="fb-item {{open === 'category' ? 'fb-item-open' : ''}} {{value.category ? 'fb-item-on' : ''}}"
+      data-name="category" bindtap="toggle">
+      <text class="fb-label">{{categoryLabel}}</text><text class="fb-arrow">▾</text>
+    </view>
+
+    <view class="fb-item {{open === 'type' ? 'fb-item-open' : ''}} {{value.type ? 'fb-item-on' : ''}}"
+      data-name="type" bindtap="toggle">
+      <text class="fb-label">{{typeLabel}}</text><text class="fb-arrow">▾</text>
+    </view>
+
+    <view wx:if="{{showRadius}}" class="fb-item {{open === 'radius' ? 'fb-item-open' : ''}} {{value.radius ? 'fb-item-on' : ''}}"
+      data-name="radius" bindtap="toggle">
+      <text class="fb-label">{{radiusLabel}}</text><text class="fb-arrow">▾</text>
+    </view>
+
+    <view class="fb-item {{open === 'sort' ? 'fb-item-open' : ''}} {{value.sort ? 'fb-item-on' : ''}}"
+      data-name="sort" bindtap="toggle">
+      <text class="fb-label">{{sortLabel}}</text><text class="fb-arrow">▾</text>
+    </view>
+  </view>
+
+  <view wx:if="{{open}}" class="fb-wrap">
+    <view class="fb-panel">
+      <view wx:if="{{open === 'category'}}" class="fb-chips">
+        <view wx:for="{{categories}}" wx:key="*this"
+          class="fb-chip {{value.category === item ? 'fb-chip-on' : ''}}"
+          data-value="{{item}}" bindtap="onCategory">{{item}}</view>
+      </view>
+
+      <view wx:elif="{{open === 'type'}}" class="fb-chips">
+        <view wx:for="{{types}}" wx:key="value"
+          class="fb-chip {{value.type === item.value ? 'fb-chip-on' : ''}}"
+          data-value="{{item.value}}" bindtap="onType">{{item.label}}</view>
+      </view>
+
+      <view wx:elif="{{open === 'radius'}}" class="fb-chips">
+        <view class="fb-chip {{!value.radius ? 'fb-chip-on' : ''}}" data-value="0" bindtap="onRadius">不限</view>
+        <view wx:for="{{radiusList}}" wx:key="*this"
+          class="fb-chip {{value.radius === item ? 'fb-chip-on' : ''}}"
+          data-value="{{item}}" bindtap="onRadius">{{item}}km 内</view>
+      </view>
+
+      <view wx:elif="{{open === 'sort'}}" class="fb-list">
+        <view wx:for="{{sorts}}" wx:key="value"
+          class="fb-row {{value.sort === item.value ? 'fb-row-on' : ''}}"
+          data-value="{{item.value}}" bindtap="onSort">
+          <text>{{item.label}}</text>
+          <text wx:if="{{value.sort === item.value}}" class="fb-check">✓</text>
+        </view>
+      </view>
+
+      <view wx:if="{{activeCount}}" class="fb-reset" bindtap="onReset">重置全部筛选</view>
+    </view>
+    <view class="fb-mask" bindtap="close"></view>
+  </view>
+</view>

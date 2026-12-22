@@ -1,0 +1,18 @@
+{"config_key":"run_mode","config_value":"simulate","remark":"身份模式：simulate 模块自持 / host 由 app.globalData 注入","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1001"}
+{"config_key":"api_mode","config_value":"mock","remark":"数据源：mock 本地模拟 / cloud 微信云开发","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1002"}
+{"config_key":"module_switch","config_value":"1","remark":"模块总开关：1 开启 0 关闭","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1003"}
+{"config_key":"max_daily_publish","config_value":"5","remark":"每日发布总条数上限（闲置+求物合并计数）","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1004"}
+{"config_key":"max_radius","config_value":"3","remark":"最大曝光半径，不可超过 3km","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1005"}
+{"config_key":"gray_community_ids","config_value":"","remark":"灰度小区ID，空表示全部开放","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1006"}
+{"config_key":"push_mode","config_value":"auto","remark":"IM 实时通道：auto 自动 / watch 实时（云数据库 watch）/ poll 增量轮询","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1007"}
+{"config_key":"socket_url","config_value":"","remark":"IM 长连接地址，留空则不建长连接、直接走增量轮询","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1008"}
+{"config_key":"poll_interval","config_value":"5000","remark":"长连接不可用时的增量轮询间隔（毫秒）","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1009"}
+{"config_key":"mock_auto_reply","config_value":"1","remark":"模拟数据源自动回复：1 开启（本地验证实时推送用）","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1010"}
+{"config_key":"text_home_safety","config_value":"本模块仅信息展示，交易请在公共区域当面验货，请勿线上转账，交易风险自行承担。","remark":"首页顶部安全提示","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1011"}
+{"config_key":"text_publish_disclaimer","config_value":"本人确认所发布信息真实，同意平台仅提供信息撮合服务，线下交割风险自行承担。","remark":"发布页免责勾选文案","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1012"}
+{"config_key":"text_chat_safety","config_value":"请勿脱离平台转账，建议在公共区域面交，谨防诈骗。","remark":"IM 顶部风险提示","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1013"}
+{"config_key":"text_location_tip","config_value":"需要获取您的位置，用于展示周边闲置，开启定位后才可发布帖子。","remark":"定位权限提示","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1014"}
+{"config_key":"text_confirm_deal","config_value":"请确认双方已当面完成物品交换，平台不参与实物交割。","remark":"成交确认弹窗文案","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1015"}
+{"config_key":"text_forbidden","config_value":"您发布的内容存在违禁或违规信息，已被拦截，请修改后重新提交。","remark":"违禁违规拦截提示","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1016"}
+{"config_key":"text_verify_tip","config_value":"实名信息由平台加密存储，仅用于社区信任体系与纠纷追溯；你可在「我的 → 个人信息设置」随时申请注销。","remark":"实名认证页信息用途提示","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1017"}
+{"config_key":"text_exchange_ship","config_value":"柚币可兑换公司定制礼品。兑换后客服会在 24 小时内联系你确认收货信息。","remark":"柚币商城发货时效提示","create_time":1787836956728,"update_time":1787836956728,"_id":"CF1018"}

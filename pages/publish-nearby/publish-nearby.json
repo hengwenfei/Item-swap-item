@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "发布社区资讯",
+  "usingComponents": {
+    "media-uploader": "/components/media-uploader/media-uploader"
+  }
+}

@@ -1,0 +1,47 @@
+<!-- 我的兑换：缩略图 + 标题 + 状态 + 金额/方式 · 商家权益券可复制券码 -->
+<view class="page">
+
+  <block wx:if="{{list.length}}">
+    <view class="mx-card" wx:for="{{list}}" wx:key="id">
+      <view class="mx-main">
+        <view class="mx-thumb">
+          <image wx:if="{{item.gift_cover}}" class="mx-thumb-img" src="{{item.gift_cover}}" mode="aspectFill" />
+          <text wx:else class="mx-thumb-ch">{{item.kind === 'coupon' ? '券' : '礼'}}</text>
+        </view>
+        <view class="mx-body">
+          <view class="mx-head">
+            <view class="mx-name" data-id="{{item.gift_id}}" bindtap="onGift">{{item.gift_name}}</view>
+            <text class="tag {{item.expired || item.status === 'canceled' ? 'tag' : (item.status === 'pending' ? 'tag-warn' : 'tag-primary')}}">{{item.status_text}}</text>
+          </view>
+
+          <view wx:if="{{item.kind === 'coupon'}}" class="mx-line">🏪 {{item.merchant}}</view>
+          <view wx:else class="mx-line">数量 × {{item.quantity}}</view>
+
+          <view class="mx-amount">
+            <text class="mx-coins">🍊 {{item.coin}}</text>
+            <text class="mx-way">{{item.kind === 'coupon' ? '商家权益' : '实物兑换'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <block wx:if="{{item.kind === 'coupon'}}">
+        <view class="mx-code" data-code="{{item.coupon_code}}" bindtap="onCopy">
+          <text class="mx-code-label">券码</text>
+          <text class="mx-code-val">{{item.coupon_code}}</text>
+          <text class="mx-copy">复制</text>
+        </view>
+        <view class="mx-line">有效期至 {{item.valid_until_text}}</view>
+        <view wx:if="{{item.use_tip}}" class="mx-line">使用说明：{{item.use_tip}}</view>
+      </block>
+      <view wx:elif="{{item.ship_remark}}" class="mx-line">发货备注：{{item.ship_remark}}</view>
+
+      <view class="mx-foot">
+        <text class="mx-time">兑换时间 {{item.time_text}}</text>
+      </view>
+    </view>
+  </block>
+
+  <view wx:elif="{{loading}}" class="mx-empty">加载中…</view>
+  <view wx:else class="mx-empty">还没有兑换记录，去兑换页看看吧</view>
+
+</view>

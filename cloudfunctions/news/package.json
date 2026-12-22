@@ -1,0 +1,12 @@
+{
+  "name": "news",
+  "version": "1.0.0",
+  "description": "柚安觅·闲置置换 —— 社区资讯（公开读 + 用户投稿机审 + 管理端 CRUD，7 分类）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.1"
+  },
+  "overrides": {
+    "sax": "1.8.1"
+  }
+}

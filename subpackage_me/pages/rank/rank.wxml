@@ -1,0 +1,11 @@
+<!-- 热心邻居榜：荣誉墙 + 我的排名 + 领奖台 + 低语榜单 -->
+<view class="page">
+  <home-hot-sec
+    range="{{range}}"
+    rank="{{rank}}"
+    me="{{meRank}}"
+    bind:catchange="onRange"
+    bind:usertap="onUser"
+    bind:metap="onMe"
+  />
+</view>

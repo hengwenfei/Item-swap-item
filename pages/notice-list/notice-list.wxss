@@ -1,0 +1,109 @@
+/* 柚安觅小助手 · 消息通知列表 */
+page {
+  background: #F7F8FA;
+}
+
+.nt {
+  min-height: 100vh;
+  padding: 24rpx 24rpx calc(48rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+/* 顶部说明卡 */
+.nt-hero {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 28rpx 26rpx;
+  background: #EAF6EF;
+  border-radius: 28rpx;
+}
+
+.nt-hero-ic {
+  flex: none;
+  width: 76rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  font-size: 38rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+.nt-hero-t { flex: 1; min-width: 0; }
+.nt-hero-title { font-size: 30rpx; font-weight: 700; color: #116E44; }
+.nt-hero-sub { margin-top: 8rpx; font-size: 23rpx; color: #4B5563; line-height: 1.5; }
+
+/* 通知行 */
+.nt-list { margin-top: 20rpx; }
+
+.nt-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18rpx;
+  padding: 26rpx 24rpx;
+  margin-bottom: 16rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+}
+
+.nt-row-unread { background: #FBFEFC; }
+
+.nt-ico {
+  flex: none;
+  width: 64rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  text-align: center;
+  font-size: 30rpx;
+  border-radius: 50%;
+  background: #F3F4F6;
+}
+
+.nt-body { flex: 1; min-width: 0; }
+
+.nt-text {
+  font-size: 27rpx;
+  color: #1A1A1A;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.nt-meta {
+  margin-top: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+.nt-link { color: #1FA45B; }
+
+.nt-dot {
+  position: absolute;
+  top: 22rpx;
+  right: 22rpx;
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #E5484D;
+}
+
+.nt-tip {
+  padding: 24rpx 0;
+  text-align: center;
+  font-size: 23rpx;
+  color: #9CA3AF;
+}
+
+/* 空态 */
+.nt-empty {
+  margin-top: 160rpx;
+  text-align: center;
+}
+
+.nt-empty-ic { font-size: 72rpx; }
+.nt-empty-t { margin-top: 20rpx; font-size: 29rpx; font-weight: 700; color: #1A1A1A; }
+.nt-empty-s { margin-top: 12rpx; font-size: 24rpx; color: #9CA3AF; }

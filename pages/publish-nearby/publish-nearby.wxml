@@ -1,0 +1,59 @@
+<!-- 发布社区资讯：信息类型 + 名称/地址/时间费用/电话/说明 + 现场照片（≤6）+ 免责 + 固定底栏 -->
+<view class="page pn">
+
+  <view class="verify-banner" wx:if="{{needVerify}}">🪪 实名认证后即可发布，请前往「我的-实名认证」完成认证</view>
+
+  <view class="pn-body">
+    <view class="pn-card">
+      <view class="pn-type">
+        <view class="pn-type-label">信息类型</view>
+        <view class="pn-cats">
+          <view
+            wx:for="{{cats}}"
+            wx:key="*this"
+            class="chip {{cat === item ? 'chip-active' : ''}}"
+            data-cat="{{item}}"
+            bindtap="onCat"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <input class="pn-inp" placeholder="名称（必填）" placeholder-class="form-placeholder" maxlength="{{titleMax}}" value="{{title}}" bindinput="onTitle" />
+      <input class="pn-inp" placeholder="详细地址 / 位置描述" placeholder-class="form-placeholder" value="{{address}}" bindinput="onAddress" />
+      <view class="pn-row">
+        <input class="pn-inp" placeholder="营业 / 开放时间（选填）" placeholder-class="form-placeholder" maxlength="{{hoursMax}}" value="{{hours}}" bindinput="onHours" />
+        <input class="pn-inp" placeholder="价格 / 费用（选填）" placeholder-class="form-placeholder" maxlength="{{feeMax}}" value="{{fee}}" bindinput="onFee" />
+      </view>
+      <input class="pn-inp" placeholder="联系电话（选填）" placeholder-class="form-placeholder" type="number" maxlength="{{telMax}}" value="{{tel}}" bindinput="onTel" />
+
+      <view class="pn-desc">
+        <textarea
+          class="pn-inp pn-area"
+          placeholder="补充说明：车位数量、油价、是否免费…（必填）"
+          placeholder-class="form-placeholder"
+          maxlength="{{contentMax}}"
+          value="{{content}}"
+          bindinput="onContent"
+        ></textarea>
+        <view class="pn-count">{{contentLen}}/{{contentMax}}</view>
+      </view>
+
+      <view class="pn-label">现场照片 · 最多 6 张</view>
+      <media-uploader
+        value="{{media}}"
+        max="{{imagesMax}}"
+        bind:change="onMedia"
+      />
+    </view>
+
+    <view class="check-line pn-agree" bindtap="onAgree">
+      <view class="check-box {{agreed ? 'check-box-on' : ''}}"></view>
+      <view class="check-text">本人确认所提交信息真实有效，同意平台核实后公开发布</view>
+    </view>
+  </view>
+
+  <view class="pn-bar">
+    <button class="pn-submit" disabled="{{submitting}}" bindtap="onSubmit">{{submitting ? '提交中…' : '提交审核'}}</button>
+  </view>
+
+</view>

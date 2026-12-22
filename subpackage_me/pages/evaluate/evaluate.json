@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "交易完成",
+  "usingComponents": {
+    "empty-state": "../../../components/empty-state/empty-state",
+    "image-uploader": "../../../components/image-uploader/image-uploader"
+  }
+}

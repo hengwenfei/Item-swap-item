@@ -1,0 +1,359 @@
+/**
+ * 发动态 / 大字报预览样式
+ * 对齐原型 publishFeed L2505-2525、feedPreview L2526-2552（px → rpx ×1.923）
+ */
+@import "../../styles/common.wxss";
+
+.verify-banner {
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 24rpx;
+  line-height: 36rpx;
+  padding: 16rpx 24rpx;
+}
+
+/* ---------- 编辑态 ---------- */
+.pf-body {
+  padding: 23rpx 31rpx 54rpx;
+}
+
+.pf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 31rpx;
+  padding: 31rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 35rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.02);
+}
+
+.pf-label {
+  font-size: 25rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.pf-label-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 15rpx;
+}
+
+.pf-label-row .pf-label {
+  flex: none;
+}
+
+.pf-field > .pf-label {
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.pf-hint {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+/* 原型 .inp：灰底 + 浅描边 + 14px 圆角 */
+.pf-inp {
+  box-sizing: border-box;
+  width: 100%;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0 27rpx;
+  background: #F3F4F6;
+  border: 2rpx solid #E8EAED;
+  border-radius: 27rpx;
+  font-size: 27rpx;
+  color: #1A1A1A;
+}
+
+.pf-textarea {
+  height: 210rpx;
+  min-height: 210rpx;
+  line-height: 44rpx;
+  padding: 21rpx 27rpx;
+}
+
+.pf-tags {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* 原型「下一步」：白底 + 品牌绿描边 + 绿字 */
+.pf-next {
+  width: 100%;
+  height: auto;
+  margin-top: 27rpx;
+  padding: 25rpx 0;
+  border-radius: 23rpx;
+  background: #FFFFFF;
+  border: 3rpx solid #1FA45B;
+  color: #1FA45B;
+  font-size: 29rpx;
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: 0 6rpx 20rpx rgba(31, 164, 91, 0.16);
+}
+
+.pf-agree {
+  padding: 27rpx 0;
+  background: transparent;
+}
+
+/* ---------- 预览态 ---------- */
+.pf-pv {
+  padding: 23rpx 31rpx 46rpx;
+}
+
+.pf-pv-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15rpx;
+}
+
+.pf-pv-photo {
+  position: relative;
+  width: 100%;
+  height: 200rpx;
+  border-radius: 23rpx;
+  overflow: hidden;
+  background: #F3F4F6;
+}
+
+.pf-pv-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pf-pv-video {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1A1A1A;
+  font-size: 46rpx;
+}
+
+.pf-pv-badge {
+  position: absolute;
+  left: 10rpx;
+  top: 10rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+  background: rgba(0, 0, 0, 0.45);
+  color: #FFFFFF;
+  font-size: 18rpx;
+}
+
+/* 大字报：358×420px → 全宽 × 807rpx */
+.pf-poster {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 807rpx;
+  padding: 62rpx;
+  border-radius: 35rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-poster-q {
+  flex: none;
+  font-family: Georgia, serif;
+  font-size: 100rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pf-poster-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 4rpx 0;
+  overflow: hidden;
+}
+
+.pf-poster-t {
+  width: 100%;
+  font-weight: 800;
+  line-height: 1.62;
+  letter-spacing: 2rpx;
+  word-break: break-all;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pf-poster-t.xl { font-size: 88rpx; -webkit-line-clamp: 4; }
+.pf-poster-t.lg { font-size: 73rpx; -webkit-line-clamp: 4; }
+.pf-poster-t.md { font-size: 60rpx; -webkit-line-clamp: 5; }
+.pf-poster-t.sm { font-size: 48rpx; -webkit-line-clamp: 6; }
+
+.pf-poster-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 21rpx;
+}
+
+.pf-poster-deco {
+  letter-spacing: 6rpx;
+}
+
+.pf-poster-brand {
+  letter-spacing: 3rpx;
+  font-weight: 600;
+}
+
+.pf-tpl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 23rpx;
+}
+
+.pf-tpl-tip {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.pf-tpl-name {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+.pf-thumbs {
+  margin-top: 15rpx;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.pf-thumb {
+  display: inline-block;
+  width: 119rpx;
+  margin-right: 17rpx;
+  text-align: center;
+  vertical-align: top;
+}
+
+.pf-thumb-box {
+  position: relative;
+  height: 108rpx;
+  border-radius: 21rpx;
+  overflow: hidden;
+  border: 4rpx solid transparent;
+  box-sizing: border-box;
+}
+
+.pf-thumb.on .pf-thumb-box {
+  border-color: #1FA45B;
+}
+
+.pf-thumb-q {
+  font-family: Georgia, serif;
+  font-size: 34rpx;
+  line-height: 1;
+  padding: 6rpx 10rpx 0;
+  text-align: left;
+}
+
+.pf-thumb-t {
+  padding: 0 10rpx;
+  font-size: 17rpx;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: left;
+  overflow: hidden;
+}
+
+.pf-thumb-nm {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: #9CA3AF;
+}
+
+.pf-thumb.on .pf-thumb-nm {
+  color: #116E44;
+  font-weight: 700;
+}
+
+.pf-pv-title {
+  margin-top: 31rpx;
+  font-size: 35rpx;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #1A1A1A;
+}
+
+.pf-pv-text {
+  margin-top: 15rpx;
+  font-size: 29rpx;
+  line-height: 1.85;
+  color: #1A1A1A;
+  white-space: pre-wrap;
+}
+
+.pf-pv-tags {
+  margin-top: 19rpx;
+}
+
+.pf-tag {
+  margin-right: 14rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 2;
+  color: #1FA45B;
+}
+
+/* ---------- 预览底部操作栏（固定 + 安全区） ---------- */
+.pf-holder {
+  height: 160rpx;
+}
+
+.pf-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  padding: 17rpx 27rpx calc(23rpx + constant(safe-area-inset-bottom));
+  padding: 17rpx 27rpx calc(23rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 2rpx solid #E8EAED;
+}
+
+.pf-edit {
+  flex: none;
+  width: 169rpx;
+  height: 77rpx;
+  line-height: 77rpx;
+  text-align: center;
+  border-radius: 23rpx;
+  border: 2rpx solid #E8EAED;
+  background: #FFFFFF;
+  color: #6B7280;
+  font-size: 34rpx;
+}
+
+.pf-confirm {
+  flex: 1;
+  height: 77rpx;
+  line-height: 77rpx;
+  text-align: center;
+  border-radius: 23rpx;
+  background: #1FA45B;
+  color: #FFFFFF;
+  font-size: 27rpx;
+  font-weight: 700;
+  box-shadow: 0 6rpx 20rpx rgba(31, 164, 91, 0.30);
+}

@@ -1,0 +1,78 @@
+<view class="page">
+
+  <!-- 模块总开关关闭：整页降级为维护提示 -->
+  <empty-state wx:if="{{booted && moduleClosed}}" icon="维" text="{{closedTip}}" />
+
+  <block wx:elif="{{booted}}">
+
+    <!-- 吸顶区：大切换卡 + 搜索 + 模式分段 + 安全提示 + 定位 -->
+    <view class="top">
+      <!-- 社区闲置 / 找搭子 大切换卡 -->
+      <view class="nb-switch">
+        <view class="nb-sw-card nb-sw-on">社区闲置</view>
+        <view class="nb-sw-card nb-sw-soon">找搭子<text class="nb-sw-tag">即将上线</text></view>
+      </view>
+
+      <view class="hd">
+        <view class="search">
+          <text class="s-ico">搜</text>
+          <input class="s-input" value="{{keyword}}" placeholder="搜索闲置、分类或描述"
+            placeholder-class="s-ph" confirm-type="search" bindinput="onKeywordInput" bindconfirm="onSearch" />
+          <text wx:if="{{keyword}}" class="s-clear" bindtap="onClearKeyword">×</text>
+        </view>
+        <!-- 卖 / 租 / 送 小分段（原型 seg mini） -->
+        <view class="nb-modes">
+          <view class="nb-seg {{!filter.type ? 'nb-seg-on' : ''}}" data-mode="" bindtap="onModeTap">全部</view>
+          <view class="nb-seg {{filter.type === 'sale' ? 'nb-seg-on' : ''}}" data-mode="sale" bindtap="onModeTap">卖</view>
+          <view class="nb-seg {{filter.type === 'rent' ? 'nb-seg-on' : ''}}" data-mode="rent" bindtap="onModeTap">租</view>
+          <view class="nb-seg {{filter.type === 'give' ? 'nb-seg-on' : ''}}" data-mode="give" bindtap="onModeTap">送</view>
+        </view>
+      </view>
+
+      <safety-banner text="{{safetyText}}" type="warn" />
+
+      <view class="loc">
+        <view class="loc-dot {{hasLoc ? 'loc-dot-on' : ''}}"></view>
+        <text class="loc-text">{{locText}}</text>
+        <text class="loc-btn" bindtap="onRelocate">{{hasLoc ? '重新定位' : '开启定位'}}</text>
+      </view>
+
+      <filter-bar kind="goods" value="{{filter}}" bind:change="onFilterChange" />
+    </view>
+
+    <!-- 列表头部：共 N 件 · 赠送提示（原型 nbSwap） -->
+    <view class="list-head">共 {{total}} 件
+      <text wx:if="{{filter.type === 'give'}}" class="list-head-tip"> · 赠送仅限本小区业主</text>
+    </view>
+
+    <!-- 两列网格列表 -->
+    <view class="list">
+      <view wx:if="{{loading}}" class="loading-more">正在加载周边信息…</view>
+
+      <block wx:else>
+        <block wx:if="{{list.length}}">
+          <goods-card wx:for="{{list}}" wx:key="id" item="{{item}}" bind:tap="onCardTap" />
+
+          <view wx:if="{{loadingMore}}" class="loading-more">加载中…</view>
+          <view wx:elif="{{!hasMore}}" class="loading-more">共 {{total}} 条 · 已经到底了</view>
+          <view wx:else class="loading-more">上拉加载更多</view>
+        </block>
+
+        <empty-state wx:else
+          icon="闲"
+          text="{{keyword ? '没有找到「' + keyword + '」相关内容，换个关键词或放宽筛选试试' : (hasLoc ? '当前范围内还没有相关信息，试试放宽距离或换个分类' : '没有符合条件的内容～')}}"
+          btn-text="我要发布" bind:action="onPublish" />
+      </block>
+    </view>
+
+    <!-- 悬浮发布 -->
+    <view class="fab" bindtap="onPublish">
+      <text class="fab-plus">+</text>
+    </view>
+  </block>
+
+  <view wx:else class="loading-more">正在初始化模块…</view>
+
+  <!-- 新手引导浮层：注册完成跳入时展示，跳过/完成均关闭 -->
+  <guide-layer visible="{{showGuide}}" bind:finish="onGuideFinish" />
+</view>

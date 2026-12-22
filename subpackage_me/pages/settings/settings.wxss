@@ -1,0 +1,121 @@
+/**
+ * 个人信息设置样式（原型 settings L2118-2127，px → rpx ×1.923）
+ * 白底 + 18px 圆角卡片 + #E8EAED 描边；行高 12px 上下、标签 14px、右箭头 #9CA3AF
+ */
+@import "../../../styles/common.wxss";
+
+.card {
+  border-radius: 35rpx;
+}
+
+.st-card {
+  padding: 30rpx 31rpx;
+}
+
+.st-row {
+  display: flex;
+  align-items: center;
+  gap: 23rpx;
+  padding: 23rpx 0;
+  border-bottom: 2rpx solid #E8EAED;
+}
+
+.st-row-last {
+  border-bottom: none;
+}
+
+.st-label {
+  width: 115rpx;
+  font-size: 27rpx;
+  color: #6B7280;
+  flex-shrink: 0;
+}
+
+.st-value {
+  text-align: right;
+  font-size: 27rpx;
+  color: #1A1A1A;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-arrow {
+  font-size: 30rpx;
+  color: #9CA3AF;
+  line-height: 1;
+}
+
+.st-avatar-wrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.st-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #1FA45B;
+}
+
+/* 自定义头像：与首字占位同尺寸圆形，裁切填充 */
+.st-avatar-img {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: #F3F4F6;
+}
+
+.card-title {
+  font-size: 29rpx;
+  font-weight: 800;
+  color: #1A1A1A;
+  margin-bottom: 20rpx;
+}
+
+.st-role-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding-bottom: 20rpx;
+}
+
+.st-role-tip {
+  font-size: 25rpx;
+  color: #6B7280;
+}
+
+.st-guide {
+  background: #EAF6EF;
+  border: 2rpx solid #BFE3CF;
+  border-radius: 27rpx;
+  padding: 21rpx 27rpx;
+  font-size: 24rpx;
+  color: #116E44;
+  line-height: 1.65;
+}
+
+.st-btn {
+  margin-top: 24rpx;
+}
+
+.st-comm {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid #E8EAED;
+}
+
+.st-comm:last-of-type {
+  border-bottom: none;
+}
+
+.st-comm-ico {
+  font-size: 32rpx;
+}

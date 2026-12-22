@@ -1,0 +1,54 @@
+@import "../../styles/common.wxss";
+
+.verify-banner {
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 24rpx;
+  line-height: 36rpx;
+  padding: 16rpx 24rpx;
+}
+
+.pb-notice {
+  background: #F3F4F6;
+  color: #6B7280;
+  font-size: 22rpx;
+  line-height: 34rpx;
+  padding: 16rpx 24rpx;
+}
+
+.pb-form {
+  margin-top: 20rpx;
+  background: #ffffff;
+}
+
+.pb-arrow {
+  margin-left: auto;
+  color: #9CA3AF;
+  font-size: 32rpx;
+}
+
+.form-picker {
+  display: flex;
+  align-items: center;
+}
+
+.pb-unit {
+  font-size: 30rpx;
+  color: #1A1A1A;
+  margin-right: 12rpx;
+}
+
+.pb-textarea-sm {
+  height: 140rpx;
+}
+
+.pb-last {
+  border-bottom: none;
+}
+
+.pb-err {
+  color: #D9534F;
+  font-size: 22rpx;
+  line-height: 32rpx;
+  margin-bottom: 12rpx;
+}

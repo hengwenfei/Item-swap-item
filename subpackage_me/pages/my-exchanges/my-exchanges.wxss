@@ -1,0 +1,152 @@
+/**
+ * 我的兑换记录样式（与兑换页卡片同一视觉语言）
+ * 缩略图 + 标题 + 状态 + 金额/方式，白底 #E8EAED 描边，px → rpx ×1.923
+ */
+@import "../../../styles/common.wxss";
+
+.mx-card {
+  margin: 23rpx 31rpx 0;
+  padding: 27rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 35rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.02);
+}
+
+.mx-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 23rpx;
+}
+
+.mx-thumb {
+  flex: none;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 23rpx;
+  background: #EAF6EF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mx-thumb-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mx-thumb-ch {
+  font-size: 42rpx;
+  font-weight: 800;
+  color: #116E44;
+}
+
+.mx-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.mx-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+}
+
+.mx-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  line-height: 1.45;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.mx-merchant {
+  margin-top: 15rpx;
+  font-size: 25rpx;
+  color: #1A1A1A;
+}
+
+.mx-line {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: #6B7280;
+  line-height: 1.6;
+}
+
+.mx-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+  margin-top: 10rpx;
+}
+
+.mx-coins {
+  font-size: 27rpx;
+  font-weight: 800;
+  color: #116E44;
+}
+
+.mx-way {
+  font-size: 21rpx;
+  color: #9CA3AF;
+}
+
+.mx-code {
+  display: flex;
+  align-items: center;
+  margin-top: 19rpx;
+  padding: 19rpx 23rpx;
+  background: #EAF6EF;
+  border-radius: 19rpx;
+}
+
+.mx-code-label {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.mx-code-val {
+  flex: 1;
+  margin-left: 19rpx;
+  font-size: 31rpx;
+  font-weight: 800;
+  letter-spacing: 3rpx;
+  color: #116E44;
+}
+
+.mx-copy {
+  font-size: 24rpx;
+  color: #116E44;
+}
+
+.mx-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 19rpx;
+  padding-top: 19rpx;
+  border-top: 2rpx solid #F3F4F6;
+}
+
+.mx-time {
+  font-size: 23rpx;
+  color: #9CA3AF;
+}
+
+.mx-empty {
+  margin: 23rpx 31rpx 0;
+  padding: 80rpx 27rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 35rpx;
+  text-align: center;
+  font-size: 25rpx;
+  color: #6B7280;
+}

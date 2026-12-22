@@ -1,0 +1,306 @@
+/**
+ * 首页：顶栏 / 管理台条 / 段切换条
+ * 色值对齐原型 token（--yel #1FA45B 等），页面级样式写字面量。
+ * px → rpx 按 ×1.923 换算（390px 设计宽）。
+ */
+.page {
+  min-height: 100vh;
+  background: #FFFFFF;
+  /* 自定义 tabBar 覆盖在页面上，需让出 115rpx + 安全区，否则末条内容被压住 */
+  padding-bottom: calc(139rpx + env(safe-area-inset-bottom));
+}
+
+.page-safe {
+  height: 40rpx;
+}
+
+/* 动态分页提示（上滑加载更多 / 没有更多了） */
+.feed-more {
+  text-align: center;
+  color: #9CA3AF;
+  font-size: 23rpx;
+  padding: 26rpx 0 10rpx;
+}
+
+/* ---------------- 顶栏 ---------------- */
+/* 顶栏吸顶：原型 topBar padding 6px 16px 8px，搜索为白底灰描边胶囊 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  padding: 12rpx 31rpx 15rpx;
+  background: #FFFFFF;
+}
+
+.tb-comm {
+  flex: none;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 31rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  white-space: nowrap;
+}
+
+.tb-caret {
+  margin-left: 4rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.tb-search {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 77rpx;
+  margin-left: 15rpx;
+  padding: 0 23rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #E8EAED;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+
+.tb-ico {
+  width: 26rpx;
+  height: 26rpx;
+  margin-right: 12rpx;
+  flex: none;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5Q0EzQUYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48Y2lyY2xlIGN4PSIxMSIgY3k9IjExIiByPSI3Ii8+PHBhdGggZD0ibTIwIDIwLTMuNS0zLjUiLz48L3N2Zz4=") no-repeat center / 26rpx 26rpx;
+}
+
+.tb-input {
+  flex: 1;
+  min-width: 0;
+  height: 77rpx;
+  font-size: 25rpx;
+  color: #1A1A1A;
+}
+
+.tb-ph {
+  font-size: 25rpx;
+  color: #9CA3AF;
+}
+
+.tb-clear {
+  flex: none;
+  padding: 2rpx 4rpx;
+  font-size: 29rpx;
+  line-height: 1;
+  color: #9CA3AF;
+}
+
+/* ---------------- 行内搜索结果（原型 searchResultsHTML） ---------------- */
+.home-results {
+  padding: 27rpx 0 40rpx;
+}
+
+.hr-sum {
+  padding: 0 31rpx 8rpx;
+  font-size: 25rpx;
+  color: #6B7280;
+}
+
+.hr-group {
+  margin: 31rpx 31rpx 12rpx;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.hr-card {
+  margin: 0 31rpx 15rpx;
+  padding: 23rpx 27rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #E8EAED;
+  border-radius: 23rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.02);
+}
+
+.hr-card:last-child {
+  margin-bottom: 0;
+}
+
+.hr-t {
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1A1A1A;
+}
+
+.hr-s {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #9CA3AF;
+}
+
+.hr-empty {
+  padding: 100rpx 31rpx;
+  text-align: center;
+  font-size: 25rpx;
+  color: #9CA3AF;
+}
+
+/* ---------------- 管理台条 ---------------- */
+.mgmt {
+  display: flex;
+  align-items: center;
+  margin: 19rpx 27rpx 0;
+  padding: 19rpx 23rpx;
+  background: #F8ECEC;
+  border-radius: 23rpx;
+}
+
+.mgmt-ico {
+  margin-right: 15rpx;
+  font-size: 35rpx;
+}
+
+.mgmt-txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.mgmt-t {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.mgmt-d {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #6B7280;
+}
+
+.mgmt-arrow {
+  margin-left: 15rpx;
+  font-size: 31rpx;
+  color: #9CA3AF;
+}
+
+/* ---------------- 段切换条（吸顶） ---------------- */
+/* 原型：文字 Tab（14 / 16px，500 / 700），选中项底部 4px 绿色短横线 */
+.segbar {
+  position: sticky;
+  top: 99rpx;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 31rpx;
+  padding: 23rpx 31rpx 0;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #E8EAED;
+  /* 底部补一层不透明白色，遮住与二级 Tab 吸顶位置取整产生的细缝 */
+  box-shadow: 0 4rpx 0 #FFFFFF;
+}
+
+.segitem {
+  position: relative;
+  flex: none;
+  padding-bottom: 23rpx;
+  font-size: 27rpx;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #9CA3AF;
+  white-space: nowrap;
+}
+
+.segitem.on {
+  font-size: 31rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.segitem.on::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 46rpx;
+  height: 8rpx;
+  border-radius: 8rpx;
+  background: #1FA45B;
+  transform: translateX(-50%);
+}
+
+/* ---------------- 社区活动段（原型 eventCard） ---------------- */
+.act-sec {
+  padding: 23rpx 31rpx 0;
+}
+
+.ev-card {
+  margin-bottom: 23rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #E8EAED;
+  border-radius: 35rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+.ev-card:last-child {
+  margin-bottom: 0;
+}
+
+/* 封面：原型 photo 高 150px（=288rpx），无图时 emoji 色块 */
+.ev-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 288rpx;
+  overflow: hidden;
+}
+
+.ev-img {
+  display: block;
+  width: 100%;
+  height: 288rpx;
+}
+
+.ev-emoji {
+  font-size: 100rpx;
+  line-height: 1;
+}
+
+.ev-body {
+  padding: 25rpx 27rpx 29rpx;
+}
+
+.ev-title {
+  font-size: 31rpx;
+  font-weight: 800;
+  line-height: 1.55;
+  color: #1A1A1A;
+}
+
+.ev-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15rpx;
+  margin-top: 19rpx;
+}
+
+.ev-tag {
+  padding: 6rpx 17rpx;
+  border-radius: 15rpx;
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.ev-date {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.act-foot {
+  padding: 23rpx 0 0;
+  text-align: center;
+  font-size: 23rpx;
+  color: #9CA3AF;
+}

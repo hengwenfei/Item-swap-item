@@ -1,0 +1,207 @@
+<view class="page">
+
+  <!-- 浅绿头卡：头像 / 昵称 / 认证 / 关注·粉丝（原型 profile 2061-2073） -->
+  <view class="pf-head">
+    <view class="pf-head-row">
+      <view class="pf-head-main" bindtap="onUserCard">
+        <image wx:if="{{avatar && !avatarErr}}" class="pf-avatar-img" src="{{avatar}}" mode="aspectFill" binderror="onAvatarErr" />
+        <view wx:else class="pf-avatar">{{avatarText}}</view>
+        <view class="flex1 pf-head-info">
+          <block wx:if="{{logged}}">
+            <view class="pf-name-row">
+              <text class="pf-name">{{nickName}}</text>
+              <text class="tag {{roleTag.cls}} pf-role" wx:if="{{roleTag.label}}">{{roleTag.label}}</text>
+            </view>
+            <view class="pf-sub">{{commName || '未选择小区'}}{{commCount > 1 ? ' · ' + commCount + '个小区' : ''}}</view>
+          </block>
+          <block wx:else>
+            <view class="pf-name">点击登录</view>
+            <view class="pf-sub">登录后可发布闲置、求物与动态</view>
+          </block>
+        </view>
+      </view>
+      <!-- 关注 / 粉丝：界面保留，跳转功能由 config.FEATURE.FOLLOW_LIST 控制（第一阶段关闭） -->
+      <view class="pf-head-links" wx:if="{{logged}}">
+        <view class="pf-link" bindtap="onFollows">已关注 <text class="pf-link-num">{{followCount}}</text> 人<text class="pf-link-arrow">›</text></view>
+        <view class="pf-link" bindtap="onFans">粉丝 <text class="pf-link-num">{{fansCount}}</text> 人<text class="pf-link-arrow">›</text></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 业主认证卡：已认证（绿） / 审核中 / 被驳回 / 未认证 -->
+  <view class="card pf-verify-ok" wx:if="{{logged && ownerOk}}" bindtap="goOwnerVerify">
+    <view class="pf-verify-main">
+      <text class="pf-verify-title">认证业主</text>
+      <text class="pf-verify-ok-txt">✓ 已认证</text>
+    </view>
+    <text class="pf-verify-more">查看 ›</text>
+  </view>
+  <view class="card pf-verify-no" wx:if="{{logged && !ownerOk}}" bindtap="goOwnerVerify">
+    <view class="flex1">
+      <view class="row">
+        <text class="pf-verify-title">{{ownerPending ? '业主认证审核中' : (ownerRejected ? '认证未通过' : '去认证')}}</text>
+        <text class="tag tag-danger" wx:if="{{!ownerPending && !ownerRejected}}">未认证</text>
+        <text class="tag" wx:if="{{ownerPending}}">审核中</text>
+        <text class="tag tag-warn" wx:if="{{ownerRejected}}">上次未通过</text>
+      </view>
+      <view class="pf-verify-desc" wx:if="{{ownerPending}}">工作人员正在核对缴费单，通常 1 个工作日内完成</view>
+      <view class="pf-verify-desc" wx:elif="{{ownerRejected}}">可查看驳回原因，重新上传清晰的物业缴费单</view>
+      <view class="pf-verify-desc" wx:else>上传小区凭证，升级【认证业主】，进入热心邻居榜，兑换更好定制好礼</view>
+    </view>
+    <view class="pf-verify-btn" wx:if="{{!ownerPending}}">{{ownerRejected ? '重新认证' : '立即认证'}}</view>
+  </view>
+
+  <!-- 个人信息 / 我的小区（原型 L2077-2081） -->
+  <view class="card pf-menu">
+    <view class="pf-row" data-key="settings" bindtap="onCell">
+      <text class="pf-row-label">个人信息</text>
+      <text class="pf-row-arrow">›</text>
+    </view>
+    <view class="pf-row" data-key="comms" bindtap="onCell">
+      <text class="pf-row-label">我的小区（{{commCount}}/{{commMax}}）</text>
+      <text class="pf-row-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 柚币与统计三宫格（原型「热心有礼」） -->
+  <view class="card pf-card">
+    <view class="pf-card-h">热心有礼</view>
+    <view class="pf-stats">
+      <view class="pf-stat" bindtap="onCell" data-key="coinLog">
+        <view class="pf-stat-ico pf-ico-coin">
+          <view class="pf-stat-img pf-ic-coin"></view>
+        </view>
+        <view class="pf-stat-label pf-label-coin"><text class="pf-stat-k">柚币</text><text class="pf-stat-n">{{coins}}</text></view>
+      </view>
+      <view class="pf-stat" bindtap="goHome">
+        <view class="pf-stat-ico">
+          <view class="pf-stat-img pf-ic-rank"></view>
+        </view>
+        <view class="pf-stat-label pf-label-rank" wx:if="{{rankNo}}"><text class="pf-stat-k">热心榜</text><text class="pf-stat-n">{{rankNo}}</text><text class="pf-stat-k">名</text></view>
+        <view class="pf-stat-label" wx:else>暂未上榜</view>
+      </view>
+      <view class="pf-stat" bindtap="onCell" data-key="exchange">
+        <view class="pf-stat-ico">
+          <view class="pf-stat-img pf-ic-gift"></view>
+        </view>
+        <view class="pf-stat-label">兑换好物</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 交易记录：社区闲置 / 找搭子（原型 L2095-2103） -->
+  <view class="card pf-card">
+    <view class="pf-card-h">交易记录</view>
+    <view class="pf-row" data-key="orders" bindtap="onCell">
+      <view class="pf-row-ico pf-row-ico-g">
+        <view class="pf-row-img pf-ic-swap"></view>
+      </view>
+      <text class="pf-row-label pf-row-label-strong">社区闲置</text>
+      <text wx:if="{{pendingApply}}" class="pf-row-badge">待处理 {{pendingApply}}</text>
+      <text wx:else class="pf-row-extra">{{statSwap}} 条</text>
+      <text class="pf-row-arrow">›</text>
+    </view>
+    <view class="pf-row" bindtap="onDaziSoon">
+      <view class="pf-row-ico">
+        <view class="pf-row-img pf-ic-dazi"></view>
+      </view>
+      <text class="pf-row-label pf-row-label-strong pf-row-label-off">找搭子 · 暂未开放</text>
+      <text class="pf-row-arrow pf-row-arrow-off">›</text>
+    </view>
+  </view>
+
+  <!-- 内容：我的动态 / 我的评价 / 我的收藏 -->
+  <view class="card pf-menu">
+    <view class="pf-row" data-key="posts" bindtap="onCell">
+      <text class="pf-row-label">我的动态</text>
+      <text class="pf-row-arrow">›</text>
+    </view>
+    <view class="pf-row" data-key="evaluates" bindtap="onCell">
+      <text class="pf-row-label">我的评价</text>
+      <text class="pf-row-arrow">›</text>
+    </view>
+    <view class="pf-row" data-key="favorites" bindtap="onCell">
+      <text class="pf-row-label">我的收藏</text>
+      <text class="pf-row-extra" wx:if="{{favCount > 0}}"><text class="badge">{{favCount}}</text></text>
+      <text class="pf-row-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 支持：关于我们 / 联系客服（原型 L2111-2115） -->
+  <view class="card pf-menu">
+    <view class="pf-row" data-key="about" bindtap="onCell">
+      <text class="pf-row-label">关于我们</text>
+      <text class="pf-row-arrow">›</text>
+    </view>
+    <view class="pf-row" data-key="service" bindtap="onCell">
+      <text class="pf-row-label">联系客服</text>
+      <text class="pf-row-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 管理员分组 -->
+  <view class="card pf-menu" wx:if="{{isAdmin}}">
+    <view class="pf-row" data-key="audit" bindtap="onCell">
+      <text class="pf-row-label">审核队列</text>
+      <text class="pf-row-arrow">›</text>
+    </view>
+    <view class="pf-row" data-key="manage" bindtap="onCell">
+      <text class="pf-row-label">内容管理台</text>
+      <text class="pf-row-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 运行模式（开发调试，生产环境 debugPanel=false 时整卡隐藏） -->
+  <view class="card" wx:if="{{showDevPanel}}">
+    <view class="card-title">运行模式（开发调试）</view>
+
+    <view class="cell">
+      <view class="cell-body"><view class="cell-title t-sub">身份模式</view></view>
+      <text class="cell-extra">{{identityText}}</text>
+    </view>
+    <view class="cell">
+      <view class="cell-body"><view class="cell-title t-sub">数据源</view></view>
+      <text class="cell-extra">{{apiText}}</text>
+    </view>
+    <view class="cell" wx:if="{{!cloudReady}}">
+      <view class="cell-body"><view class="cell-title t-sub">云开发</view></view>
+      <text class="cell-extra">未就绪，已跳过</text>
+    </view>
+    <view class="cell">
+      <view class="cell-body"><view class="cell-title t-sub">模块总开关</view></view>
+      <text class="cell-extra">{{moduleText}}</text>
+    </view>
+
+    <view class="btn btn-plain btn-block mt-16" bindtap="onToggleApi">切换数据源</view>
+    <view class="btn btn-plain btn-block mt-12" wx:if="{{canResetData}}" bindtap="onResetData">重置演示数据</view>
+  </view>
+
+  <!-- 退出登录：独立于调试面板，生产环境（debugPanel=false）也必须可见 -->
+  <view class="card pf-logout" wx:if="{{logged}}">
+    <view class="btn btn-danger btn-block" bindtap="onLogout">退出登录</view>
+  </view>
+
+  <view class="pf-ver">{{version}}</view>
+
+  <!-- 分享半屏弹层（对齐原型 shareSheet） -->
+  <action-sheet
+    show="{{shareShow}}"
+    mode="share"
+    share-title="邀请你加入柚安觅 · 住同小区，上柚安觅"
+    location="{{commName}}"
+    bind:close="onSheetClose"
+    bind:share="onShareAction"
+  />
+
+  <!-- 退出登录二次确认（对齐原型 confirmSheet） -->
+  <action-sheet
+    show="{{confirmShow}}"
+    mode="confirm"
+    title="{{confirmTitle}}"
+    desc="{{confirmDesc}}"
+    confirm-text="退出"
+    bind:close="onSheetClose"
+    bind:confirm="onLogoutConfirm"
+  />
+
+</view>

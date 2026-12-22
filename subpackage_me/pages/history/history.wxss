@@ -1,0 +1,63 @@
+/**
+ * 浏览记录样式（原型 history L2423-2431，px → rpx ×1.923）
+ * 白底 + 18px 圆角卡片，单条记录独立成卡、间距 10px，右箭头 #9CA3AF
+ */
+@import "../../../styles/common.wxss";
+
+.card {
+  border-radius: 35rpx;
+}
+
+.hs-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4rpx 15rpx;
+}
+
+.hs-count {
+  font-size: 23rpx;
+  color: #6B7280;
+}
+
+.hs-clear {
+  font-size: 23rpx;
+  color: #D9534F;
+}
+
+.hs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 19rpx;
+}
+
+.hs-card {
+  display: flex;
+  align-items: center;
+  gap: 19rpx;
+  margin-bottom: 0;
+  padding: 25rpx 31rpx;
+}
+
+.hs-main {
+  min-width: 0;
+}
+
+.hs-title {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.hs-sub {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.hs-arrow {
+  font-size: 30rpx;
+  color: #9CA3AF;
+  flex-shrink: 0;
+  line-height: 1;
+}

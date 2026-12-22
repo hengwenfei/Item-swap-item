@@ -1,0 +1,29 @@
+/* 闲置帖卡片：两列网格竖向（上图下文），严格对齐原型 idleCard */
+.gc { display:flex; flex-direction:column; background:#fff; border:2rpx solid #E8EAED; border-radius:20rpx;
+  overflow:hidden; box-shadow:0 4rpx 16rpx rgba(0,0,0,.03); }
+
+.gc-cover { position:relative; width:100%; height:230rpx; overflow:hidden; background:#F5F2EA; }
+.gc-img { width:100%; height:100%; display:block; }
+.gc-ph { width:100%; height:100%; line-height:230rpx; text-align:center; font-size:80rpx; color:#9CA3AF; }
+.gc-pause { position:absolute; left:0; right:0; bottom:0; height:40rpx; line-height:40rpx; text-align:center;
+  font-size:20rpx; color:#fff; background:rgba(0,0,0,.45); }
+
+/* 角标：整标（圆底+图标）由 wxml 内联 SVG image 渲染，这里只负责定位 */
+.gc-badge { position:absolute; left:16rpx; top:16rpx; z-index:3; width:60rpx; height:60rpx; }
+
+.gc-body { padding:20rpx 24rpx 24rpx; }
+
+/* 标题：13px、两行截断（原型 idleCard L2961） */
+.gc-title { font-size:26rpx; font-weight:600; color:#1A1A1A; line-height:1.5;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+/* 价格行：15px 粗体，与已完成状态标签同行（原型 idleCard L2962） */
+.gc-price-row { display:flex; align-items:center; margin-top:14rpx; }
+.gc-price { font-size:30rpx; font-weight:800; color:#1A1A1A; }
+.gc-done { margin-left:10rpx; font-size:22rpx; font-weight:700; color:#B8860B;
+  background:#FEF3D2; padding:2rpx 12rpx; border-radius:8rpx; }
+
+/* 底部：发布人 + 距离一行（原型 idleCard L2963） */
+.gc-foot { display:flex; align-items:center; margin-top:16rpx; }
+.gc-m { font-size:22rpx; color:#6B7280; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gc-m-area { flex:1; }

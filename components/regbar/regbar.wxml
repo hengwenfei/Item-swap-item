@@ -1,0 +1,11 @@
+<!-- 邀请码输入条：选填输入（样式对齐注册页 .reg-inp / .reg-guide） -->
+<view class="regbar">
+  <input
+    class="regbar-inp"
+    type="text"
+    value="{{value}}"
+    placeholder="邀请码（选填）· 扫码/点链接进入自动带入"
+    maxlength="16"
+    bindinput="onInput"
+  />
+</view>

@@ -1,0 +1,144 @@
+/**
+ * 发布社区资讯样式（原型 publishNearby L2621-2660，px → rpx ×1.923）
+ * 白底 + 卡片分区 + 固定底栏绿实心按钮
+ */
+@import "../../styles/common.wxss";
+
+.verify-banner {
+  background: #EAF6EF;
+  color: #116E44;
+  font-size: 24rpx;
+  line-height: 36rpx;
+  padding: 16rpx 24rpx;
+}
+
+.pn {
+  padding-bottom: 200rpx;
+}
+
+.pn-body {
+  padding: 23rpx 31rpx 0;
+}
+
+.pn-card {
+  display: flex;
+  flex-direction: column;
+  gap: 23rpx;
+  padding: 31rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8EAED;
+  border-radius: 35rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.02);
+}
+
+/* 信息类型软底块：原型 bg2 + 12px 圆角 */
+.pn-type {
+  padding: 21rpx 23rpx;
+  background: #F3F4F6;
+  border-radius: 23rpx;
+}
+
+.pn-type-label {
+  margin-bottom: 13rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.pn-cats {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.pn-cats .chip {
+  margin: 0 15rpx 12rpx 0;
+}
+
+/* 同 .reg-inp：wx-input 自带默认高度，垂直 padding + border-box 会裁切文字，
+   改 height/line-height 撑高、padding 只留水平。 */
+.pn-inp {
+  box-sizing: border-box;
+  width: 100%;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0 27rpx;
+  background: #F3F4F6;
+  border: 2rpx solid #E8EAED;
+  border-radius: 27rpx;
+  font-size: 27rpx;
+  color: #1A1A1A;
+}
+
+/* 时间/费用双列行：不依赖 flex gap，低版本基础库兼容 */
+.pn-row {
+  display: flex;
+}
+
+.pn-row .pn-inp {
+  flex: 1;
+  width: auto;
+}
+
+.pn-row .pn-inp + .pn-inp {
+  margin-left: 19rpx;
+}
+
+.pn-desc {
+  position: relative;
+}
+
+.pn-area {
+  height: 180rpx;
+  min-height: 180rpx;
+  line-height: 42rpx;
+  padding: 19rpx 27rpx 44rpx;
+}
+
+.pn-count {
+  position: absolute;
+  right: 23rpx;
+  bottom: 17rpx;
+  font-size: 21rpx;
+  color: #9CA3AF;
+}
+
+.pn-label {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.pn-agree {
+  padding: 27rpx 0 40rpx;
+  background: transparent;
+}
+
+/* 固定底栏 + 安全区 */
+.pn-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 19rpx 31rpx calc(23rpx + constant(safe-area-inset-bottom));
+  padding: 19rpx 31rpx calc(23rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 2rpx solid #E8EAED;
+}
+
+.pn-submit {
+  width: 100%;
+  height: auto;
+  padding: 25rpx 0;
+  background: #1FA45B;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 23rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: 0 6rpx 20rpx rgba(31, 164, 91, 0.30);
+}
+
+.pn-submit::after {
+  border: none;
+}

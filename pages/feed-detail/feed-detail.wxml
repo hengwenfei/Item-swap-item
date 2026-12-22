@@ -1,0 +1,196 @@
+<!-- 动态详情（小红书风）：顶部图片轮播 + 作者行 + 正文 + 标签 + 评论 + 底部互动/评论栏 -->
+<view class="page fd-page">
+  <block wx:if="{{item}}">
+
+    <!-- 自定义顶栏（原型 .fd-top：返回 / 作者 / 关注 / 分享 / 更多） -->
+    <view class="fd-top" style="padding-top: {{navTop}}px; padding-right: {{navRight}}px; min-height: {{navHeight}}px">
+      <view class="fd-back" bindtap="onBack"><view class="fd-back-ico">‹</view></view>
+      <view class="fd-top-user" bindtap="goAuthor">
+        <image wx:if="{{item.avatar}}" class="fd-top-av" src="{{item.avatar}}" />
+        <view wx:else class="fd-top-av fd-top-av-t">{{nickShort}}</view>
+        <text class="fd-top-nick">{{item.nickName}}</text>
+        <text wx:if="{{roleLabel}}" class="tag {{roleCls}} fd-top-role">{{roleLabel}}</text>
+      </view>
+      <view class="fd-top-actions">
+        <view wx:if="{{!isSelf}}" class="btn {{followed ? 'btn-plain' : 'btn-primary'}} fd-top-fbtn" catchtap="onFollow">{{followed ? '已关注' : '关注'}}</view>
+        <text wx:if="{{isSelf}}" class="fd-top-more" catchtap="onMore">⋯</text>
+        <view class="fd-top-share">
+          <button class="fd-top-share-btn" open-type="share">
+            <view class="fd-top-share-ico"></view>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 有媒体：整屏宽度轮播（图片 / GIF 动图 / 视频）+ 计数角标 + 圆点 -->
+    <view wx:if="{{hasMedia}}" class="fd-hero-wrap">
+      <swiper
+        class="fd-swiper"
+        style="height: {{mediaH}}rpx"
+        circular="{{media.length > 1}}"
+        bindchange="onSwiper"
+      >
+        <swiper-item wx:for="{{media}}" wx:key="url">
+          <video
+            wx:if="{{item.type === 'video'}}"
+            class="fd-video"
+            src="{{item.url}}"
+            poster="{{item.poster}}"
+            controls
+            object-fit="contain"
+            show-center-play-btn
+          />
+          <image
+            wx:else
+            class="fd-swiper-img"
+            src="{{item.url}}"
+            mode="aspectFit"
+            data-src="{{item.url}}"
+            bindtap="onPreview"
+          />
+        </swiper-item>
+      </swiper>
+      <view wx:if="{{media.length > 1}}" class="fd-count">{{current + 1}}/{{media.length}}</view>
+    </view>
+
+    <!-- 纯文字：大字报封面 -->
+    <view wx:else class="fd-poster" style="background: linear-gradient(160deg, {{icon.bg}} 0%, #FFFFFF 100%)">
+      <text class="fd-quote">“</text>
+      <view class="fd-poster-t {{posterCls}}">{{item.content}}</view>
+      <text class="fd-quote fd-quote-end">”</text>
+      <view class="fd-poster-cat">#{{item.cat}}</view>
+    </view>
+
+    <view wx:if="{{hasMedia && media.length > 1}}" class="fd-dots">
+      <view wx:for="{{media}}" wx:key="url" class="fd-dot {{index === current ? 'on' : ''}}" data-i="{{index}}" bindtap="onDot"></view>
+    </view>
+
+    <!-- 标题 / 正文 / 标签 -->
+    <view class="fd-body">
+      <view class="fd-title">{{title}}</view>
+      <view wx:for="{{paras}}" wx:key="index" class="fd-para">{{item}}</view>
+      <view class="fd-tags">
+        <text wx:for="{{tags}}" wx:key="*this" class="fd-tag" data-tag="{{item}}" bindtap="onTag">#{{item}}</text>
+      </view>
+      <view class="fd-search" bindtap="onSearch">
+        <text class="fd-search-l">猜你想搜</text>
+        <text class="fd-search-v">{{item.cat}} · 邻里推荐</text>
+        <text class="fd-search-a">›</text>
+      </view>
+      <view class="fd-meta">
+        <text>{{dateText}}　{{commName || '本小区'}}</text>
+      </view>
+    </view>
+
+    <!-- 评论头 + 说点什么 -->
+    <view class="fd-cmt-h">
+      <text class="fd-cmt-t">共 {{commentTotal}} 条评论</text>
+      <text class="fd-cmt-sort" bindtap="onSort">{{sortLabel}} ≡</text>
+    </view>
+    <view class="fd-cmt-input" bindtap="openCmt">
+      <view class="fd-fake-inp">✏️ 留下你的想法吧</view>
+    </view>
+
+    <!-- 评论列表 -->
+    <view class="fd-cmt-list">
+      <view wx:for="{{comments}}" wx:key="id" class="fd-row">
+        <view class="fd-row-av" data-uid="{{item.user_id}}" bindtap="goCommentUser">
+          <image wx:if="{{item.avatar}}" class="fd-c-av-img" src="{{item.avatar}}" />
+          <text wx:else class="fd-c-av-ch">{{item.nickShort}}</text>
+        </view>
+        <view class="fd-row-body">
+          <view class="fd-cn">
+            <text>{{item.nickName}}</text>
+            <text wx:if="{{item.top}}" class="tag tag-danger fd-top-tag">置顶评论</text>
+          </view>
+          <view wx:if="{{item.content}}" class="fd-ct">{{item.content}}</view>
+          <!-- 图片评论（抖音式）：单张大图按比例展示，多张方格网格，点击全屏滑动预览 -->
+          <view wx:if="{{item.images && item.images.length}}" class="fd-cimgs">
+            <image
+              wx:for="{{item.images}}"
+              wx:for-item="im"
+              wx:key="*this"
+              class="{{item.images.length === 1 ? 'fd-cimg-lg' : 'fd-cimg'}}"
+              src="{{im}}"
+              mode="aspectFill"
+              lazy-load
+              data-srcs="{{item.images}}"
+              data-cur="{{im}}"
+              catchtap="onPreviewCmtImg"
+            />
+          </view>
+          <view class="fd-cm">
+            <text>{{item.time_text}}</text>
+            <text class="fd-reply-btn" data-id="{{item.id}}" data-name="{{item.nickName}}" catchtap="onReply">回复</text>
+            <text wx:if="{{item.is_mine}}" class="fd-reply-btn fd-cmt-del" data-id="{{item.id}}" catchtap="onDeleteCmt">删除</text>
+          </view>
+          <view wx:if="{{item.replies.length}}" class="fd-reply">
+            <block wx:if="{{item.expanded}}">
+              <view wx:for="{{item.replies}}" wx:for-item="r" wx:key="index" class="fd-reply-row">
+                <text class="fd-reply-n">{{r.nickName}}：</text>
+                <text class="fd-reply-c">{{r.content}}</text>
+                <text wx:if="{{r.is_mine}}" class="fd-reply-del" data-cid="{{item.id}}" data-rid="{{r.id}}" catchtap="onDeleteReply">删除</text>
+              </view>
+            </block>
+            <text class="fd-reply-toggle" data-id="{{item.id}}" catchtap="onExpand">{{item.expanded ? '收起回复' : '展开 ' + item.replies.length + ' 条回复 ›'}}</text>
+          </view>
+        </view>
+        <view class="fd-like" data-id="{{item.id}}" catchtap="onLikeComment">
+          <text class="fd-like-ic">{{item.liked ? '❤️' : '🤍'}}</text>
+          <text>{{item.like_count}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{!comments.length}}" class="fd-empty">还没有评论，来说两句吧～</view>
+    </view>
+
+    <view class="fd-all" bindtap="onAllComments">— 查看全部 {{commentTotal}} 条评论 —</view>
+    <view class="footer-holder"></view>
+
+    <!-- 底部互动栏：评论输入 + 点赞 / 收藏 / 评论数 -->
+    <view class="footer-bar fd-foot">
+      <view class="fd-inpwrap" bindtap="openCmt">
+        <view class="fd-inp-badge"><view class="fd-inp-ico"></view></view>
+        <text class="fd-inp-ph">说点什么...</text>
+      </view>
+      <view class="fd-acts">
+        <view class="fd-act {{item.liked ? 'on' : ''}}" bindtap="onLike">
+          <view wx:if="{{item.liked}}" class="fd-act-ic fd-ic-heart-on"></view>
+          <view wx:else class="fd-act-ic fd-ic-heart-off"></view>
+          <text class="fd-act-n">{{likeText}}</text>
+        </view>
+        <view class="fd-act {{collected ? 'col' : ''}}" bindtap="onCollect">
+          <view wx:if="{{collected}}" class="fd-act-ic fd-ic-star-on"></view>
+          <view wx:else class="fd-act-ic fd-ic-star-off"></view>
+          <text class="fd-act-n">{{favText}}</text>
+        </view>
+        <view class="fd-act" bindtap="openCmt">
+          <view class="fd-act-ic fd-ic-cmt"></view>
+          <text class="fd-act-n">{{commentText}}</text>
+        </view>
+      </view>
+    </view>
+
+  </block>
+
+  <cmt-sheet
+    show="{{cmtShow}}"
+    placeholder="{{cmtPlaceholder}}"
+    no-image="{{cmtNoImage}}"
+    bind:close="closeCmt"
+    bind:send="onSendCmt"
+  />
+
+  <!-- 更多操作 / 删除确认（对齐原型 sdMore + confirmSheet） -->
+  <action-sheet
+    show="{{sheetShow}}"
+    mode="{{sheetMode}}"
+    title="{{sheetTitle}}"
+    desc="{{sheetDesc}}"
+    items="{{sheetItems}}"
+    confirm-text="删除"
+    bind:close="onSheetClose"
+    bind:select="onSheetSelect"
+    bind:confirm="onDeleteConfirm"
+  />
+</view>

@@ -1,0 +1,32 @@
+<view class="wc" catchtap="onTap">
+  <view class="wc-cover">
+    <view class="wc-ph">{{item.cover_text}}</view>
+    <view class="wc-flag">求</view>
+  </view>
+
+  <view class="wc-body">
+    <view class="wc-line">
+      <view class="wc-title">{{item.title}}</view>
+      <status-tag wx:if="{{showStatus && item.status_text}}" type="{{item.status_tag}}" text="{{item.status_text}}" />
+    </view>
+
+    <view class="wc-tags">
+      <text wx:if="{{item.category}}" class="wc-tag">{{item.category}}</text>
+      <text class="wc-tag wc-tag-info">{{item.type_text}}</text>
+    </view>
+
+    <view wx:if="{{item.want_type === 'exchange'}}" class="wc-offer">可换 {{item.offer_desc}}</view>
+    <view wx:else class="wc-price"><text class="wc-unit">￥</text>{{item.max_price}}<text class="wc-cap">预算上限</text></view>
+
+    <view wx:if="{{showMeta}}" class="wc-foot">
+      <view class="wc-meta">
+        <text wx:if="{{item.distance_text}}" class="wc-m">{{item.distance_text}}</text>
+        <text wx:if="{{item.time_text}}" class="wc-m">{{item.time_text}}</text>
+        <text wx:if="{{item.nickName}}" class="wc-m">{{item.nickName}}</text>
+      </view>
+      <view wx:if="{{showFavorite}}" class="wc-fav {{item.is_favorite ? 'wc-fav-on' : ''}}" catchtap="onFavorite">
+        {{item.is_favorite ? '已收藏' : '收藏'}}
+      </view>
+    </view>
+  </view>
+</view>

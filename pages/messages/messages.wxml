@@ -1,0 +1,98 @@
+<view class="page">
+  <view class="page-pad">
+
+    <!-- 顶部标题：消息 + 未读统计（原型 messages 2008-2010） -->
+    <view class="ms-head">
+      <view class="ms-head-row">
+        <text class="ms-title">消息</text>
+        <text class="ms-stat">未读 {{stat.un}} · 共 {{stat.total}} 个会话</text>
+      </view>
+
+      <!-- 搜索胶囊 -->
+      <view class="ms-search">
+        <text class="ms-search-ico"></text>
+        <input class="ms-input" placeholder="搜索联系人 / 消息内容" placeholder-class="ms-ph"
+          value="{{kw}}" bindinput="onSearch" confirm-type="search" bindconfirm="onSearchGo" />
+        <text class="ms-search-clear" wx:if="{{kw}}" bindtap="onClearSearch">✕</text>
+      </view>
+
+      <!-- 分类 chips：全部 / 闲置 / 互动 / 通知（原型 msgCats） -->
+      <scroll-view class="ms-chips" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="ms-chip-row">
+          <view class="chip ms-chip {{cat === item.name ? 'chip-active' : ''}}"
+            wx:for="{{cats}}" wx:key="name" data-cat="{{item.name}}" bindtap="onCat">
+            {{item.label}}
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- 全部 / 仅未读 + 全部标记已读 -->
+      <view class="ms-filters">
+        <view class="chip ms-chip {{!unreadOnly ? 'chip-active' : ''}}" data-v="all" bindtap="onToggleUnread">全部</view>
+        <view class="chip ms-chip {{unreadOnly ? 'chip-active' : ''}}" data-v="unread" bindtap="onToggleUnread">仅未读</view>
+        <text class="ms-readall" bindtap="onReadAll">全部标记已读</text>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading && rows.length === 0}}">加载中…</view>
+
+    <block wx:elif="{{rows.length > 0}}">
+      <view class="ms-list">
+        <view class="ms-item" wx:for="{{rows}}" wx:key="session_id"
+          data-id="{{item.session_id}}" bindtap="onOpen">
+          <view class="ms-avatar-wrap">
+            <view class="ms-avatar">{{item.name_text}}</view>
+            <text class="ms-badge" wx:if="{{item.unread > 0}}">{{item.badge_text}}</text>
+          </view>
+          <view class="ms-body">
+            <view class="ms-line1">
+              <view class="ms-name-wrap">
+                <text class="ms-name ellipsis {{item.unread > 0 ? 'ms-name-unread' : ''}}">{{item.peer_name}}</text>
+                <text class="ms-flag" wx:if="{{item.pinned}}">📌</text>
+                <text class="ms-flag" wx:if="{{item.muted}}">🔕</text>
+              </view>
+              <text class="ms-time">{{item.time_text}}</text>
+            </view>
+            <view class="ms-line2">
+              <text class="ms-last {{item.blocked ? 'ms-last-blocked' : ''}} {{item.unread > 0 ? 'ms-last-unread' : ''}} ellipsis">{{item.last_content}}</text>
+            </view>
+          </view>
+          <text class="ms-cat" wx:if="{{item.cat_tag}}">{{item.cat_tag}}</text>
+          <text class="ms-menu" data-id="{{item.session_id}}" catchtap="onMenu">⋯</text>
+        </view>
+      </view>
+      <view class="loading-more" wx:if="{{loading}}">加载中…</view>
+    </block>
+
+    <block wx:elif="{{guest}}">
+      <!-- 游客态（审核合规「先逛后登」）：浏览不需要登录，消息需要身份 -->
+      <empty-state icon="🔒" text="登录后即可查看邻里消息与系统通知" btn-text="去登录" bind:action="goLogin" />
+    </block>
+
+    <block wx:elif="{{loaded}}">
+      <view class="ms-empty">没有符合条件的消息</view>
+    </block>
+
+  </view>
+
+  <!-- 会话更多操作（半屏 sheet，对齐原型 msgMenu） -->
+  <action-sheet
+    show="{{menuShow}}"
+    mode="menu"
+    title="{{menuTitle}}"
+    items="{{menuItems}}"
+    bind:close="onMenuClose"
+    bind:select="onMenuSelect"
+  />
+
+  <!-- 删除会话二次确认（对齐原型 confirmSheet） -->
+  <action-sheet
+    show="{{confirmShow}}"
+    mode="confirm"
+    title="{{confirmTitle}}"
+    desc="{{confirmDesc}}"
+    confirm-text="删除"
+    bind:close="onConfirmClose"
+    bind:confirm="onRemoveConfirm"
+  />
+</view>

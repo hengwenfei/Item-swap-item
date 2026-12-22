@@ -1,0 +1,48 @@
+<!-- 我的关注 / 我的粉丝（原型 followList / fansList L2431-2458） -->
+<view class="page fl-page">
+
+  <view class="fl-head">
+    <text class="fl-title">{{isFans ? '我的粉丝' : '我的关注'}}</text>
+    <text class="fl-count">{{total}} 人</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="fl-tip">加载中…</view>
+
+  <block wx:elif="{{list.length}}">
+    <view class="fl-list">
+      <view class="fl-item" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="onUser">
+        <image wx:if="{{item.avatar}}" class="fl-av" src="{{item.avatar}}" mode="aspectFill" />
+        <view wx:else class="fl-av fl-av-t">{{item.avatarText}}</view>
+
+        <view class="fl-main">
+          <view class="fl-name-row">
+            <text class="fl-name">{{item.nickName}}</text>
+            <text class="tag tag-primary fl-tag">{{item.tagLabel}}</text>
+          </view>
+          <view class="fl-sub">{{isFans ? '关注了你' : '本小区 · 活跃邻居'}}</view>
+        </view>
+
+        <!-- 关注列表：取关 -->
+        <view wx:if="{{!isFans}}" class="fl-pill" data-id="{{item.id}}" catchtap="onUnfollow">已关注</view>
+        <!-- 粉丝列表：回关 -->
+        <view wx:else class="fl-circle {{item.following ? 'on' : ''}}" data-id="{{item.id}}" catchtap="onFollowBack">
+          {{item.following ? '✓' : '＋'}}
+        </view>
+
+        <view class="fl-chat" data-id="{{item.id}}" catchtap="onChat">💬</view>
+      </view>
+    </view>
+
+    <view class="fl-foot">{{isFans ? '共 ' + total + ' 位粉丝' : '已关注 ' + total + ' 人'}}</view>
+  </block>
+
+  <empty-state
+    wx:elif="{{!loading}}"
+    icon="{{isFans ? '👋' : '➕'}}"
+    text="{{isFans ? '还没有粉丝' : '还没有关注的人'}}"
+    sub="{{isFans ? '多和邻居互动，会有更多人关注你' : '在邻居主页点击关注，就会出现在这里'}}"
+    btn-text="去逛逛"
+    bind:action="onGoIndex"
+  />
+
+</view>
