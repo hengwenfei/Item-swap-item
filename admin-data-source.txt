@@ -1,0 +1,360 @@
+============================================================
+  柚安觅后台管理系统 · 数据来源与作用说明
+  生成日期：2026-11-09
+  代码路径：cloudfunctions/admin/dashboard.js
+============================================================
+
+一、全局规则先讲清楚
+------------------------------------------------------------
+
+后台所有面板的数字都受三个顶部筛选控制：
+
+  筛选项          | 作用口径                                     | 代码位置
+  ----------------+---------------------------------------------+-------------------------------
+  时间窗          | 所有 KPI 的 create_time 过滤；折线固定画 14 天  | dashboard.js L59-L62
+  (7/30/183/365)  | 默认近 30 天；折线窗口 = max(KPI 窗口, 14)     |
+  ----------------+---------------------------------------------+-------------------------------
+  小区            | 按 stats.comm 或 users.comms 过滤             | dashboard.js L68-L69
+                  | 已知缺陷：stats.comm 恒为空 → 选小区后数会变 0 | （见二·缺陷清单）
+  ----------------+---------------------------------------------+-------------------------------
+  含水军数据      | 默认勾掉：剔除 users.isFake=true 的 openid      | dashboard.js L32-L51
+                  | 关联的全部行为；勾上恢复                        | loadUsers / notFake
+
+
+二、面板详解
+============================================================
+
+【📊 数据看板】admin.dash
+------------------------------------------------------------
+文件：cloudfunctions/admin/dashboard.js  dash()  L56-L178
+
+
+--- 5 张 KPI 卡片 ---
+
+  卡片名              | 数据源              | 写入者                       | 含义
+  --------------------+--------------------+-----------------------------+--------
+  活跃用户 UV         | stats 表            | 小程序每个埋点（app_launch、 | 近 30 天有
+  (17)                | 时间窗内不同 openid | page_view 等 19 种事件）    | 任何行为
+                      | 去重数              | → track.report()             | 埋点的去重
+                      |                    | → cloudfunctions/track/track  | 用户数；
+                      |                    |   .js L37-L66                | 未登录不计
+  --------------------+--------------------+-----------------------------+--------
+  注册成功量          | stats 表            | 客户端注册页点「开启邻里生活」| 走完「选小区
+  (15)                | event='register_done'| → cloud.track('register_done'| → 绑定 →
+                      | 的事件条数          |   )                        | 同意免责」
+                      | （不去重）          | → track.report()            | 完整流程的
+                      |                    |                             | 次数；同一人
+                      |                    |                             | 两条记 2
+  --------------------+--------------------+-----------------------------+--------
+  同口径 users 新增   | users 表            | 服务端登录建档自动写         | 登录后就建档
+  47 人（差 32）      | create_time 在窗口  | → cloudfunctions/login/account| 的累计人数；
+                      | 内、非水军、非 admin|   .js L185-L204              | 「差 32」= 建
+                      | （选了小区要求      | → lib.add('users', {…})     | 档但没走完
+                      |  comms 包含该小区） |                             | 注册的人
+  --------------------+--------------------+-----------------------------+--------
+  邀请/分享打开量      | invites.open_count  | 新用户扫码 / 打开分享落地    | 触达了多少
+  (64)                | + shares.view_count | → invite.resolve()           | 人（按次计，
+                      | 全表累加            |   .js L240-L274 open_count+1| 老用户重扫
+                      |                    | → invite.shareView()         | 也 +1）
+                      |                    |   .js L219-L233 view_count+1|
+  --------------------+--------------------+-----------------------------+--------
+  用户活跃行为数       | userActions 表      | 客户端 track.act()           | 发布 + 点赞
+  (201)               | 时间窗内全部行数    | → track/track.js L73-L92     | + 评论 + 关注
+                      |                    |   写 userActions             | + 私聊 + 分享
+                      |                    |                             | 的总次数
+  --------------------+--------------------+-----------------------------+--------
+  柚币发放 / 消耗      | coinLogs 表         | 规则引擎每次发币 / 扣币      | 正流水累加=
+  (338 / 104)         | delta>0 累加发放    | → coin/rules.js              | 发放量；负流水
+                      | delta<0 累加消耗    |   applyDelta() L100-L113     | 绝对值累加=
+                      |                    | → lib.add('coinLogs', …)     | 消耗量
+
+
+--- 注册转化漏斗 ---
+
+  步骤                | 数据源                       | 含义
+  --------------------+-----------------------------+----------------------------
+  邀请/分享打开量      | 同上 invites.open_count       | 触达了多少人
+  (漏斗顶)            | + shares.view_count          |
+  --------------------+-----------------------------+----------------------------
+  注册成功量          | invites.reg_count             | 注意：这和顶部 KPI 的 15
+  (漏斗中)            | + shares.reg_count           | 不是同一个值！这里只统计
+                      | 全表累加（无时间窗）          | 被邀请/分享来源的注册数，
+                      |                             | 自然注册不算进这个漏斗
+  --------------------+-----------------------------+----------------------------
+  转化率              | inviteReg / inviteOpen       | 仅邀请渠道的转化效率
+                      | × 100%                       |
+
+
+--- 核心趋势折线（近 14 天 4 条线） ---
+
+  线名    | 数据源                            | 含义
+  --------+----------------------------------+----------------------------
+  启动    | stats event='app_launch'          | 每天打开小程序次数
+  注册    | stats event='register_done'       | 每天完成注册次数
+  发布    | stats event='publish_submit'      | 每天提交发布次数（含待审）
+  转发    | userActions action='share'        | 每天发起分享次数
+
+
+--- 活跃行为分布表 ---
+
+  数据源：userActions 时间窗内按 action 字段计数
+  13 种行为：publish_swap / publish_want / publish_feed /
+            publish_near / publish_dazi / like / collect / comment /
+            follow / chat / share / deal_order / verify_submit
+  按次数降序排列。
+
+
+--- 埋点事件明细表 ---
+
+  数据源：stats 时间窗内按 event 字段计数
+  19 种事件白名单（core/config.js TRACK_EVENTS）
+  按次数降序。
+
+
+============================================================
+
+【📋 信息看板】admin.userInfo
+------------------------------------------------------------
+文件：cloudfunctions/admin/dashboard.js  userInfo()  L320-L401
+
+  列名       | 数据源                       | 含义
+  -----------+-----------------------------+----------------------------
+  头像       | users.avatar                 | cloud:// 链接，前端临时转 https
+  昵称       | users.nickName               | —
+  手机号     | users.phone                  | —
+  注册渠道   | referrals 反推                | 有归因 → invites.code 或
+             |                             | shares.title；无归因 → 自然注册
+  柚币       | users.coins                  | 当前余额
+  注册时间   | users.create_time            | —
+  登录时间   | stats 表该 openid 最新一条    | ⚠️ users 表没有 last_login
+             | create_time                  | 字段，这是近似值（该用户
+             |                             | 最后一次任何埋点的时间）
+  水军标记   | users.isFake                 | —
+
+  分页参数：page / pageSize（上限 50）/ keyword（昵称+手机号+id 模糊搜索）
+  capped=true 表示 users 超过 3000 条时被截断，改用搜索缩小范围。
+
+
+============================================================
+
+【👣 用户活跃】admin.active
+------------------------------------------------------------
+文件：cloudfunctions/admin/dashboard.js  active()  L189-L243
+
+  项            | 数据源          | 含义
+  --------------+----------------+-------------------------------
+  KPI 5 值      | userActions     | 总行为数 / 发布类（5 种 publish_*）
+                |                | / 互动类（like/collect/comment/follow/
+                |                | chat/share）/ 成交类（deal_order）/
+                |                | 活跃用户数（openid 去重）
+  活跃排行榜    | 同上，按 openid 聚合 Top 20 | 谁最活跃
+  活跃明细      | 同上，最近 200 条            | 谁在什么时间做了什么动作
+
+  小区筛选走 users.comms 反查 → **不受 stats.comm 恒空缺陷影响**。
+
+
+============================================================
+
+【🔄 交易数据】admin.funnel
+------------------------------------------------------------
+文件：cloudfunctions/admin/dashboard.js  funnel()  L254-L317
+
+  项          | 数据源                 | 含义
+  ------------+-----------------------+-------------------------------
+  置换漏斗    | tradeEvents biz=swap   | create → join → success / quit → fail
+  搭子漏斗    | tradeEvents biz=dazi   | 同上（组团帖生命周期）
+  成交率      | success / create × 100%| —
+  明细 Top200 | tradeEvents 反查        | 哪条帖成交了、谁操作的、
+              | idles/wants/dazi_posts | 成功奖励归属
+
+  埋点写入：track.trade({ biz, bizId, trade })
+  → cloudfunctions/track/track.js L99-L121 写 tradeEvents
+  只有 success 步才发柚币：swap 响应方 +15，dazi 参与者 +10。
+
+
+============================================================
+
+【🔗 邀请码管理 / 📤 分享转化】
+------------------------------------------------------------
+文件：cloudfunctions/invite/invite.js
+
+  面板          | 数据源     | 含义
+  --------------+-----------+-------------------------------
+  邀请码管理    | invites 表 | 渠道码（admin.gen 生成）
+  (invite.list  |           | + 用户专属码（myCode 懒建）
+   invite.gen   |           | 每行含 open_count（触达）、
+   invite.update|           | reg_count（注册）
+  --------------+-----------+-------------------------------
+  分享转化      | shares 表  | 每次分享建一条（share_count = 行数）
+  (invite.stats | 按 page  聚合 | view_count = 打开次数；
+   invite.share* |           | reg_count = 注册次数
+  --------------+-----------+-------------------------------
+
+  归因表 referrals（一人一码一归因，先到先得）：
+    { to_openid, via_type('invite'|'share'), via_id, reg(0→1), reg_time }
+
+  完整链路：
+    渠道码链路：扫码 → resolve(inv=code) → open_count+1 → referrals 预落
+               → 注册 → bind → reg 置 1 → invites.reg_count+1 → 发币
+    用户码链路：同上，bind 时给 owner 发 invite_success +30
+    分享链路：  shareCreate（分享者）→ shareView（好友打开）+3 给分享者
+               → 注册 → bind → shares.reg_count+1 → 分享者再发 +30
+
+
+============================================================
+
+【其他面板】不读埋点流水，直接读业务主表
+------------------------------------------------------------
+
+  面板          | 数据源                     | 作用
+  --------------+---------------------------+-------------------------------
+  柚币配置      | 硬编码规则（coin_rules）    | 调整发币规则
+  (coin.rules)  | + coinLogs 用于核对        | 新注册、发布、成交、签到等
+  --------------+---------------------------+-------------------------------
+  积分商城      | gifts + gift_exchanges    | 商品上架 / 下架 / 改库存；
+  (admin.shop*) |                           | 兑换订单发货
+  --------------+---------------------------+-------------------------------
+  内容审核      | idles / wants / feeds     | 下架违规内容
+  (admin.content*) | + news（含 audit_status  |
+                |   reject_reason）          |
+  --------------+---------------------------+-------------------------------
+  业主认证      | users.owner_verified      | 业主角标来源
+                | users.verify_status       |
+                | users.real_name           |
+  --------------+---------------------------+-------------------------------
+  水军号管理    | users.isFake              | 标记后所有面板自动剔除
+  (admin.fake*) |                           |
+
+
+三、核心云数据库集合字段速查
+============================================================
+
+  users          { id, _openid, phone, nickName, avatar, comms[],
+                  community_id, role, coins, owner_verified,
+                  create_time, isFake, agree_disclaimer, ... }
+                  ↑ 服务端登录建档时自动写；注册时补 comms
+
+  stats          { openid, event, page, comm(⚠️恒空),
+                  extra, ts, create_time }
+                  ↑ 小程序客户端埋点上报 → track.report 写
+                  ↑ 19 种事件白名单：app_launch, register_done, page_view,
+                    home_seg, banner_click, feed_view, publish_submit,
+                    publish_swap, publish_want, publish_feed, publish_near,
+                    publish_dazi, like, collect, comment, follow, chat,
+                    share, deal_order, verify, verify_submit
+
+  userActions    { openid, action, targetType, targetId,
+                  ts, create_time }
+                  ↑ track.act 写；13 种行为白名单
+
+  tradeEvents    { openid, biz('swap'|'dazi'), bizId,
+                  event('create'|'join'|'quit'|'success'|'fail'),
+                  ts, create_time }
+                  ↑ track.trade 写；漏斗数据源
+
+  coinLogs       { user_id, delta(+/-), reason, rule,
+                  ref_id, create_time }
+                  ↑ coin/rules.js applyDelta 写；服务端规则引擎发
+                  ↑ 业务幂等：同一 user+rule+ref_id 只记一次
+
+  invites        { id, type('channel'|'user'), name, code,
+                  owner_user_id, open_count, reg_count,
+                  enabled }
+                  ↑ 渠道码 admin.gen 建；用户码 myCode 懒建
+
+  shares         { id, page, title, sharer_user_id,
+                  view_count, reg_count }
+                  ↑ 每次分享 shareCreate 建一条
+
+  referrals      { to_openid, via_type, via_id,
+                  reg(0/1), reg_time }
+                  ↑ invite.resolve 落归因；一人一归因先到先得
+
+
+四、数据可信度评级
+============================================================
+
+  ⭐⭐⭐⭐⭐ 柚币发放/消耗（coinLogs）
+           服务端规则引擎发，有业务幂等（ref_id）、有 dailyLimit、
+           有库存校验。流水最准。
+
+  ⭐⭐⭐⭐   users 建档数（users.create_time）
+           服务端登录自动建档，几乎必写。
+           唯一隐患：换手机号/换微信可能重复建档让数虚高。
+
+  ⭐⭐⭐    UV（stats openid 去重）
+           同一 openid 多次打开只算一次；埋点类有丢失风险。
+
+  ⭐⭐⭐    用户活跃行为数（userActions 条数）
+           客户端埋点，丢失；不去重。
+
+  ⭐⭐     注册成功量（stats event=register_done 条数）
+           客户端埋点，弱网/云冷启失败/被拦截都会丢；
+           同一人两条记 2（事件数不是去重人数）。
+
+  ⚠️ 特殊注意：invites.reg_count / shares.reg_count 是**全表累加**，
+           不受时间窗限制。所以漏斗里「注册成功量」数字可能比
+           顶部 KPI 大很多——不是 bug，是口径不同。
+
+
+五、已知缺陷清单
+============================================================
+
+  缺陷 1：stats.comm 恒为空
+  -------
+  位置：cloudfunctions/track/track.js L45
+  现象：前端 track.report() 里 comm 取事件 event.comm，
+        而 core/cloud.js track() 只传 { event, extra, ts }，
+        register.js 传的 { comms } 落在 extra 里，
+        stats.comm 顶层字段始终为空串。
+  影响：数据看板选小区后 stats 类指标
+        （注册量 / UV / 14 天趋势线 / 活跃行为分布）全被过滤为 0。
+  临时规避：后台「小区」筛选保持「全部小区」。
+  修法（二选一）：
+    (A) core/cloud.js track() 注入当前用户 community_id
+    (B) dashboard.js 按 openid 反查 users 做小区过滤（active/funnel 已这么做）
+
+  缺陷 2：stats / userActions / tradeEvents 单次读取 3000 条截断
+  -------
+  位置：dashboard.js L70 / L114 / L150
+  现象：findAll 第三个参数传了 3000 上限（模拟云开发单次 1000 上限），
+        真实环境数据量上来后会截断，看板数偏小。
+  修法：改 aggregate 或分页读取后内存合并。
+
+  缺陷 3：漏斗里的注册成功量 vs KPI 的注册成功量口径不同
+  -------
+  漏斗：invites.reg_count + shares.reg_count 全表累加（无时间窗、仅被邀请/分享来源）
+  KPI： stats event=register_done 近时间窗事件数（包含自然注册）
+  影响：漏斗数 ≥ KPI 数，可能差很多。不是 bug，是漏斗天然只统计裂变来源。
+
+
+六、代码入口速查
+============================================================
+
+  云函数                              代码路径
+  -----------------------------------+-------------------------------
+  admin.dash（数据看板）              | cloudfunctions/admin/dashboard.js  dash()
+  admin.active（用户活跃）            | cloudfunctions/admin/dashboard.js  active()
+  admin.funnel（交易数据）            | cloudfunctions/admin/dashboard.js  funnel()
+  admin.userInfo（信息看板）          | cloudfunctions/admin/dashboard.js  userInfo()
+  -----------------------------------+-------------------------------
+  track.report（埋点写 stats）        | cloudfunctions/track/track.js  report()
+  track.act（行为写 userActions）     | cloudfunctions/track/track.js  act()
+  track.trade（交易写 tradeEvents）  | cloudfunctions/track/track.js  trade()
+  -----------------------------------+-------------------------------
+  invite.resolve（归因落 referrals） | cloudfunctions/invite/invite.js  resolve()
+  invite.shareView（打开 + 发币）     | cloudfunctions/invite/invite.js  shareView()
+  invite.bind（注册后归因结算）       | cloudfunctions/invite/invite.js  bind()
+  invite.stats（分享转化聚合）        | cloudfunctions/invite/invite.js  stats()
+  -----------------------------------+-------------------------------
+  cloud.track 白名单定义              | core/config.js  TRACK_EVENTS
+                                      | cloudfunctions/_shared/enums.js
+  柚币发放内核 applyDelta             | cloudfunctions/coin/rules.js  applyDelta()
+  登录建档（users 自动新增）          | cloudfunctions/login/account.js  upsertByPhone()
+  -----------------------------------+-------------------------------
+  后台 admin-web 前端                 | admin-web/index.html
+  注册页 register_done 上报           | pages/register/register.js L307
+
+============================================================
+  全文完
+============================================================

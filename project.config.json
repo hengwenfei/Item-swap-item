@@ -1,0 +1,199 @@
+{
+  "description": "柚安觅社区邻里小程序（置换模块 + 云开发）",
+  "projectname": "item-item-swap",
+  "appid": "wxcac38b1bda7063ab",
+  "compileType": "miniprogram",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "libVersion": "3.16.1",
+  "packOptions": {
+    "ignore": [
+      {
+        "value": "docs",
+        "type": "folder"
+      },
+      {
+        "value": "需求文档",
+        "type": "folder"
+      },
+      {
+        "value": "admin-web",
+        "type": "folder"
+      },
+      {
+        "value": "scripts",
+        "type": "folder"
+      },
+      {
+        "value": "开发需求.zip",
+        "type": "file"
+      },
+      {
+        "value": "_tmp_move.ps1",
+        "type": "file"
+      },
+      {
+        "value": "/minitest",
+        "type": "folder"
+      },
+      {
+        "value": "柚安觅-小柚子表情包",
+        "type": "folder"
+      },
+      {
+        "value": "柚安觅-小柚子表情包.zip",
+        "type": "file"
+      },
+      {
+        "value": "后台管理系统的生成key教程.docx",
+        "type": "file"
+      },
+      {
+        "value": "开发需求1119",
+        "type": "folder"
+      },
+      {
+        "value": "开发需求1119.zip",
+        "type": "file"
+      },
+      {
+        "value": "需求文档.zip",
+        "type": "file"
+      },
+      {
+        "value": ".screenshots",
+        "type": "folder"
+      },
+      {
+        "value": ".smoke",
+        "type": "folder"
+      },
+      {
+        "value": ".trae",
+        "type": "folder"
+      },
+      {
+        "value": "admin-data-source.txt",
+        "type": "file"
+      },
+      {
+        "value": "phase2-roadmap.txt",
+        "type": "file"
+      },
+      {
+        "value": "admin-ticket.bat",
+        "type": "file"
+      },
+      {
+        "value": "dd.bat",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-02.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-06.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-07.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-08.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-09.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-10.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-11.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-12.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-13.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-14.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-15.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-16.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-17.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/stickers/sticker-18.png",
+        "type": "file"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "coverView": true,
+    "showShadowRootInWxmlPanel": true,
+    "packNpmRelationList": [],
+    "ignoreDevUnusedFiles": false,
+    "ignoreUploadUnusedFiles": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "柚安觅-置换首页",
+          "pathName": "pages/swap-index/swap-index",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "柚安觅-启动页",
+          "pathName": "pages/launch/launch",
+          "query": "",
+          "scene": null
+        }
+      ]
+    }
+  },
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {},
+  "testRoot": "minitest/"
+}

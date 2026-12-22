@@ -1,0 +1,108 @@
+{
+  "pages": [
+    "pages/launch/launch",
+    "pages/register/register",
+    "pages/community-add/community-add",
+    "pages/swap-index/swap-index",
+    "pages/swap-login/swap-login",
+    "pages/swap-chat-list/swap-chat-list",
+    "pages/swap-publish-goods/swap-publish-goods",
+    "pages/swap-publish-want/swap-publish-want",
+    "pages/swap-goods-detail/swap-goods-detail",
+    "pages/swap-want-detail/swap-want-detail",
+    "pages/order-confirm/order-confirm",
+    "pages/swap-apply/swap-apply",
+    "pages/chat/chat",
+    "pages/home/home",
+    "pages/search/search",
+    "pages/neighbor/neighbor",
+    "pages/messages/messages",
+    "pages/notice-list/notice-list",
+    "pages/profile/profile",
+    "pages/news-detail/news-detail",
+    "pages/feed-detail/feed-detail",
+    "pages/gift-detail/gift-detail",
+    "pages/user-home/user-home",
+    "pages/publish-feed/publish-feed",
+    "pages/publish-nearby/publish-nearby",
+    "pages/publish-swap/publish-swap",
+    "pages/publish-dazi/publish-dazi",
+    "pages/dazi-detail/dazi-detail"
+  ],
+  "subPackages": [
+    {
+      "root": "subpackage_me",
+      "pages": [
+        "pages/agreement/agreement",
+        "pages/apply-manage/apply-manage",
+        "pages/audit/audit",
+        "pages/evaluate/evaluate",
+        "pages/evaluate-list/evaluate-list",
+        "pages/exchange/exchange",
+        "pages/follow-list/follow-list",
+        "pages/my-exchanges/my-exchanges",
+        "pages/favorites/favorites",
+        "pages/manage/manage",
+        "pages/my-applies/my-applies",
+        "pages/my-feeds/my-feeds",
+        "pages/my-posts/my-posts",
+        "pages/news/news",
+        "pages/orders/orders",
+        "pages/report/report",
+        "pages/verify/verify",
+        "pages/owner-verify/owner-verify",
+        "pages/coin-log/coin-log",
+        "pages/service/service",
+        "pages/settings/settings",
+        "pages/about/about",
+        "pages/history/history",
+        "pages/my-nearby/my-nearby",
+        "pages/invite/invite",
+        "pages/rank/rank"
+      ]
+    }
+  ],
+  "tabBar": {
+    "custom": true,
+    "color": "#9CA3AF",
+    "selectedColor": "#116E44",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/neighbor/neighbor",
+        "text": "邻里帮"
+      },
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "柚安觅",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFFFFF",
+    "enableShareAppMessage": true
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "需要获取您的位置，开启定位后才可发布内容。"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

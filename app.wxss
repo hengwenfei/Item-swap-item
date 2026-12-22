@@ -1,0 +1,9 @@
+/**
+ * 全局样式入口。
+ *cloud1-d9gkbz6qaccc54044-1517488180.tcloudbaseapp.com
+ * 设计 token（色板 / 字号梯度）唯一事实源：styles/variables.wxss，
+ * 其中的 page{} 规则已定义页面底色、主文字色与默认字号，故此处不再重复声明。
+ * 通用类（.page / .card / .btn / .tag / .cell …）见 styles/common.wxss，
+ * 由各页面 wxss 自行 @import（组件作用域下自定义属性不穿透，故 common.wxss 用字面量）。
+ */
+@import "styles/variables.wxss";
